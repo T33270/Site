@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Ajoute des données vérifiées à meta.json (lu par l'appli Pentapick).
   python3 outils/fusion.py reste                 champions sans fiche : Id et poste (URL metabot)
+  python3 outils/fusion.py vieux                 fiches à rafraîchir, les plus utiles d'abord
   python3 outils/fusion.py builds FICHIER        ajoute ou remplace des fiches runes et objets
   python3 outils/fusion.py rangs FICHIER PATCH   remplace des listes de S-tier
 Une ligne refusée est affichée et n'est jamais publiée."""
@@ -40,6 +41,10 @@ def done():
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''; L = m['builds']['list']
 if cmd == 'reste':
     U = dict(T='TOP', J='JUNGLE', M='MIDDLE', A='BOTTOM', S='UTILITY'); print('\n'.join(f'{c} {l} {U[l]}' for c, l in CH.items() if c not in L))
+elif cmd == 'vieux':
+    U = dict(T='TOP', J='JUNGLE', M='MIDDLE', A='BOTTOM', S='UTILITY'); top = {(x[0], l) for r in m['ranks'] for l, z in r['tiers'].items() for x in z}
+    rows = [((c, b['lane']) not in top, [int(x) for x in b['patch'].split('.')], c, b['lane']) for c, z in L.items() for b in z if b['patch'] != m['patch']]
+    print('\n'.join(f'{c} {l} {U[l]}' for _, _, c, l in sorted(rows)))
 elif cmd in ('builds', 'rangs'):
     ok = bad = 0; new = {}
     for l in open(sys.argv[2], encoding='utf8'):
