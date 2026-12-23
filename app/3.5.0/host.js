@@ -74,7 +74,6 @@ function handle(from, m) {
 }
 // ---- Salle de quiz : manches de 10 questions, plus on répond vite plus on marque ----
 const Q_TIME = 15000, Q_ROUND = 10; let round = null;
-const strip = s => new DOMParser().parseFromString(String(s || ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
 const quizPoints = ms => Math.round((1000 - 700 * Math.min(ms / Q_TIME, 1)) / 10) * 10;
 const MIXED_RANGE = ['Gnar', 'Nidalee', 'Jayce', 'Elise', 'Kayle', 'Samira', 'Nilah', 'Rakan', 'Lillia', 'Urgot', 'Graves', 'Kled'];
 function quizStart(kind) {

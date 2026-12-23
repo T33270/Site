@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const DD = 'https://ddragon.leagueoflegends.com/cdn';
 let saved = {}; try { saved = JSON.parse(localStorage.getItem('pentapick')) || {}; } catch {}
-const state = { nick: '', lane: '*', lists: [[], [], []], list: 0, hist: [], norepeat: false, sound: true, pin: false, log: [], tro: [], rank: 'emerald', records: {}, ...saved,
+const state = { nick: '', lane: '*', lists: [[], [], []], list: 0, hist: [], norepeat: false, sound: true, pin: false, log: [], tro: [], rank: 'emerald', records: {}, game: null, ask: true, comp: null, ...saved,
   n: { spin: 0, full: 0, impWin: 0, caught: 0, best: 0, build: 0, guide: 0, swap: 0, ...saved.n } };
 let off = new Set(state.lists[state.list]);
 const save = () => { state.lists[state.list] = [...off]; try { localStorage.setItem('pentapick', JSON.stringify(state)); } catch {} };
@@ -68,7 +68,7 @@ const count = k => { state.n[k]++; trophies(); };
 function addLog(id) { state.log.push({ id, t: Date.now(), r: 0 }); state.log = state.log.slice(-200); save(); }
 
 // ---- Navigation ----
-const TITLES = { hub: '', roulette: 'Roulette des champions', imp: 'Imposteur', build: 'Build du chaos', meta: 'La méta', theme: 'Équipe à thème', guide: 'Guides', quiz: 'Salle de quiz', stuff: 'Runes et objets', carnet: 'Carnet', trophees: 'Trophées' };
+const TITLES = { hub: '', roulette: 'Roulette des champions', imp: 'Imposteur', build: 'Build du chaos', meta: 'La méta', theme: 'Équipe à thème', guide: 'Guides', quiz: 'Salle de quiz', stuff: 'Runes et objets', start: '', tft: 'Teamfight Tactics', overlays: 'Overlays', carnet: 'Carnet', trophees: 'Trophées' };
 let mode = 'hub'; const RENDER = {};
 function show(m, ev) {
   if (mode === 'quiz' && m !== 'quiz' && !R.online) quizStop();

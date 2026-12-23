@@ -66,7 +66,6 @@ function guideCard(id) {
 // ---- Salle de quiz ----
 let qTick = null;
 const ASK = { zoom: 'Qui est-ce ?', sort: 'À qui appartient ce sort ?', touche: 'Quelle touche ?', desc: 'De quel champion parle-t-on ?', titre: 'Qui porte ce surnom ?', objet: 'Comment s’appelle cet objet ?', intrus: 'Trouve l’intrus', lettres: 'Remets les lettres dans l’ordre' };
-const fmt = n => (n || 0).toLocaleString('fr-FR');
 function onQuiz(m) {
   if (m.t === 'quiz-start') { qz = { kind: m.kind, score: {}, wait: true }; streak = 0; pop(); show('quiz'); return; }
   if (m.t === 'quiz-stop') { qz = null; clearInterval(qTick); if (m.msg) toast(String(m.msg).slice(0, 120)); }
@@ -112,6 +111,7 @@ function onImp(m) {
   else if (m.phase === 'play') { imp = { ...m, t0: Date.now(), done: [] }; }
   else if (m.phase === 'vote') { const voted = imp.voted && !(m.revote?.includes(R.me)); imp = { ...imp, ...m, voted, sel: null }; }
   else if (m.phase === 'result') { const was = imp.isImp; imp = { ...m }; if (was != null) { if (was && !m.caught) count('impWin'); if (!was && m.caught) count('caught'); if (was !== m.caught) { jingle(); confetti(); } } }
+  window.api.ovInfo?.({ mission: m.phase === 'play' ? { imp: !!m.isImp, list: m.missions } : null });
   if (m.phase !== 'off') show('imp'); else if (mode === 'imp') RENDER.imp();
 }
 RENDER.imp = () => {

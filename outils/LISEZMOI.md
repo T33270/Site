@@ -16,3 +16,9 @@ Les identifiants d'objets sont dans les adresses des images de la page. Ne rien 
 Vérifier que la page annonce bien le bon poste : une mauvaise adresse renvoie la liste des mid.
 
     diamond|T|S|Camille:51.3,Malphite:50.7
+
+## TFT
+Source : `https://tftanalytics.com/en/` (liste, puis une page par compo). Prendre toutes les compos S et les meilleures A, 10 à 12 en tout, une page chacune.
+Écrire un fichier au format de `tft.json` puis `python3 outils/tft.py fichier.json`.
+`units` : [nom anglais, étoiles visées (3, 2, ou 0 si non précisé), objets en anglais]. `plan` : 3 textes courts en français (étapes 2, 3 et 4), rédigés avec nos propres mots, jamais une traduction phrase par phrase. `tip` : un conseil court. `diff` : Facile, Moyen ou Difficile.
+Ne jamais afficher de taux de victoire d'optimisations (augments) : Riot l'interdit.
