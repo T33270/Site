@@ -1,5 +1,5 @@
 {
- "version": "4.1.4",
+ "version": "4.1.5",
  "shell": 1,
  "files": {
   "art.js": "4197594f0a611fd3330d1feb28d7c425f531792ff099191a26650cb98ad7f4bd",
@@ -18,7 +18,7 @@
   "modes.js": "f8dda313fb0b16fde45a66bcaa04ca7f3de3bcf5a638cc1bed854cc1754abf11",
   "net.js": "9a9fbf6c7f135f9e7e5f63fc202c878db61bf2240ac612fd4911ee9fa139bf48",
   "overlay.html": "964dbc4482e917a7eeef1c1907f71b2c9190a93adf74ac42bebd5c65eb6f9000",
-  "overlay.js": "603984352cb17d1e237831293f0979cc9c395d02a093819fc0338737fa0a35c0",
+  "overlay.js": "30f061ecd4cb48801f5a73d8912b995de2fb5794d5ffa07ac8232267f260f4cc",
   "ovtab.js": "50aeebce593583043906d5638b815ff8fae38a9bc957501bcdb028b78c22cfb7",
   "panel.css": "f1913e1eff3736d462ffc23ed38f7cb35a5e2736c6cff8733efa8f23a9217409",
   "panel.html": "07aad292f651eae7acaee2165d8c1e04a8029a1e5a656fdad2212d22b1b7e874",
@@ -32,6 +32,6 @@
   "tft.js": "baac224bde4662015e91d475e39030c6c56be5783abf997d7227e4af215ff984",
   "tftdata.js": "69c1348be7a10c97648b1ee7d01cbcadd1df7d9ee07f1db10b1a1b4a638d9409",
   "widgets.css": "329468df0b7594d60cb370763353840d10e7a54f8b2a514c44132acc081e02d6",
-  "widgets.js": "d34b7d22fea9ee9060861fe416f6dda51531fb1c948a43de831858589b61c442"
+  "widgets.js": "7ad2505d4cc1115685c8bb894d04fcbf1abb29147ff026af59f0d1af803a81fe"
  }
 }
