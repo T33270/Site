@@ -23,9 +23,10 @@ function load(d) {
 drawGrid(); refresh(); resetWheel();
 function loadMeta(m) { // ne garde que des données bien formées et plus récentes
   try {
-    if (!m || m.date <= META.date || !/^\d{4}-\d\d-\d\d$/.test(m.date)) return; const tiers = {};
-    for (const l of ['T', 'J', 'M', 'A', 'S']) { tiers[l] = m.tiers[l].filter(r => okId(r[0]) && ['S+', 'S'].includes(r[1]) && r[2] > 30 && r[2] < 70).slice(0, 30); if (!tiers[l].length) return; }
-    META = { patch: String(m.patch).slice(0, 8), source: String(m.source).slice(0, 30), rank: String(m.rank).slice(0, 30), date: m.date, tiers }; if (mode === 'meta') RENDER.meta();
+    if (!m || m.date <= META.date || !/^\d{4}-\d\d-\d\d$/.test(m.date) || !Array.isArray(m.ranks)) return;
+    const ranks = m.ranks.slice(0, 8).map(r => { const tiers = {}; for (const l of ['T', 'J', 'M', 'A', 'S']) { const a = (r.tiers[l] || []).filter(x => okId(x[0]) && ['S+', 'S'].includes(x[1]) && x[2] > 30 && x[2] < 70).slice(0, 30); if (a.length) tiers[l] = a; } return { k: String(r.k).replace(/[^a-z]/g, ''), label: String(r.label).slice(0, 30), source: String(r.source).slice(0, 30), tiers }; });
+    if (!['T', 'J', 'M', 'A', 'S'].every(l => ranks.some(r => r.tiers[l]))) return;
+    META = { patch: String(m.patch).slice(0, 8), date: m.date, ranks }; if (mode === 'meta') RENDER.meta();
   } catch {}
 }
 window.api.meta().then(loadMeta);

@@ -1,5 +1,5 @@
 // Salon en ligne : connexion directe entre les PC (WebRTC, mise en relation par PeerJS)
-const PREFIX = 'pentapick-v3-', ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const PREFIX = 'pentapick-v4-', ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 let peer = null, hostConn = null, guests = new Map(), beat = null, lastSync = '';
 const rid = n => Array.from({ length: n }, () => ALPHA[rand(ALPHA.length)]).join('');
 const myInfo = () => ({ name: $('nick').value.trim() || (R.online ? 'Joueur' : 'Toi'), lane: state.lane, pool: pool().map(c => c.id), off: [...off] });
@@ -32,10 +32,10 @@ function openPeer(id) {
     p.on('disconnected', () => setTimeout(() => { if (p === peer && !p.destroyed && p.disconnected) p.reconnect(); }, 3000));
   });
 }
-const explain = e => ({ 'peer-unavailable': 'Aucun salon avec ce code. Vérifie-le avec la personne qui l’a créé.', full: 'Ce salon est déjà complet (5 joueurs).', direct: 'Salon trouvé, mais la connexion est bloquée. Essaie sans VPN ou sur un autre réseau.' })[e.type] || 'Service en ligne injoignable. Vérifie ta connexion Internet et réessaie.';
+const explain = e => ({ 'peer-unavailable': 'Aucun salon avec ce code. Vérifie-le, et vérifiez que vous avez tous la dernière version.', full: 'Ce salon est déjà complet (5 joueurs).', direct: 'Salon trouvé, mais la connexion est bloquée. Essaie sans VPN ou sur un autre réseau.' })[e.type] || 'Service en ligne injoignable. Vérifie ta connexion Internet et réessaie.';
 const say = t => $('netmsg').textContent = t;
 const lock = b => ['create', 'join', 'code', 'nick'].forEach(i => $(i).disabled = b);
-function resetGames() { clearTimeout(quiz?.timer); quiz = game = null; score = {}; impScore = {}; offers.clear(); busyUntil = 0; clearViews(); }
+function resetGames() { clearTimeout(quiz?.timer); clearTimeout(round?.timer); round = quiz = game = null; impScore = {}; offers.clear(); busyUntil = 0; clearViews(); }
 function entered() {
   R.online = true; state.nick = $('nick').value.trim(); save(); say('');
   document.body.classList.add('online'); $('roomcode').textContent = R.code; seats(); refresh(); RENDER[mode]?.();

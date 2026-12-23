@@ -1,7 +1,7 @@
 // L'arbitre. Hors ligne, il tourne pour toi seul ; dans un salon, il tourne chez le créateur et envoie les résultats aux autres.
 const MAX = 5, ROLL = 5700, REROLLS = 2;
 const R = { online: false, host: true, me: 'hote', code: '', players: [{ id: 'hote', name: 'Toi', lane: '*', pool: [], off: [], champ: null, rr: REROLLS }], rolling: new Set() };
-let busyUntil = 0, offers = new Map(), quiz = null, game = null, score = {}, impScore = {}, lastReact = {};
+let busyUntil = 0, offers = new Map(), quiz = null, game = null, impScore = {}, lastReact = {};
 const okId = s => typeof s === 'string' && /^[A-Za-z0-9]{1,30}$/.test(s);
 const cleanName = s => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 16) || 'Joueur';
 const who = id => R.players.find(p => p.id === id);
@@ -37,7 +37,6 @@ const DRAW = {
       return { id: p.id, champ: p.champ, spells: sp, items: [...boots, ...shuffle(D.items).slice(0, 6 - boots.length).map(i => i.id)], rune: D.runes.length ? pick(D.runes).id : null, max: shuffle(['A', 'Z', 'E']).join('') };
     }) };
   },
-  postes() { const l = shuffle(['T', 'J', 'M', 'A', 'S']), lanes = {}; R.players.forEach((p, i) => lanes[p.id] = l[i]); return { lanes }; },
   theme() {
     const slots = R.online ? R.players.map(p => [p.id, p.off]) : [1, 2, 3, 4, 5].map(i => ['x' + i, mine().off]);
     for (const th of shuffle(THEMES)) {
@@ -68,26 +67,59 @@ function handle(from, m) {
   else if (m.t === 'swap' && who(m.to)?.champ && p.champ && m.to !== from && !busy) { offers.set(m.to, from); emit({ t: 'offer', from, name: p.name, give: p.champ, take: who(m.to).champ }, m.to); }
   else if (m.t === 'swapok' && offers.get(from) === m.from && who(m.from) && !busy) {
     const q = who(m.from); offers.delete(from); [p.champ, q.champ] = [q.champ, p.champ]; emit({ t: 'swapped', a: p.id, b: q.id, players: publicList() });
-  } else if (m.t === 'quiz') nextQuiz();
-  else if (m.t === 'answer' && quiz && !quiz.done && !(from in quiz.ans) && quiz.opts.includes(m.c)) { quiz.ans[from] = m.c; if (R.players.every(q => q.id in quiz.ans)) endQuiz(); else emit({ t: 'quiz-n', n: Object.keys(quiz.ans).length }); }
+  } else if (m.t === 'quiz-start') quizStart(m.kind);
+  else if (m.t === 'quiz-stop') quizStop(R.online ? `${p.name} a arrêté le quiz.` : '');
+  else if (m.t === 'answer') quizAnswer(from, m.i);
   else if (m.t.startsWith?.('imp')) impHandle(from, m, p);
 }
-// ---- Quiz ----
-function nextQuiz() {
-  if (quiz && !quiz.done) return;
-  const opts = shuffle(champs).slice(0, 4).map(c => c.id), right = pick(opts), c = find(right), kinds = ['lettres'];
-  if (D.live) kinds.push('image', 'image', 'image'); if (c.title) kinds.push('titre', 'titre');
-  const kind = pick(kinds); let clue = null;
-  if (kind === 'titre') clue = c.title;
-  if (kind === 'lettres') { const l = [...c.name.toUpperCase().replace(/[^A-ZÀ-Ý]/g, '')]; do clue = shuffle(l).join(' '); while (clue === l.join(' ') && l.length > 2); }
-  quiz = { opts, right, ans: {}, done: false, timer: setTimeout(endQuiz, 20000) };
-  emit({ t: 'quiz', kind, clue, pic: kind === 'image' ? right : null, x: 25 + rand(51), y: 15 + rand(45), opts });
+// ---- Salle de quiz : manches de 10 questions, plus on répond vite plus on marque ----
+const Q_TIME = 15000, Q_ROUND = 10; let round = null;
+const strip = s => new DOMParser().parseFromString(String(s || ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+const quizPoints = ms => Math.round((1000 - 700 * Math.min(ms / Q_TIME, 1)) / 10) * 10;
+const MIXED_RANGE = ['Gnar', 'Nidalee', 'Jayce', 'Elise', 'Kayle', 'Samira', 'Nilah', 'Rakan', 'Lillia', 'Urgot', 'Graves', 'Kled'];
+function quizStart(kind) {
+  if (round || !Object.hasOwn(QUIZZES, kind)) return; round = { kind, n: 0, used: [], score: {}, timer: null };
+  emit({ t: 'quiz-start', kind }); nextQ();
+}
+function quizStop(msg) { if (!round) return; clearTimeout(round.timer); clearTimeout(quiz?.timer); round = quiz = null; emit({ t: 'quiz-stop', msg }); }
+async function makeQ(r) {
+  let kind = r.kind; if (kind === 'mix') { const all = Object.keys(QUIZZES).filter(k => k !== 'mix' && (!r.offline || k === 'lettres')); kind = pick(all.filter(k => k !== r.last)) || 'lettres'; } r.last = kind;
+  const fresh = champs.filter(c => !r.used.includes(c.id)), right = pick(fresh.length > 8 ? fresh : champs), others = (n, f = () => true) => shuffle(champs.filter(c => c !== right && f(c))).slice(0, n);
+  const champQ = (clue, list) => { const o = shuffle([right, ...(list || others(3))]); return { kind, ...clue, opts: o.map(c => ({ c: c.id })), right: o.indexOf(right) }; };
+  r.used.push(right.id);
+  if (kind === 'lettres') { const l = [...right.name.toUpperCase().replace(/[^A-ZÀ-Ý]/g, '')]; let s; do s = shuffle(l).join(' '); while (s === l.join(' ')); return champQ({ text: s }); }
+  if (!D.live) return null;
+  if (kind === 'zoom') return champQ({ pic: right.id, x: 25 + rand(51), y: 15 + rand(45) });
+  if (kind === 'titre') return right.title ? champQ({ text: right.title }) : null;
+  if (kind === 'intrus') {
+    const sure = champs.filter(c => c.range && !MIXED_RANGE.includes(c.id)), far = sure.filter(c => c.range >= 450), near = sure.filter(c => c.range <= 250), odd = rand(2); if (far.length < 3 || near.length < 3) return null;
+    const one = pick(odd ? far : near), o = shuffle([one, ...shuffle(odd ? near : far).slice(0, 3)]); return { kind, text: odd ? 'Un seul attaque à distance. Lequel ?' : 'Un seul attaque au corps à corps. Lequel ?', opts: o.map(c => ({ c: c.id })), right: o.indexOf(one) };
+  }
+  if (kind === 'objet') { if (D.items.length < 4) return null; const o = shuffle(D.items).slice(0, 4), k = rand(4); return { kind, item: o[k].id, opts: o.map(i => ({ l: i.name })), right: k }; }
+  const kit = await window.api.kit(right.id); if (!kit) return null;
+  const all = [kit.passive, ...kit.spells], k = rand(all.length), s = all[k], ic = [k ? 'spell' : 'passive', s.img];
+  if (kind === 'sort') return champQ({ ic, reveal: s.name });
+  if (kind === 'touche') { const j = 1 + rand(4); return { kind, ic: ['spell', all[j].img], text: `${all[j].name}, de ${right.name}`, opts: ['A', 'Z', 'E', 'R'].map(l => ({ l })), right: j - 1 }; }
+  if (kind === 'desc') { let d = strip(s.desc); for (const w of [right.name, ...right.name.split(/[ .]+/)].filter(w => w.length > 2)) d = d.replaceAll(w, '…'); return champQ({ text: d.slice(0, 320), reveal: s.name }); }
+  return null;
+}
+async function nextQ() {
+  const r = round; if (!r) return;
+  if (r.n >= Q_ROUND) { round = quiz = null; return emit({ t: 'quiz-over', kind: r.kind, score: r.score }); }
+  let q = null; for (let i = 0; i < 4 && !q; i++) { q = await makeQ(r); if (round !== r) return; if (!q && !D.live) r.offline = true; }
+  if (!q) return quizStop('Ce quiz a besoin d’Internet pour charger les données de Riot.');
+  r.n++; const { right, reveal, ...pub } = q; quiz = { right, reveal, n: q.opts.length, ans: {}, got: {}, t0: Date.now(), done: false, timer: setTimeout(endQuiz, Q_TIME + 400) };
+  emit({ t: 'quiz', ...pub, no: r.n, of: Q_ROUND, score: r.score });
+}
+function quizAnswer(from, i) {
+  if (!quiz || quiz.done || from in quiz.ans || !Number.isInteger(i) || i < 0 || i >= quiz.n) return;
+  quiz.ans[from] = i; quiz.got[from] = i === quiz.right ? quizPoints(Date.now() - quiz.t0) : 0;
+  if (R.players.every(q => q.id in quiz.ans)) endQuiz(); else emit({ t: 'quiz-n', n: Object.keys(quiz.ans).length });
 }
 function endQuiz() {
-  if (!quiz || quiz.done) return; quiz.done = true; clearTimeout(quiz.timer);
-  let first = true;
-  for (const [id, a] of Object.entries(quiz.ans)) if (a === quiz.right) { score[id] = (score[id] || 0) + (first && R.players.length > 1 ? 2 : 1); first = false; }
-  emit({ t: 'quiz-end', right: quiz.right, ans: quiz.ans, score });
+  if (!quiz || quiz.done || !round) return; quiz.done = true; clearTimeout(quiz.timer);
+  for (const id in quiz.got) round.score[id] = (round.score[id] || 0) + quiz.got[id];
+  emit({ t: 'quiz-end', right: quiz.right, reveal: quiz.reveal, ans: quiz.ans, got: quiz.got, score: round.score }); round.timer = setTimeout(nextQ, 3500);
 }
 // ---- Imposteur ----
 function impHandle(from, m, p) {
