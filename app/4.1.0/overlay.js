@@ -1,6 +1,6 @@
-let cfg = null, hud = null, ovm = '', game = null, info = {}; const boxes = new Map(), ORDER = Object.keys(WIDGETS);
+let load = false, partie = null, cfg = null, hud = null, ovm = '', game = null, info = {}; const boxes = new Map(), ORDER = Object.keys(WIDGETS);
 function draw() {
-  if (!cfg) return; const demo = ovm && !game, g = game || (ovm ? DEMO() : null), dem = DEMO_INFO(), inf = demo ? { ...dem, ...Object.fromEntries(Object.entries(info).filter(([, v]) => v)) } : info; document.body.classList.toggle('edit', ovm === 'edit');
+  if (!cfg) return; const demo = ovm && !game, g = game || (ovm ? DEMO() : load ? { loading: true, events: [], ranks: {}, all: [] } : null), dem = DEMO_INFO(), inf = demo ? { ...dem, ...Object.fromEntries(Object.entries(info).filter(([, v]) => v)) } : { ...info, partie }; document.body.classList.toggle('edit', ovm === 'edit');
   for (const [id, w] of Object.entries(WIDGETS)) {
     const s = cfg.w[id] || {}, on = isOn(cfg, id), el = g && on ? drawWidget(id, ovm === 'edit' ? { ...DEMO(), ...(game || {}), demo: true } : g, cfg, ovm === 'edit' ? { ...dem, ...inf } : inf) : null, old = boxes.get(id);
     if (old?.dataset.drag) continue; if (!el) { old?.remove(); boxes.delete(id); continue; }
@@ -8,7 +8,7 @@ function draw() {
     el.dataset.id = id; el.style.order = ORDER.indexOf(id); el.style.opacity = cfg.alpha; old?.remove(); boxes.set(id, el);
     if (w.frame) { const [x, y, wd] = frameOf(id); if (ovm === 'edit') el.append(h('div', { className: 'tip' }, w.frame.tip), h('i', { className: 'grip' })); $('ov').append(el); frame(el, x, y, wd, w.frame.ratio); continue; }
 if (w.row) { el.style.opacity = ''; const n = ORDER.indexOf(id); $('stack').insertBefore(el, [...$('stack').children].find(c => ORDER.indexOf(c.dataset.id) > n) || null); continue; }
-    el.style.zoom = cfg.size; $('ov').append(el); place(el, ...(s.x != null ? [s.x, s.y] : w.pos));
+    el.style.zoom = cfg.size; $('ov').append(el); place(el, ...(s.x != null ? [s.x, s.y] : w.center ? [(innerWidth - el.getBoundingClientRect().width) / 2 / innerWidth, w.pos[1]] : w.pos));
   }
   const st = $('stack'), b = cfg.w.bloc; st.style.zoom = cfg.size; st.style.opacity = cfg.alpha; st.hidden = !st.childElementCount; if (!st.dataset.drag) place(st, b?.x ?? 8 / innerWidth, b?.y ?? 8 / innerHeight);
 }
@@ -20,6 +20,6 @@ addEventListener('pointerdown', e => { const el = e.target.closest?.('#stack') |
 addEventListener('pointermove', e => { if (!grab) return; const { el, dx, dy, x, y } = grab; if (grab.size) { const q = WIDGETS[el.dataset.id].frame.ratio; frame(el, x, y, Math.min(Math.max(e.clientX - x, (e.clientY - y) * q), innerWidth - x, (innerHeight - y) * q), q); } else at(el, e.clientX - dx, e.clientY - dy); });
 addEventListener('pointerup', () => { if (!grab) return; const { el } = grab, r = el.getBoundingClientRect(), id = el.dataset.id, u = v => Math.min(1, Math.max(0, v)); grab = null; delete el.dataset.drag; cfg.w[id] = { on: true, ...cfg.w[id], x: u(r.left / innerWidth), y: u(r.top / innerHeight) }; if (WIDGETS[id]?.frame) cfg.w[id + 'b'] = { on: true, x: u(r.right / innerWidth), y: u(r.bottom / innerHeight) }; window.api.ovSet(cfg); });
 $('done').onclick = () => window.api.ovMode(''); $('reset').onclick = () => { for (const k in cfg.w) cfg.w[k] = { on: cfg.w[k].on }; window.api.ovSet(cfg); };
-const take = s => { cfg = migrate(s.cfg); hud = s.hud; ovm = s.mode; if (!s.live) game = null; draw(); };
+const take = s => { cfg = migrate(s.cfg); hud = s.hud; ovm = s.mode; load = !!s.load; if (!s.live) game = null; draw(); };
 window.api.onOv(take); window.api.onGame(d => { game = readGame(d); draw(); }); window.api.onInfo(i => { info = i; draw(); }); onInfo = draw;
-(async () => { const d = await window.api.cached(); if (d?.champs) { D = { ...d, live: true }; champs = d.champs.map(c => ({ ...c, lanes: known.get(c.id) || ['M'] })); } info = await window.api.ovInfoGet(); take(await window.api.ovGet()); loadInfo().then(draw); draw(); })();
+(async () => { const d = await window.api.cached(); if (d?.champs) { D = { ...d, live: true }; champs = d.champs.map(c => ({ ...c, lanes: known.get(c.id) || ['M'] })); } info = await window.api.ovInfoGet(); take(await window.api.ovGet()); loadInfo().then(draw); loadCt().then(draw); if (window.api.partiesGet) { window.api.onPartie(p => { partie = p; draw(); }); partie = (await window.api.partiesGet()).partie; } draw(); })();

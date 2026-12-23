@@ -7,7 +7,7 @@ const put = (m, ...k) => $('s-' + m).replaceChildren(...k.flat().filter(x => x !
 function clearViews() { for (const k in V) delete V[k]; imp = { phase: 'off' }; qz = null; streak = 0; clearInterval(impTimer); }
 
 const GAMES = [['roulette', 'Roulette', 'Un champion au hasard, pour toi ou pour toute l’équipe'], ['imp', 'Imposteur', 'L’un de vous sabote la partie, trouvez qui'], ['quiz', 'Salle de quiz', 'Neuf quiz chronométrés. Plus tu réponds vite, plus tu marques.'], ['build', 'Build du chaos', 'Objets, sorts et rune au hasard'], ['theme', 'Équipe à thème', 'Que des yordles, zéro mana…']];
-const SERIOUS = [['meta', 'Méta', 'Les S-tier selon ton rang'], ['counters', 'Counters', 'Qui bat qui, et comment jouer contre'], ['stuff', 'Runes et objets', 'Le build de ton champion'], ['guide', 'Guides', 'Combos et sorts à monter'], ['carnet', 'Carnet', 'Tes victoires par champion']];
+const SERIOUS = [['meta', 'Méta', 'Les S-tier selon ton rang'], ['counters', 'Counters', 'Qui bat qui, et comment jouer contre'], ['stuff', 'Runes et objets', 'Le build de ton champion'], ['guide', 'Guides', 'Combos et sorts à monter'], ['carnet', 'Historique', 'Tes parties et tes progrès']];
 const tile = ([m, t, d]) => h('button', { className: 'tile t-' + m, onclick: e => { pop(); show(m, e); } }, h('div', { className: 'art', html: ART[m]() }), h('div', {}, h('strong', {}, t), h('span', {}, d)));
 function hub() { $('tiles').replaceChildren(h('div', { className: 'zone' }, h('h2', {}, 'Mini-jeux'), h('div', { className: 'games' }, GAMES.map(tile))), h('div', { className: 'zone' }, h('h2', {}, 'Sérieux'), h('div', { className: 'serious' }, SERIOUS.map(tile)))); }
 

@@ -19,9 +19,9 @@ function matchups(id, lane) { const k = id + lane; if (!duelMemo.has(k)) duelMem
 const byPct = (l, down) => l.slice().sort((a, b) => down ? b.d[0] - a.d[0] : a.d[0] - b.d[0]); // affichage dans l'ordre des pourcentages
 const lanesOf = id => { const m = CT.list[id]?.lane, l = find(id)?.lanes || []; return [...new Set([...(m ? [m] : []), ...l])]; };
 const tierOf = (id, lane) => { const r = META.ranks.find(r => r.k === state.rank) || META.ranks[0]; return (r?.tiers[lane] || META.ranks.find(x => x.tiers[lane])?.tiers[lane] || []).find(x => x[0] === id) || null; };
-function bestPicks(lane, foes, taken = []) { // méta du poste, corrigée par les ennemis déjà visibles
+function bestPicks(lane, foes, taken = [], need = []) { // méta du poste, corrigée par les ennemis déjà visibles
   const out = []; for (const c of champs) { if (taken.includes(c.id)) continue; const t = tierOf(c.id, lane); if (!t && !(c.lanes.includes(lane) || CT.list[c.id]?.lane === lane)) continue; const ds = foes.map(f => ({ id: f, d: duel(c.id, f, lane) })).filter(x => x.d); if (!t && !ds.length) continue;
-    out.push({ id: c.id, t, ds, s: (t ? t[2] - 50 + (t[1] === 'S+' ? 1.5 : .7) : -.6) + ds.reduce((n, x) => n + (sure(x.d) - 50) * 1.4, 0) }); }
+    out.push({ id: c.id, t, ds, s: (t ? t[2] - 50 + (t[1] === 'S+' ? 1.5 : .7) : -.6) + ds.reduce((n, x) => n + (sure(x.d) - 50) * 1.4, 0) + (need.length && fills(c, need) ? 1.6 : 0), fill: need.length > 0 && fills(c, need) }); }
   return out.sort((a, b) => b.s - a.s);
 }
 const TIPS = { adc: 'Il est fragile : engage-le quand il s’avance pour un sbire.', mage: 'Bouge sur les côtés et attends qu’il rate son sort principal pour avancer.', apAssassin: 'Garde ta fuite pour son combo et achète un objet de résistance magique tôt.', assassin: 'Reste à pleine vie près de ta tour et achète un peu d’armure tôt.', apFighter: 'Évite les longs combats au début : échange vite, puis recule.', fighter: 'Frappe vite puis recule : il gagne quand le combat dure.', tank: 'Il te fera peu de dégâts au début : prends l’avantage avant ses premiers objets.', engage: 'Reste derrière tes sbires et garde un sort pour esquiver son accroche.', soin: 'Punis-le quand il s’avance, et pense aux objets qui réduisent les soins.' };
@@ -32,6 +32,13 @@ async function sendRunes(id, b) { // envoie la page dans le client, sur clic seu
   await loadInfo(); const R = riotInfo?.runes || {}, main = b.runes.slice(0, 4), sub = b.runes.slice(4), by = l => l.slice().sort((x, y) => R[x].slot - R[y].slot); if (![...main, ...sub].every(x => R[x]?.treeId)) return 'Les runes ne sont pas encore chargées. Réessaie dans un instant.';
   const kind = kindOf(find(id) || { id, lanes: [b.lane], tags: [] }), sh = [kind === 'adc' ? 5005 : 5008, ['tank', 'engage'].includes(kind) ? 5001 : 5008, 5001], r = await window.api.runesSet({ name: nameOf(id), main: R[main[0]].treeId, sub: R[sub[0]].treeId, ids: [...by(main), ...by(sub), ...sh] });
   return { ok: 'Page de runes prête dans LoL.', plein: 'Toutes tes pages de runes sont prises. Supprimes-en une dans LoL, puis réessaie.', ferme: 'Le client LoL n’est pas ouvert.', attente: 'Un instant…' }[r] || 'LoL a refusé cette page de runes.';
+}
+const SPELL = { Flash: 4, Dot: 14, Teleport: 12, Heal: 7, Barrier: 21, Smite: 11, Exhaust: 3, Haste: 6, Ghost: 6, Boost: 1, Cleanse: 1, Ignite: 14 };
+async function sendAll(id, b) { // runes, objets et sorts, sur clic seulement
+  const runes = await sendRunes(id, b); if (!window.api.itemsSet) return runes; if (/pas ouvert/.test(runes)) return runes;
+  const items = await window.api.itemsSet({ champ: find(id)?.key, name: nameOf(id), blocks: [['Au départ', b.start], ['Bottes', [b.boots]], ['Objets, dans l’ordre', b.core], ['Ensuite, au choix', b.next]].filter(x => x[1].length).map(([name, items]) => ({ name, items })) }), sp = b.spells.map(s => SPELL[s]), spells = sp.length === 2 && sp.every(Boolean) ? await window.api.spellsSet(sp) : 'erreur';
+  const ok = [/prête/.test(runes) && 'runes', items === 'ok' && 'objets', spells === 'ok' && 'sorts'].filter(Boolean), no = [!/prête/.test(runes) && runes, items !== 'ok' && 'LoL a refusé la page d’objets.', spells !== 'ok' && 'Choisis tes sorts d’invocateur toi-même.'].filter(Boolean);
+  const list = ok.length > 1 ? ok.slice(0, -1).join(', ') + ' et ' + ok.at(-1) : ok[0]; return [list ? `C’est dans LoL : ${list}.` : '', ...no].filter(Boolean).join(' ');
 }
 const buildOf = (id, lane) => { const l = META.builds?.list[id]; return l ? l.find(b => b.lane === lane) || l[0] : null; };
 // ---- Page Counters ----
@@ -52,5 +59,5 @@ if (typeof RENDER !== 'undefined' && document.getElementById('s-counters')) {
     list.scrollTop = top; if (focus) { input.focus(); input.setSelectionRange(99, 99); }
   };
   loadCt().then(() => { if (mode === 'counters') RENDER.counters(); });
-  window.api.onOpen?.(({ m, id }) => ({ stuff: openStuff, guide: openGuide, counters: open })[m]?.(id));
+  window.api.onOpen?.(({ m, id }) => ({ stuff: openStuff, guide: openGuide, counters: open, bilan: openBilan })[m]?.(id));
 }

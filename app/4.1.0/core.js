@@ -68,7 +68,7 @@ const count = k => { state.n[k]++; trophies(); };
 function addLog(id) { state.log.push({ id, t: Date.now(), r: 0 }); state.log = state.log.slice(-200); save(); }
 
 // ---- Navigation ----
-const TITLES = { hub: '', roulette: 'Roulette des champions', imp: 'Imposteur', build: 'Build du chaos', meta: 'La méta', theme: 'Équipe à thème', guide: 'Guides', quiz: 'Salle de quiz', stuff: 'Runes et objets', counters: 'Counters', start: '', tft: 'Teamfight Tactics', overlays: 'Overlays', carnet: 'Carnet', trophees: 'Trophées' };
+const TITLES = { hub: '', roulette: 'Roulette des champions', imp: 'Imposteur', build: 'Build du chaos', meta: 'La méta', theme: 'Équipe à thème', guide: 'Guides', quiz: 'Salle de quiz', stuff: 'Runes et objets', counters: 'Counters', start: '', tft: 'Teamfight Tactics', overlays: 'Overlays', carnet: 'Historique', bilan: 'Bilan', partie: 'Partie en cours', trophees: 'Trophées' };
 let mode = 'hub'; const RENDER = {};
 function show(m, ev) {
   if (mode === 'quiz' && m !== 'quiz' && !R.online) quizStop();
