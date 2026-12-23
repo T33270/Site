@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://ddragon.leagueoflegends.com; style-src 'self' 'unsafe-inline'; connect-src https://0.peerjs.com wss://0.peerjs.com">
+<title>Pentapick</title><link rel="stylesheet" href="style.css"></head>
+<body data-mode="hub">
+<header>
+  <button class="brand" id="home" aria-label="Pentapick, retour au hub"></button>
+  <h1 id="title"></h1>
+  <nav><button data-go="carnet">Carnet</button><button data-go="trophees">Trophées</button><i></i>
+    <button id="sound" aria-pressed="true">Son</button><button id="pin" aria-pressed="false" title="Garde Pentapick au-dessus des autres fenêtres">Premier plan</button><button id="full">Plein écran</button></nav>
+</header>
+<div id="screen">
+  <section id="s-hub"><div class="tiles" id="tiles"></div></section>
+  <section id="s-roulette" hidden>
+    <div class="stage">
+      <div class="wheel-box"><svg id="wheel" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+        <div class="hub" id="hub"></div>
+        <svg class="pointer" id="pointer" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 80L8 24A24 22 0 1 1 52 24Z" fill="#fff" stroke="#24143f" stroke-width="8" stroke-linejoin="round"/><circle cx="30" cy="27" r="8" fill="#24143f"/></svg></div>
+      <div class="result" aria-live="polite"><h2 id="name">Qui vas-tu jouer ?</h2><p id="sub">Choisis un poste, puis lance la roulette.</p></div>
+      <div class="go"><button class="big" id="spin">Lancer la roulette</button><button class="mid" id="toguide" hidden>Son guide</button><button class="mid" id="solo">Relancer pour moi</button></div>
+    </div>
+    <aside>
+      <fieldset class="lanes" id="lanes"><legend>Poste</legend></fieldset>
+      <div class="lists"><span>Ma sélection</span><div id="lists"></div></div>
+      <div class="row"><strong id="count"></strong><input type="search" id="search" placeholder="Chercher" aria-label="Chercher un champion"></div>
+      <div class="grid" id="grid"></div>
+      <p class="hint">Clique sur un champion pour le retirer. <button class="link" id="allout">Tout retirer</button> <button class="link" id="allin">Tout remettre</button></p>
+      <label class="check"><input type="checkbox" id="norepeat"> Éviter les déjà tirés <button class="link" id="clear">Oublier les tirages</button></label>
+    </aside>
+  </section>
+  <section id="s-imp" class="panel" hidden></section>
+  <section id="s-build" class="panel" hidden></section>
+  <section id="s-meta" class="panel" hidden></section>
+  <section id="s-theme" class="panel" hidden></section>
+  <section id="s-postes" class="panel" hidden></section>
+  <section id="s-guide" hidden></section>
+  <section id="s-quiz" class="panel" hidden></section>
+  <section id="s-carnet" class="panel" hidden></section>
+  <section id="s-trophees" class="panel" hidden></section>
+</div>
+<footer>
+  <div class="lobby"><strong>Jouer à 5 en ligne</strong>
+    <input id="nick" maxlength="16" placeholder="Ton pseudo" aria-label="Ton pseudo"><button class="mid" id="create">Créer un salon</button>
+    <form id="joinform"><input id="code" maxlength="7" placeholder="Code du salon" aria-label="Code du salon" autocomplete="off"><button class="mid" id="join">Rejoindre</button></form>
+    <p id="netmsg" role="status"></p></div>
+  <div class="room"><div class="roominfo"><span>Salon</span><strong id="roomcode"></strong><div><button class="link" id="copy">Copier</button><button class="link" id="leave">Quitter</button></div></div>
+    <div class="seats" id="seats"></div>
+    <div class="side"><div class="reacts" id="reacts"></div><button class="link" id="share">Copier l’équipe pour Discord</button></div></div>
+</footer>
+<div id="toasts" role="status"></div>
+<script src="champions.js"></script><script src="data.js"></script><script src="guides.js"></script><script src="art.js"></script><script src="peerjs.min.js"></script>
+<script src="core.js"></script><script src="host.js"></script><script src="net.js"></script><script src="roulette.js"></script><script src="modes.js"></script><script src="boot.js"></script>
+</body></html>
