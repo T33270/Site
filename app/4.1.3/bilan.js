@@ -38,3 +38,6 @@ if (newGames) {
   const take = v => { PA = v || PA; $('live').hidden = !PA.partie || PA.partie.none; if (['carnet', 'bilan', 'partie'].includes(mode)) RENDER[mode](); };
   window.api.partiesGet().then(take); window.api.onParties(take); window.api.onPartie(p => take({ ...PA, partie: p })); $('live').onclick = e => show('partie', e);
 }
+if (window.api.ovGet && !(window.api.shell >= 8)) { // l'interface se met à jour seule, pas le lanceur
+  const box = h('div', { className: 'oldapp', role: 'status' }, h('p', {}, h('strong', {}, 'Tu ouvres un ancien Pentapick.'), ' Quitte-le (clic droit sur son icône près de l’horloge), puis ouvre le dernier Pentapick.exe de tes Téléchargements. Si tu l’as épinglé, enlève l’ancienne icône.'), btn('Retélécharger', () => window.api.site(), 'mid'), h('button', { className: 'link', onclick: () => box.remove() }, 'Plus tard')); document.body.append(box);
+}
