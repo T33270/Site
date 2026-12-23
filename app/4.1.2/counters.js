@@ -34,11 +34,11 @@ async function sendRunes(id, b) { // envoie la page dans le client, sur clic seu
   return { ok: 'Page de runes prête dans LoL.', plein: 'Toutes tes pages de runes sont prises. Supprimes-en une dans LoL, puis réessaie.', ferme: 'Le client LoL n’est pas ouvert.', attente: 'Un instant…' }[r] || 'LoL a refusé cette page de runes.';
 }
 const SPELL = { Flash: 4, Dot: 14, Teleport: 12, Heal: 7, Barrier: 21, Smite: 11, Exhaust: 3, Haste: 6, Ghost: 6, Boost: 1, Cleanse: 1, Ignite: 14 };
-async function sendAll(id, b) { // runes, objets et sorts, sur clic seulement
+async function sendAll(id, b, inSelect = true) { // runes, objets et sorts, sur clic seulement
   const runes = await sendRunes(id, b); if (!window.api.itemsSet) return runes; if (/pas ouvert/.test(runes)) return runes;
-  const items = await window.api.itemsSet({ champ: find(id)?.key, name: nameOf(id), blocks: [['Au départ', b.start], ['Bottes', [b.boots]], ['Objets, dans l’ordre', b.core], ['Ensuite, au choix', b.next]].filter(x => x[1].length).map(([name, items]) => ({ name, items })) }), sp = b.spells.map(s => SPELL[s]), spells = sp.length === 2 && sp.every(Boolean) ? await window.api.spellsSet(sp) : 'erreur';
-  const ok = [/prête/.test(runes) && 'runes', items === 'ok' && 'objets', spells === 'ok' && 'sorts'].filter(Boolean), no = [!/prête/.test(runes) && runes, items !== 'ok' && 'LoL a refusé la page d’objets.', spells !== 'ok' && 'Choisis tes sorts d’invocateur toi-même.'].filter(Boolean);
-  const list = ok.length > 1 ? ok.slice(0, -1).join(', ') + ' et ' + ok.at(-1) : ok[0]; return [list ? `C’est dans LoL : ${list}.` : '', ...no].filter(Boolean).join(' ');
+  const items = await window.api.itemsSet({ champ: find(id)?.key, name: nameOf(id), blocks: [['Au départ', b.start], ['Bottes', [b.boots]], ['Objets, dans l’ordre', b.core], ['Ensuite, au choix', b.next]].filter(x => x[1].length).map(([name, items]) => ({ name, items })) }), sp = b.spells.map(s => SPELL[s]), spells = !inSelect ? 'ok' : sp.length === 2 && sp.every(Boolean) ? await window.api.spellsSet(sp) : 'erreur';
+  const ok = [/prête/.test(runes) && 'runes', items === 'ok' && 'objets', inSelect && spells === 'ok' && 'sorts'].filter(Boolean), no = [!/prête/.test(runes) && runes, items !== 'ok' && 'LoL a refusé la page d’objets.', spells !== 'ok' && 'Choisis tes sorts d’invocateur toi-même.'].filter(Boolean);
+  const list = ok.length > 1 ? ok.slice(0, -1).join(', ') + ' et ' + ok.at(-1) : ok[0]; return [list ? `C’est dans LoL : ${list}.${items === 'ok' ? ` En jeu, ouvre la boutique : la page s’appelle « Pentapick ${nameOf(id)} ».` : ''}` : '', ...no].filter(Boolean).join(' ');
 }
 const buildOf = (id, lane) => { const l = META.builds?.list[id]; return l ? l.find(b => b.lane === lane) || l[0] : null; };
 // ---- Page Counters ----
