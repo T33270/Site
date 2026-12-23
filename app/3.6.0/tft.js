@@ -8,13 +8,14 @@ async function loadTft() {
   if (!a || !b) { const k = tftInfo; setTimeout(() => { if (tftInfo === k) tftInfo = null; }, 20000); }
   const S = String(TFT.set); for (const c of Object.values(a?.data || {})) if (new RegExp(`${S}(_|$)`).test(c.id)) { const k = plain(c.id.replace(/^DA_/, '').replace(new RegExp(`^${S}_|${S}.*$`, 'g'), '')); tftInfo.u[k] ||= { name: c.name, cost: c.cost, pic: `${DD}/${D.version}/img/tft-champion/${c.image.full}` }; }
   for (const i of Object.values(b?.data || {})) if (i.id.startsWith('DA_') && !/Component/.test(i.id)) tftInfo.i[plain(i.id.slice(3))] ||= { name: i.name, pic: `${DD}/${D.version}/img/tft-item/${i.image.full}` };
-  if (mode === 'tft') RENDER.tft();
+  if (mode === 'tft') RENDER.tft(); if (state.comp) sendComp();
 }
 const COST = ['', '#c9c3d9', '#3fd6a6', '#5cbcff', '#d77bff', '#ffc938'];
 const tUnit = n => tftInfo?.u[plain(n)] || { name: n }, tItem = n => tftInfo?.i[plain(n)] || { name: n };
 const unitPic = ([n, stars], big) => { const u = tUnit(n), lol = champs.find(c => plain(c.id) === plain(n) || plain(c.name) === plain(n)); return h('div', { className: 'tu' + (big ? ' big2' : ''), '--k': COST[Math.min(u.cost || 1, 5)], title: u.name }, h('div', { className: 'tupic' }, u.pic ? img(u.pic, u.name) : lol ? img(`${DD}/${D.version}/img/champion/${lol.id}.png`, u.name) : h('i', { className: 'noimg' }, n.slice(0, 5))), stars ? h('em', {}, '★'.repeat(stars)) : null, big ? null : h('span', {}, u.name)); };
 const pin = c => { state.comp = c.name; save(); sendComp(); toast(`${c.name} est épinglée. Tu la verras en overlay pendant ta partie de TFT.`); RENDER.tft(); };
-const sendComp = () => { const c = TFT.comps.find(x => x.name === state.comp); window.api.ovInfo?.({ comp: c ? { name: c.name, units: c.units.map(([n, s, it]) => ({ name: tUnit(n).name, stars: s, items: it.map(x => tItem(x).name) })) } : null }); };
+const rel = x => ({ name: x.name, pic: x.pic?.slice(DD.length + 1) });
+const sendComp = () => { if (state.comp) loadTft(); const c = TFT.comps.find(x => x.name === state.comp); window.api.ovInfo?.({ comp: c ? { name: c.name, units: c.units.map(([n, s, it]) => { const l = champs.find(x => plain(x.id) === plain(n) || plain(x.name) === plain(n)), u = tUnit(n); return { ...rel(l ? { name: u.name, pic: `${DD}/${D.version}/img/champion/${l.id}.png` } : u), stars: s, items: it.map(x => rel(tItem(x))) }; }) } : null }); };
 RENDER.tft = () => {
   loadTft(); const c = TFT.comps.find(x => x.name === compOpen), pc = n => `${dec(n)} %`;
   if (c) return put('tft', h('div', { className: 'ghead' }, h('button', { className: 'mid', onclick: () => { compOpen = null; RENDER.tft(); } }, 'Toutes les compos'), h('div', {}, h('h2', {}, c.name), h('span', {}, `${c.style}, ${c.diff.toLowerCase()}`), h('span', { className: 'tag', '--c': c.tier === 'S' ? '#ffc938' : '#b99bff' }, `${c.tier}-tier`)), h('span', { className: 'gbtns' }, btn(state.comp === c.name ? 'Épinglée' : 'Épingler en overlay', () => pin(c), 'mid'))),
