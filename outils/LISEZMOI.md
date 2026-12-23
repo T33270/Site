@@ -1,0 +1,18 @@
+# Mettre à jour la méta de Pentapick
+
+L'appli lit `meta.json` à chaque lancement. On ne le modifie jamais à la main : on passe par `outils/fusion.py`, qui refuse les lignes incohérentes.
+
+## Runes et objets
+Page : `https://metabot.gg/en/league/champion/<Id>/build?role=<TOP|JUNGLE|MIDDLE|BOTTOM|UTILITY>` (Émeraude et plus).
+Une ligne par champion, 10 colonnes :
+
+    Syndra|M|26.24|46062|Arcane Comet,Manaflow Band,Transcendence,Scorch,Triple Tonic,Cosmic Insight|Flash,Teleport|1056,2003|3175|2503,4629,3089|3157,3135,3137
+
+Id, poste (T J M A S), patch affiché, nombre de parties, 6 runes en anglais (principale, 3 du même arbre, 2 du second), 2 sorts, objets de départ, bottes, 2 à 4 objets clés dans l'ordre (sans bottes ni familier de jungle), choix suivants.
+Les identifiants d'objets sont dans les adresses des images de la page. Ne rien deviner : s'il manque une information, on saute le champion.
+
+## S-tier par rang
+Émeraude : `https://u.gg/lol/<top-lane|jungle|mid-lane|adc|support>-tier-list`. Autres rangs : `https://lolstats.gg/tier-list/<poste>/<gold|platinum|diamond>`.
+Vérifier que la page annonce bien le bon poste : une mauvaise adresse renvoie la liste des mid.
+
+    diamond|T|S|Camille:51.3,Malphite:50.7
