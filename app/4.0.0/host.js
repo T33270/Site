@@ -2,7 +2,6 @@
 const MAX = 5, ROLL = 5700, REROLLS = 2;
 const R = { online: false, host: true, me: 'hote', code: '', players: [{ id: 'hote', name: 'Toi', lane: '*', pool: [], off: [], champ: null, rr: REROLLS }], rolling: new Set() };
 let busyUntil = 0, offers = new Map(), quiz = null, game = null, impScore = {}, lastReact = {};
-const okId = s => typeof s === 'string' && /^[A-Za-z0-9]{1,30}$/.test(s);
 const cleanName = s => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 16) || 'Joueur';
 const who = id => R.players.find(p => p.id === id);
 const mine = () => who(R.me);

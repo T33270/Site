@@ -1,4 +1,5 @@
 // Partagé entre l'appli et l'overlay
+const okId = s => typeof s === 'string' && /^[A-Za-z0-9]{1,30}$/.test(s);
 const strip = s => new DOMParser().parseFromString(String(s || ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
 const fmt = n => (n || 0).toLocaleString('fr-FR');
 let onInfo = null;
@@ -40,7 +41,7 @@ async function loadInfo() { // noms français et icônes, chez Riot
   if (riotInfo) return; riotInfo = { runes: {}, items: {} };
   const get = f => fetch(`${DD}/${D.version}/data/fr_FR/${f}.json`).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null), [ru, it] = await Promise.all([get('runesReforged'), get('item')]);
   if (!ru || !it) { const keep = riotInfo; setTimeout(() => { if (riotInfo === keep) riotInfo = null; }, 20000); }
-  for (const t of ru || []) for (const s of t.slots) for (const r of s.runes) riotInfo.runes[r.id] = { name: r.name, icon: r.icon, tree: t.name, tip: strip(r.shortDesc) };
+  for (const t of ru || []) t.slots.forEach((s, slot) => { for (const r of s.runes) riotInfo.runes[r.id] = { treeId: t.id, slot, name: r.name, icon: r.icon, tree: t.name, tip: strip(r.shortDesc) }; });
   for (const [id, i] of Object.entries(it?.data || {})) riotInfo.items[id] = { name: i.name, gold: i.gold?.total, gone: i.gold?.purchasable === false && !(i.from || []).length && !i.specialRecipe };
   onInfo?.();
 }
