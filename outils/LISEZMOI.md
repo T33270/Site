@@ -22,3 +22,11 @@ Source : `https://tftanalytics.com/en/` (liste, puis une page par compo). Prendr
 Écrire un fichier au format de `tft.json` puis `python3 outils/tft.py fichier.json`.
 `units` : [nom anglais, étoiles visées (3, 2, ou 0 si non précisé), objets en anglais]. `plan` : 3 textes courts en français (étapes 2, 3 et 4), rédigés avec nos propres mots, jamais une traduction phrase par phrase. `tip` : un conseil court. `diff` : Facile, Moyen ou Difficile.
 Ne jamais afficher de taux de victoire d'optimisations (augments) : Riot l'interdit.
+
+## Duels (counters)
+Fichier `counters.json`. Page : `https://metabot.gg/en/league/champion/<Id>/counters?role=<TOP|JUNGLE|MIDDLE|BOTTOM|UTILITY>`, tableau des adversaires.
+Une ligne par champion, avec tous les adversaires affichés (nom anglais, % de victoires du champion, parties) :
+
+    Darius|T|26.24|Zaahen:57.1:399,Akali:56.6:205,Renekton:53.3:488
+
+`python3 outils/counters.py reste` (manquants), `vieux` (à rafraîchir), `ajoute FICHIER`. L'outil refuse les chiffres impossibles et les fiches qui se contredisent. Ne rien deviner : si le tableau manque, on saute le champion.
