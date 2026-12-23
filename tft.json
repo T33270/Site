@@ -3,14 +3,14 @@
  "set": 19,
  "patch": "19.2",
  "date": "2026-12-23",
- "rev": 2,
+ "rev": 3,
  "source": "tftanalytics.com",
  "comps": [
   {
    "name": "Qiyana True Damage",
    "tier": "S",
    "avg": 4.22,
-   "top4": 56.0,
+   "top4": 55.9,
    "win": 13.3,
    "style": "Reroll",
    "carry": "Qiyana",
@@ -38,9 +38,9 @@
      "Evelynn",
      3,
      [
-      "Jeweled Gauntlet",
+      "Nashor's Tooth",
       "Rabadon's Deathcap",
-      "Hand of Justice"
+      "Striker's Flail"
      ]
     ],
     [
@@ -445,9 +445,9 @@
   {
    "name": "Mordekaiser Fast 9",
    "tier": "A",
-   "avg": 4.25,
-   "top4": 54.1,
-   "win": 14.5,
+   "avg": 4.23,
+   "top4": 54.4,
+   "win": 14.7,
    "style": "Fast 9",
    "carry": "Mordekaiser",
    "diff": "Moyen",
@@ -524,9 +524,9 @@
   {
    "name": "Vayne Mastodonte",
    "tier": "A",
-   "avg": 4.36,
-   "top4": 54.1,
-   "win": 10.0,
+   "avg": 4.31,
+   "top4": 54.6,
+   "win": 11.5,
    "style": "Fast 8",
    "carry": "Vayne",
    "diff": "Moyen",
@@ -535,47 +535,27 @@
      "Vayne",
      2,
      [
-      "Last Whisper",
       "Guinsoo's Rageblade",
+      "Last Whisper",
       "Kraken's Fury"
      ]
     ],
     [
-     "Graves",
+     "Yorick",
      0,
      [
-      "Edge of Night",
-      "Hand of Justice",
-      "Sterak's Gage"
-     ]
-    ],
-    [
-     "Twisted Fate",
-     0,
-     [
-      "Hextech Gunblade",
-      "Void Staff",
-      "Guinsoo's Rageblade"
-     ]
-    ],
-    [
-     "Zac",
-     0,
-     [
-      "Warmog's Armor",
+      "Protector's Vow",
       "Gargoyle Stoneplate",
-      "Protector's Vow"
+      "Crownguard"
      ]
     ],
     [
-     "Pyke",
+     "Draven",
      0,
-     []
-    ],
-    [
-     "Taric",
-     2,
-     []
+     [
+      "Infinity Edge",
+      "Blue Buff"
+     ]
     ],
     [
      "Gnar",
@@ -584,21 +564,36 @@
     ],
     [
      "Olaf",
-     2,
+     0,
      []
     ],
     [
-     "Yorick",
+     "Braum",
+     0,
+     []
+    ],
+    [
+     "Zac",
+     0,
+     []
+    ],
+    [
+     "Pyke",
+     0,
+     []
+    ],
+    [
+     "Twisted Fate",
      0,
      []
     ]
    ],
    "plan": [
-    "Olaf et Taric 2 étoiles devant, Gnar et Karthus derrière.",
-    "Joue ton équipe la plus solide et garde ta série de victoires. Niveau 7 à 3-5.",
-    "Niveau 8 à 4-1 pour Vayne 2 étoiles et Graves. Pyke et Twisted Fate au niveau 9."
+    "Olaf et Taric devant, Gnar et Karthus derrière. Gnar porte les premiers objets de Vayne.",
+    "Niveau 6 avec Draven et Braum. Lame d'infini sur Draven, et économise jusqu'à 50 or.",
+    "Niveau 8 à 4-1 et relance pour Vayne 2 étoiles : donne-lui les objets de Gnar. Pyke et Twisted Fate au niveau 9."
    ],
-   "tip": "À jouer quand les arcs et les gants arrivent tôt."
+   "tip": "Vayne 1 étoile ne suffit pas, même avec trois objets : cherche la deuxième."
   },
   {
    "name": "Jinx Jazz",
