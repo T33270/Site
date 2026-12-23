@@ -18,15 +18,21 @@ REACTS.forEach((r, k) => $('reacts').append(h('button', { onclick: () => request
 function load(d) {
   if (!d?.champs) return; D = { ...d, live: true };
   champs = d.champs.map(c => ({ ...c, lanes: known.get(c.id) || [...new Set((c.tags || []).map(t => byClass[t]).filter(Boolean))] })).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-  drawGrid(); refresh(); resetWheel(); seats(); if (mode === 'meta' || mode === 'guide') RENDER[mode]();
+  drawGrid(); refresh(); resetWheel(); seats(); if (['meta', 'guide', 'stuff'].includes(mode)) RENDER[mode]();
 }
 drawGrid(); refresh(); resetWheel();
 function loadMeta(m) { // ne garde que des données bien formées et plus récentes
   try {
-    if (!m || m.date <= META.date || !/^\d{4}-\d\d-\d\d$/.test(m.date) || !Array.isArray(m.ranks)) return;
+    if (!m || m.date < META.date || m.date === META.date && !((m.rev || 0) > (META.rev || 0)) || !/^\d{4}-\d\d-\d\d$/.test(m.date) || !Array.isArray(m.ranks)) return;
     const ranks = m.ranks.slice(0, 8).map(r => { const tiers = {}; for (const l of ['T', 'J', 'M', 'A', 'S']) { const a = (r.tiers[l] || []).filter(x => okId(x[0]) && ['S+', 'S'].includes(x[1]) && x[2] > 30 && x[2] < 70).slice(0, 30); if (a.length) tiers[l] = a; } return { k: String(r.k).replace(/[^a-z]/g, ''), label: String(r.label).slice(0, 30), source: String(r.source).slice(0, 30), tiers }; });
     if (!['T', 'J', 'M', 'A', 'S'].every(l => ranks.some(r => r.tiers[l]))) return;
-    META = { patch: String(m.patch).slice(0, 8), date: m.date, ranks }; if (mode === 'meta') RENDER.meta();
+    const nums = (x, n) => Array.isArray(x) && x.length <= n && x.every(Number.isInteger) ? x : null, list = {};
+    for (const [id, all] of Object.entries(m.builds?.list || {})) { // builds : seulement les fiches complètes
+      const good = (Array.isArray(all) ? all : []).slice(0, 5).filter(b => Object.hasOwn(LANES, b.lane) && nums(b.runes, 6)?.length === 6 && nums(b.start, 4) && Number.isInteger(b.boots) && nums(b.core, 6)?.length && nums(b.next, 8) && Array.isArray(b.spells) && b.spells.slice(0, 2).every(okId))
+        .map(b => ({ lane: b.lane, patch: String(b.patch).slice(0, 8), games: +b.games || 0, runes: b.runes, spells: b.spells.slice(0, 2), start: b.start, boots: b.boots, core: b.core, next: b.next }));
+      if (okId(id) && good.length) list[id] = good;
+    }
+    META = { patch: String(m.patch).slice(0, 8), date: m.date, rev: +m.rev || 0, ranks, builds: Object.keys(list).length ? { source: String(m.builds.source).slice(0, 30), list } : META.builds }; if (mode === 'meta' || mode === 'stuff') RENDER[mode]();
   } catch {}
 }
 window.api.meta().then(loadMeta);
