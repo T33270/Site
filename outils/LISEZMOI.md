@@ -27,7 +27,9 @@ Ne jamais afficher de taux de victoire d'optimisations (augments) : Riot l'inter
 Fichier `counters.json`. Page : `https://metabot.gg/en/league/champion/<Id>/counters?role=<TOP|JUNGLE|MIDDLE|BOTTOM|UTILITY>`, tableau des adversaires.
 Une ligne par champion, avec tous les adversaires affichés (nom anglais, % de victoires du champion, parties) :
 
-    Darius|T|26.24|Zaahen:57.1:399,Akali:56.6:205,Renekton:53.3:488
+    Darius|T|26.24|Zaahen:42.9:399,Akali:43.4:205,Renekton:46.7:488
+
+Attention au sens : si la colonne s'appelle « Their win rate » (« Win rate shown is the OPPONENT's »), c'est le taux de l'adversaire, il faut noter 100 moins le chiffre. Si elle s'appelle « Win Rate », c'est celui du champion, on le garde tel quel. Vérifier l'intitulé sur chaque page : les deux existent.
 
 `python3 outils/counters.py reste` (manquants), `vieux` (à rafraîchir), `ajoute FICHIER`. L'outil refuse les chiffres impossibles et les fiches qui se contredisent. Ne rien deviner : si le tableau manque, on saute le champion.
 
