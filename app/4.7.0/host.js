@@ -11,7 +11,8 @@ function setInfo(p, d) {
   const list = a => Array.isArray(a) ? [...new Set(a.slice(0, 400).filter(okId))] : [];
   p.pool = list(d.pool); p.off = list(d.off);
 }
-const publicList = () => R.players.map(p => ({ id: p.id, name: p.name, lane: p.lane, champ: p.champ, rr: p.rr, n: p.pool.length }));
+const publicList = () => R.players.map(p => ({ id: p.id, name: p.name, lane: p.lane, champ: p.champ, rr: p.rr, n: p.pool.length, song: p.song || null }));
+const cleanSong = s => { const f = x => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, 80); return s && typeof s === 'object' && f(s.title) ? { title: f(s.title), artist: f(s.artist) } : null; };
 function pushRoom() { emit({ t: 'room', players: publicList() }); }
 
 // Une équipe sans doublon, à partir de la liste de chacun
@@ -52,6 +53,7 @@ function handle(from, m) {
   const p = who(from), now = Date.now(); if (!p || !m) return;
   const busy = now < busyUntil;
   if (m.t === 'me') { setInfo(p, m); if (R.online) pushRoom(); }
+  else if (m.t === 'song') { if (now - (p.songAt || 0) < 300) return; p.songAt = now; p.song = cleanSong(m.song); if (R.online) pushRoom(); }
   else if (m.t === 'spin' && !busy) {
     const all = !!m.all; if (!all && R.online && p.rr < 1) return;
     const ids = all ? R.players : [p], picks = drawFor(ids.map(q => [q.id, q.pool]), R.players.filter(q => !ids.includes(q)).map(q => q.champ));

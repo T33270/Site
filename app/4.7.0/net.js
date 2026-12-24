@@ -13,7 +13,7 @@ const request = m => R.host ? handle(R.me, m) : send(hostConn, m);
 function sync() { const i = myInfo(), s = JSON.stringify(i); if (s === lastSync) return; lastSync = s; request({ t: 'me', ...i }); }
 
 function receive(m) {
-  if (!R.host && Array.isArray(m.players)) R.players = m.players.slice(0, MAX).map(p => ({ id: String(p.id), name: cleanName(p.name), lane: Object.hasOwn(LANES, p.lane) ? p.lane : '*', champ: okId(p.champ) ? p.champ : null, rr: +p.rr || 0, n: +p.n || 0 }));
+  if (!R.host && Array.isArray(m.players)) R.players = m.players.slice(0, MAX).map(p => ({ id: String(p.id), name: cleanName(p.name), lane: Object.hasOwn(LANES, p.lane) ? p.lane : '*', champ: okId(p.champ) ? p.champ : null, rr: +p.rr || 0, n: +p.n || 0, song: cleanSong(p.song) }));
   if (m.t === 'go') { show('roulette'); roll(m.picks); }
   else if (m.t === 'play') onPlay(m);
   else if (m.t === 'err') toast(String(m.msg).slice(0, 200));
@@ -38,7 +38,7 @@ const lock = b => ['create', 'join', 'code', 'nick'].forEach(i => $(i).disabled 
 function resetGames() { clearTimeout(quiz?.timer); clearTimeout(round?.timer); round = quiz = game = null; impScore = {}; offers.clear(); busyUntil = 0; clearViews(); }
 function entered() {
   R.online = true; state.nick = $('nick').value.trim(); save(); say('');
-  document.body.classList.add('online'); $('roomcode').textContent = R.code; seats(); refresh(); RENDER[mode]?.();
+  document.body.classList.add('online'); $('roomcode').textContent = R.code; seats(); refresh(); RENDER[mode]?.(); window.shareSong?.(true);
 }
 async function createRoom() {
   lock(true); say('Création du salon…');
@@ -94,7 +94,7 @@ function leave(msg = '') {
   clearInterval(beat); const p = peer; peer = hostConn = null; guests = new Map();
   const champ = mine()?.champ || null; resetGames();
   Object.assign(R, { online: false, host: true, me: 'hote', rolling: new Set(), players: [{ id: 'hote', name: 'Toi', lane: '*', pool: [], off: [], champ, rr: REROLLS }] }); lastSync = '';
-  p?.destroy(); document.body.classList.remove('online'); say(msg); refresh(); RENDER[mode]?.();
+  p?.destroy(); document.body.classList.remove('online'); window.shareSong?.(true); say(msg); refresh(); RENDER[mode]?.();
 }
 function seats() {
   if (!R.online) return;
@@ -103,7 +103,7 @@ function seats() {
     const rolling = R.rolling.has(p.id), c = !rolling && p.champ, me = p.id === R.me, can = c && !me && mine()?.champ;
     return h(can ? 'button' : 'div', { className: 'seat' + (me ? ' me' : ''), '--c': COLORS[i], id: 'seat-' + p.id, title: can ? `Proposer un échange à ${p.name}` : '', onclick: can ? () => { request({ t: 'swap', to: p.id }); toast(`Échange proposé à ${p.name}.`); } : null },
       h('div', { className: 'pic' }, c ? face2(c) : '?'),
-      h('div', {}, h('strong', {}, c ? nameOf(c) : rolling ? 'Ça tourne' : 'À tirer'), h('span', {}, `${p.name}, ${p.lane === '*' ? 'tous postes' : LANES[p.lane]}`)));
+      h('div', {}, h('strong', {}, c ? nameOf(c) : rolling ? 'Ça tourne' : 'À tirer'), h('span', {}, `${p.name}, ${p.lane === '*' ? 'tous postes' : LANES[p.lane]}`), p.song ? h('span', { className: 'song', title: `${p.name} écoute ${p.song.title}${p.song.artist ? ', ' + p.song.artist : ''}` }, h('i', { html: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4.500l10-2v13.200a3 3 0 1 1-2-2.830V7.100l-6 1.200v9.400a3 3 0 1 1-2-2.830z"/></svg>' }), p.song.title) : null));
   }));
 }
 function bubble(id, text) {

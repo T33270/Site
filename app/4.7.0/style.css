@@ -224,3 +224,5 @@ footer{height:84px;background:#0b0d0f;border-top:1px solid #ffffff1a;padding:0 3
 .mk{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:none}.mk svg{width:19px;height:19px}.mk:hover{background:#ffffff1f}.mk.big{background:#fff;color:#101214;width:40px;height:40px}.mk.big:hover{background:#dfe3e7}.music .mid{white-space:nowrap}
 @media(max-width:1180px){.music{width:auto}.mt{display:none}}
 @media(max-width:1560px){.online .music{width:auto}.online .mt{display:none}}
+.seat .song{display:flex;align-items:center;gap:5px;font-size:13px;color:#7fe0a6}.song i{flex:none;display:grid}.song svg{width:12px}.mk.sh.no{opacity:.4}.mk.sh.no svg{clip-path:polygon(0 0,86% 0,0 86%,14% 100%,100% 14%,100% 100%,0 100%)}
+.seat .song{display:block}.song i{display:inline-block;margin-right:5px;vertical-align:-1px}
