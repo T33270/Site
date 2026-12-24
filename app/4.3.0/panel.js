@@ -16,7 +16,7 @@ function draw() {
 const WHO = { T: 'tops', J: 'junglers', M: 'mids', A: 'ADC', S: 'supports' }, wide = id => `url(${splashUrl(id)})`;
 function face2face(lane) { // une ligne par poste : ton équipe à gauche, les ennemis à droite. Un clic choisit le poste
   const v = versus(S), cell = (x, l, side) => h('span', { className: 'hf ' + side + (x.id ? '' : ' q') }, x.id ? h('i', { '--p': wide(x.id) }) : null, h('span', {}, LETTER(l), h('strong', {}, x.id ? nameOf(x.id) : '?')));
-  return h('section', { className: 'duels' }, h('div', { className: 'hd' }, h('b', {}, 'Ton équipe'), h('b', {}, 'En face')), ['T', 'J', 'M', 'A', 'S'].map((l, i) => h('button', { className: 'rw', 'aria-pressed': l === lane, title: `Voir les conseils ${LETTER(l)}`, onclick: () => { laneSet = l; draw(); } }, cell(v.us[i], l, 'l'), cell(v.them[i], l, 'r'), v.us[i].me ? h('em', { className: 'moi' }, 'Toi') : null)));
+  return h('section', { className: 'duels' }, h('div', { className: 'hd' }, h('b', {}, 'Ton équipe'), h('b', {}, 'En face')), ['T', 'J', 'M', 'A', 'S'].map((l, i) => h('button', { className: 'rw', 'aria-pressed': l === lane, title: `Voir les conseils ${LETTER(l)}`, onclick: () => { laneSet = l; draw(); } }, cell(v.us[i], l, 'l'), cell(v.them[i], l, 'r'), v.us[i].me ? h('em', { className: 'moi' }, 'Toi') : null)), vsStats(v, true));
 }
 const alerts = l => l.map(([, t]) => h('p', { className: 'alert' }, t));
 function picks({ lane, foes, taken, mates }) {

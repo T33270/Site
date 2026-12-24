@@ -8,7 +8,7 @@ function draw() {
     el.dataset.id = id; el.style.order = ORDER.indexOf(id); el.style.opacity = cfg.alpha; old?.remove(); boxes.set(id, el);
     if (w.frame) { const [x, y, wd, auto] = frameOf(id); if (ovm === 'edit') el.append(h('div', { className: 'tip' }, w.frame.tip), h('i', { className: 'grip' })); $('ov').append(el); if (auto) Object.assign(el.style, { left: x + 'px', top: y + 'px', width: wd + 'px', height: wd / w.frame.ratio + 'px' }); else frame(el, x, y, wd, w.frame.ratio); continue; }
 if (w.row) { el.style.opacity = ''; const n = ORDER.indexOf(id); $('stack').insertBefore(el, [...$('stack').children].find(c => ORDER.indexOf(c.dataset.id) > n) || null); continue; }
-    el.style.zoom = cfg.size; $('ov').append(el); place(el, ...(s.x != null ? [s.x, s.y] : w.center ? [(innerWidth - el.getBoundingClientRect().width) / 2 / innerWidth, w.pos[1]] : w.pos));
+    el.style.zoom = cfg.size; $('ov').append(el); place(el, ...(s.x != null ? [s.x, s.y] : w.after ? [(8 + 186 * cfg.size) / innerWidth, 8 / innerHeight] : w.center ? [(innerWidth - el.getBoundingClientRect().width) / 2 / innerWidth, w.pos[1]] : w.pos));
   }
   const st = $('stack'), b = cfg.w.bloc; st.style.zoom = cfg.size; st.style.opacity = cfg.alpha; st.hidden = !st.childElementCount; if (!st.dataset.drag) place(st, b?.x ?? 8 / innerWidth, b?.y ?? 8 / innerHeight);
 }
