@@ -14,11 +14,16 @@ function draw() {
     h('nav', { className: 'tabs' }, tabs.map(([k, t]) => h('button', { 'aria-pressed': k === tab, disabled: k === 'fiche' && !id, onclick: () => { tab = k; draw(); } }, t))),
     h('main', {}, ({ picks, bans, fiche, equipes })[tab === 'fiche' && !id ? 'picks' : tab]({ id, lane, foes, taken, mates }).flat().filter(Boolean)), h('footer', {}, CT.patch ? `Duels ${CT.source}, patch ${CT.patch}, Émeraude et plus` : 'Chargement des duels…'));
 }
+let arMsg = ['', ''];
+function arPanel() { // objets et sorts de ton champion
+  const id = byKey(S.mine.find(p => p.me)?.champ)?.id, b = arBuild(id, S.aram, S.reco); if (!b) return null; const pic = i => img(`${DD}/${D.version}/img/item/${i}.png`, itemName(i) || '?');
+  return [head(`Pour ${nameOf(id)}`, ''), h('div', { className: 'items' }, b.core.map(pic), b.boots ? [h('u'), pic(b.boots)] : null, b.spells ? [h('u'), ...b.spells.map(x => img(`${DD}/${D.version}/img/spell/Summoner${x}.png`, spellName(x)))] : null), canAram() ? h('button', { className: 'go', disabled: !!S.demo, onclick: async () => { arMsg = [id, 'Un instant…']; draw(); arMsg = [id, await sendAram(id, b, true)]; draw(); } }, 'Importer dans LoL') : null, h('p', { className: 'src' }, arMsg[0] === id ? arMsg[1] : b.note)];
+}
 function drawAram() { // ARAM : le banc classé et ton équipe, sans postes
   const v = versus(S), L = benchOf(S), tip = benchTip(L), src = AR[S.aram], miss = lacks(v.us.map(x => x.id).filter(Boolean)), t = team(v.us.map(x => x.id).filter(Boolean));
   $('p').replaceChildren(h('header', {}, h('i', { html: logo('#fff') }), h('strong', {}, 'Pentapick'), h('button', { title: 'Réduire', 'aria-label': 'Réduire', onclick: () => { thin = true; window.api.panel('thin'); draw(); } }, '–'), h('button', { title: 'Fermer', 'aria-label': 'Fermer', onclick: () => window.api.panel('close') }, '×')),
     h('section', { className: 'duels' }, h('div', { className: 'hd un' }, h('b', {}, arName(S))), v.us.map(x => h('button', { className: 'rw', disabled: !x.id, title: x.id ? `Guide de ${nameOf(x.id)}` : '', onclick: () => window.api.openMain('guide', x.id) }, h('span', { className: 'hf l un' + (x.id ? '' : ' q') }, x.id ? h('i', { '--p': wide(x.id) }) : null, h('span', {}, x.me ? 'Toi' : '', h('strong', {}, x.id ? nameOf(x.id) : '?'))), h('b', { className: 'aw' }, arWin(x.id, S) ? pct(arWin(x.id, S)) : ''))), t ? h('div', { className: 'vst sm' }, dmgBar(t)) : null),
-    h('main', {}, tip ? h('p', { className: 'alert' }, tip) : null, miss.map(([, x]) => h('p', { className: 'tip' }, x)), head('Champions disponibles', L.length > 1 ? '' : 'Aucun pour l’instant'),
+    h('main', {}, tip ? h('p', { className: 'alert' }, tip) : null, arPanel(), miss.map(([, x]) => h('p', { className: 'tip' }, x)), head('Champions disponibles', L.length > 1 ? '' : 'Aucun pour l’instant'),
       L.map((x, i) => h('button', { className: 'pk' + (i < 3 ? ' top' : ''), onclick: () => window.api.openMain('guide', x.id) }, small(x.id), h('div', {}, h('strong', {}, nameOf(x.id)), h('small', {}, x.fill ? 'Comble ce qui vous manque' : x.me ? 'Ton champion' : '')), x.w ? h('b', { className: x.w >= 50 ? 'up' : 'down' }, pct(x.w)) : null))),
     h('footer', {}, src ? `Victoires en ${arName(S)}, ${src.source}, patch ${src.patch}` : 'Chargement des chiffres ARAM…'));
 }

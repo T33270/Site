@@ -38,6 +38,6 @@ if (newGames) {
   const take = v => { PA = v || PA; $('live').hidden = !PA.partie || PA.partie.none; if (['carnet', 'bilan', 'partie'].includes(mode)) RENDER[mode](); };
   window.api.partiesGet().then(take); window.api.onParties(take); window.api.onPartie(p => take({ ...PA, partie: p })); $('live').onclick = e => show('partie', e);
 }
-if (window.api.ovGet && !(window.api.shell >= 10)) { // l'interface se met à jour seule, pas le lanceur
-  const box = h('div', { className: 'oldapp', role: 'status' }, h('p', {}, h('strong', {}, 'Un nouveau Pentapick.exe est sorti.'), ' Il ajoute la sélection en ARAM et en ARAM du chaos. Télécharge-le, quitte celui-ci (clic droit sur son icône près de l’horloge), puis ouvre le nouveau.'), btn('Télécharger', () => window.api.site(), 'mid'), h('button', { className: 'link', onclick: () => box.remove() }, 'Plus tard')); document.body.append(box);
+if (window.api.ovGet && !(window.api.shell >= 11)) { // l'interface se met à jour seule, pas le lanceur
+  const box = h('div', { className: 'oldapp', role: 'status' }, h('p', {}, h('strong', {}, 'Un nouveau Pentapick.exe est sorti.'), ' Il ajoute les objets et les sorts d’invocateur en ARAM. Télécharge-le, quitte celui-ci (clic droit sur son icône près de l’horloge), puis ouvre le nouveau.'), btn('Télécharger', () => window.api.site(), 'mid'), h('button', { className: 'link', onclick: () => box.remove() }, 'Plus tard')); document.body.append(box);
 }

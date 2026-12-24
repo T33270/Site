@@ -45,5 +45,6 @@ async function loadInfo() { // noms français et icônes, chez Riot
   for (const [id, i] of Object.entries(it?.data || {})) riotInfo.items[id] = { name: i.name, gold: i.gold?.total, gone: i.gold?.purchasable === false && !(i.from || []).length && !i.specialRecipe };
   onInfo?.();
 }
+const spellName = s => ({ Snowball: 'Marque', Mana: 'Clarté' })[s] || D.spells.find(x => x.id === 'Summoner' + s)?.name || s;
 const itemName = id => riotInfo?.items[id]?.name || [...D.items, ...D.boots].find(i => +i.id === id)?.name || '';
 const itemPic = id => { const n = itemName(id), g = riotInfo?.items[id]?.gold; return h('figure', { title: g ? `${n} (${fmt(g)} or)` : n }, img(`${DD}/${D.version}/img/item/${id}.png`, n || '?'), h('figcaption', {}, n)); };

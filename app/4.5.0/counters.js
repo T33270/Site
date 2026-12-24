@@ -20,7 +20,25 @@ const byPct = (l, down) => l.slice().sort((a, b) => down ? b.d[0] - a.d[0] : a.d
 const lanesOf = id => { const m = CT.list[id]?.lane, l = find(id)?.lanes || []; return [...new Set([...(m ? [m] : []), ...l])]; };
 // ---- ARAM : force de chaque champion dans ce mode, et choix sur le banc ----
 let AR = {}; const isAram = s => !!s?.aram;
-function cleanAr(d) { try { const out = {}; for (const k of ['aram', 'kiwi']) { const m = d.modes[k], list = {}; if (!m) continue; for (const [id, w] of Object.entries(m.list)) if (okId(id) && w > 30 && w < 70) list[id] = +w; if (Object.keys(list).length > 100) out[k] = { patch: String(m.patch).slice(0, 8), source: String(m.source).slice(0, 30), list }; } if (Object.keys(out).length) { AR = out; return true; } } catch {} }
+function cleanAr(d) { try { const out = {}; for (const k of ['aram', 'kiwi']) { const m = d.modes[k], list = {}; if (!m) continue; for (const [id, w] of Object.entries(m.list)) if (okId(id) && w > 30 && w < 70) list[id] = +w; if (Object.keys(list).length > 100) out[k] = { patch: String(m.patch).slice(0, 8), source: String(m.source).slice(0, 30), list }; } if (Object.keys(out).length) { AR = out; AR.builds = cleanAb(d.builds); return true; } } catch {} }
+function cleanAb(b) { // fiches ARAM : objets, bottes et sorts, seulement si tout est bien formé
+  const out = { aram: {}, kiwi: {} }, it = (l, a, z) => Array.isArray(l) && l.length >= a && l.length <= z && l.every(i => Number.isInteger(i) && i >= 1000 && i <= 9999), tx = s => String(s || '').slice(0, 30);
+  for (const m of ['aram', 'kiwi']) for (const [id, e] of Object.entries(b?.[m] || {})) { if (!okId(id) || !e) continue; const x = {}; if (it(e.core, 2, 4)) Object.assign(x, { core: e.core, games: +e.games || 0, patch: tx(e.patch), source: tx(e.source) }); if (it([e.boots], 1, 1)) x.boots = e.boots; if (it(e.start, 1, 4)) x.start = e.start; if (it(e.next, 1, 6)) x.next = e.next; if (Array.isArray(e.spells) && e.spells.length === 2 && e.spells.every(s => SPELL[s])) { x.spells = e.spells; x.sp = tx(e.sp); } if (Object.keys(x).length) out[m][id] = x; }
+  return out;
+}
+const BYSPELL = { 4: 'Flash', 14: 'Dot', 7: 'Heal', 21: 'Barrier', 3: 'Exhaust', 6: 'Haste', 1: 'Boost', 32: 'Snowball', 13: 'Mana' };
+function arBuild(id, md, reco) { // ce mode d'abord, puis le client LoL, puis l'autre ARAM ; l'origine reste affichée
+  if (!id || !AR.builds) return null; const o = AR.builds[md]?.[id] || {}, md2 = md === 'kiwi' ? 'aram' : 'kiwi', x = AR.builds[md2]?.[id] || {}, c = o.core ? o : x.core ? x : null; if (!c) return null;
+  const lol = reco && byKey(reco.champ)?.id === id && reco.spells.map(s => BYSPELL[s]), rift = buildOf(id), un = md2 === 'kiwi' ? 'l’ARAM du chaos' : 'l’ARAM normal', notes = [`Objets : ${c === x ? `chiffres de ${un}, ` : ''}${fmt(c.games)} parties, patch ${c.patch}, ${c.source}.`];
+  const boots = o.boots || x.boots || rift?.boots || null; if (!o.boots && !x.boots && boots) notes.push('Bottes : celles de la Faille.');
+  let spells = o.spells || (lol && lol.length === 2 && lol.every(Boolean) ? lol : null); if (o.spells) notes.push(`Sorts : ${o.sp}.`); else if (spells) notes.push('Sorts conseillés par LoL.'); else if (x.spells) { spells = x.spells; notes.push(`Sorts : chiffres de ${un}, ${x.sp}.`); } else notes.push('Sorts : pas encore de chiffres pour ce champion.');
+  return { core: c.core, start: o.start || x.start || [], next: o.next || x.next || [], boots, spells, note: notes.join(' ') };
+}
+const canAram = () => !!window.api.itemsSet && window.api.shell >= 11;
+async function sendAram(id, b, inSelect) { // objets et sorts dans LoL, sur clic seulement
+  const r = await window.api.itemsSet({ aram: true, champ: find(id)?.key, name: nameOf(id), blocks: [['Au départ', b.start], ['Objets, dans l’ordre', b.core], ['Bottes', b.boots ? [b.boots] : []], ['Ensuite, au choix', b.next]].filter(x => x[1].length).map(([name, items]) => ({ name, items })) }); if (r === 'ferme') return 'Le client LoL n’est pas ouvert.';
+  const sp = !inSelect || !b.spells ? '' : await window.api.spellsSet(b.spells.map(s => SPELL[s])); return [r === 'ok' ? `C’est dans LoL : objets${sp === 'ok' ? ' et sorts' : ''}. En jeu, la page de la boutique s’appelle « Pentapick ARAM ${nameOf(id)} ».` : 'LoL a refusé la page d’objets.', inSelect && sp !== 'ok' ? 'Choisis tes sorts toi-même.' : ''].filter(Boolean).join(' ');
+}
 async function loadAr() {
   try { cleanAr(JSON.parse(localStorage.getItem('pentapick-aram'))); } catch {}
   try { const r = await fetch('https://t33270.github.io/Site/aram.json?t=' + Date.now()); if (!r.ok) return; const d = await r.json(); if (cleanAr(d)) try { localStorage.setItem('pentapick-aram', JSON.stringify(d)); } catch {} } catch {}
@@ -48,7 +66,7 @@ async function sendRunes(id, b) { // envoie la page dans le client, sur clic seu
   const kind = kindOf(find(id) || { id, lanes: [b.lane], tags: [] }), sh = [kind === 'adc' ? 5005 : 5008, ['tank', 'engage'].includes(kind) ? 5001 : 5008, 5001], r = await window.api.runesSet({ name: nameOf(id), main: R[main[0]].treeId, sub: R[sub[0]].treeId, ids: [...by(main), ...by(sub), ...sh] });
   return { ok: 'Page de runes prête dans LoL.', plein: 'Toutes tes pages de runes sont prises. Supprimes-en une dans LoL, puis réessaie.', ferme: 'Le client LoL n’est pas ouvert.', attente: 'Un instant…' }[r] || 'LoL a refusé cette page de runes.';
 }
-const SPELL = { Flash: 4, Dot: 14, Teleport: 12, Heal: 7, Barrier: 21, Smite: 11, Exhaust: 3, Haste: 6, Ghost: 6, Boost: 1, Cleanse: 1, Ignite: 14 };
+const SPELL = { Flash: 4, Dot: 14, Teleport: 12, Heal: 7, Barrier: 21, Smite: 11, Exhaust: 3, Haste: 6, Ghost: 6, Boost: 1, Cleanse: 1, Ignite: 14, Snowball: 32, Mana: 13 };
 async function sendAll(id, b, inSelect = true) { // runes, objets et sorts, sur clic seulement
   const runes = await sendRunes(id, b); if (!window.api.itemsSet) return runes; if (/pas ouvert/.test(runes)) return runes;
   const items = await window.api.itemsSet({ champ: find(id)?.key, name: nameOf(id), blocks: [['Au départ', b.start], ['Bottes', [b.boots]], ['Objets, dans l’ordre', b.core], ['Ensuite, au choix', b.next]].filter(x => x[1].length).map(([name, items]) => ({ name, items })) }), sp = b.spells.map(s => SPELL[s]), spells = !inSelect ? 'ok' : sp.length === 2 && sp.every(Boolean) ? await window.api.spellsSet(sp) : 'erreur';

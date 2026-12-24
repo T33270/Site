@@ -39,3 +39,10 @@ Fichier `aram.json`, deux listes complètes (nom anglais, % de victoires, partie
 - ARAM normal : `https://metabot.gg/en/league/aram/tier-list` puis `python3 outils/aram.py aram <patch> FICHIER`
 
 L'outil refuse une liste incomplète ou étrange. Jamais de taux de victoire d'optimisations (augments) : Riot l'interdit.
+
+### Objets et sorts en ARAM (partie `builds` de `aram.json`)
+Une page par champion :
+- ARAM normal : `https://mid.gg/champion/<Id>/aram` (sorts, objets de départ, bottes, objets clés, nombre de parties), source `mid.gg`
+- ARAM du chaos : `https://playaram.gg/en/tuong/<id en minuscules>` (sorts et bottes les plus joués, premier build complet et ses parties), source `playaram.gg`
+
+`python3 outils/aram_objets.py reste <aram|kiwi>` donne les champions à compléter, puis `python3 outils/aram_objets.py ajoute <aram|kiwi> <source> FICHIER`. Format en tête de l'outil. Prendre les sorts et les bottes les plus joués, pas ceux qui gagnent le plus sur très peu de parties. Ne rien inventer : une case inconnue reste vide.
