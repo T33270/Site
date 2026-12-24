@@ -30,3 +30,10 @@ Une ligne par champion, avec tous les adversaires affichés (nom anglais, % de v
     Darius|T|26.24|Zaahen:57.1:399,Akali:56.6:205,Renekton:53.3:488
 
 `python3 outils/counters.py reste` (manquants), `vieux` (à rafraîchir), `ajoute FICHIER`. L'outil refuse les chiffres impossibles et les fiches qui se contredisent. Ne rien deviner : si le tableau manque, on saute le champion.
+
+## ARAM
+Fichier `aram.json`, deux listes complètes (nom anglais, % de victoires, parties si affichées), une ligne par champion :
+- ARAM du chaos : `https://playaram.gg/en/tuong` puis `python3 outils/aram.py kiwi <patch> FICHIER`
+- ARAM normal : `https://metabot.gg/en/league/aram/tier-list` puis `python3 outils/aram.py aram <patch> FICHIER`
+
+L'outil refuse une liste incomplète ou étrange. Jamais de taux de victoire d'optimisations (augments) : Riot l'interdit.

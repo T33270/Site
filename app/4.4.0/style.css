@@ -209,3 +209,7 @@ footer{height:84px;background:#0b0d0f;border-top:1px solid #ffffff1a;padding:0 3
 .rail>h3 small{color:var(--mu);font-weight:600;font-size:15px;margin-left:9px;letter-spacing:0}.xw{position:relative}.xw>.x{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(168px,15.6vw,290px);gap:11px;overflow-x:auto;margin:-7px -40px;padding:7px 40px 12px;scrollbar-width:none}.arr{position:absolute;z-index:4;top:0;bottom:5px;width:42px;border:0;background:#101214d0;font:700 38px/1 Figtree;opacity:0;transition:opacity .15s}.arr.l{left:-40px}.arr.r{right:-40px}.xw:hover .arr,.arr:focus-visible{opacity:1}.arr:hover{background:#101214}
 .livebtn{background:#e5342b;color:#fff;border:0;border-radius:99px;padding:8px 15px;font-weight:700}
 @media(max-width:1180px){.ctx{padding-inline:24px}.crow2{padding-inline:24px}}
+
+/* sélection ARAM : le banc */
+.banc{flex-wrap:nowrap;gap:28px;padding-block:14px}.btip{flex:0 1 430px}.vfoot .btip strong{display:block;font-size:25px;line-height:1.1}.btip small{display:block;margin-top:6px;font:500 15px/1.35 Figtree,sans-serif;color:#c3cbf0}.bl{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:6px}.bl .pk{text-align:left;font-size:19px!important;line-height:1.05;min-width:0}.bl .pk span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl .pk b{display:block;font-weight:600;font-size:17px}.bl .top{background:#fff!important;color:#0a1030}.bl .moi{background:#1554ff!important}
+.vs.ar{top:30px;font-size:29px;padding:7px 16px}

@@ -4,6 +4,7 @@ const small = (id, k = '') => h('div', { className: 'pt ' + k }, face2(id)), ico
 const vsRow = (x, good) => h('button', { className: 'vr', title: `${nameOf(x.id)} : ${fmt(x.d[1])} parties. ${tipVs(x.id)}`, onclick: () => window.api.openMain('counters', x.id) }, small(x.id), h('span', {}, nameOf(x.id)), bar(x.d[0]), h('b', { className: good ? 'up' : 'down' }, pct(x.d[0])));
 function draw() {
   document.body.classList.toggle('thin', thin); if (thin) return $('p').replaceChildren(h('button', { className: 'openit', title: 'Ouvrir Pentapick', onclick: () => { thin = false; window.api.panel('wide'); draw(); } }, h('i', { html: logo('#fff') }), h('span', {}, 'Pentapick')));
+  if (isAram(S)) return drawAram();
   const me = S?.mine.find(p => p.me), id = me && key(me.champ), lane = laneSet || me?.lane || (id && lanesOf(id)[0]) || 'M', foes = (S?.foes || []).map(p => key(p.champ)).filter(Boolean), taken = [...foes, ...(S?.mine || []).filter(p => !p.me).map(p => key(p.champ)), ...(S?.bans || []).map(key)].filter(Boolean);
   const mates = (S?.mine || []).filter(p => !p.me).map(p => key(p.champ)).filter(Boolean);
   const now = `${id || ''}|${S?.step}`; if (now !== seen) { seen = now; tab = S?.step === 'ban' ? 'bans' : id ? 'fiche' : 'picks'; msg = ''; }
@@ -12,6 +13,14 @@ function draw() {
     face2face(lane),
     h('nav', { className: 'tabs' }, tabs.map(([k, t]) => h('button', { 'aria-pressed': k === tab, disabled: k === 'fiche' && !id, onclick: () => { tab = k; draw(); } }, t))),
     h('main', {}, ({ picks, bans, fiche, equipes })[tab === 'fiche' && !id ? 'picks' : tab]({ id, lane, foes, taken, mates }).flat().filter(Boolean)), h('footer', {}, CT.patch ? `Duels ${CT.source}, patch ${CT.patch}, Émeraude et plus` : 'Chargement des duels…'));
+}
+function drawAram() { // ARAM : le banc classé et ton équipe, sans postes
+  const v = versus(S), L = benchOf(S), tip = benchTip(L), src = AR[S.aram], miss = lacks(v.us.map(x => x.id).filter(Boolean)), t = team(v.us.map(x => x.id).filter(Boolean));
+  $('p').replaceChildren(h('header', {}, h('i', { html: logo('#fff') }), h('strong', {}, 'Pentapick'), h('button', { title: 'Réduire', 'aria-label': 'Réduire', onclick: () => { thin = true; window.api.panel('thin'); draw(); } }, '–'), h('button', { title: 'Fermer', 'aria-label': 'Fermer', onclick: () => window.api.panel('close') }, '×')),
+    h('section', { className: 'duels' }, h('div', { className: 'hd un' }, h('b', {}, arName(S))), v.us.map(x => h('button', { className: 'rw', disabled: !x.id, title: x.id ? `Guide de ${nameOf(x.id)}` : '', onclick: () => window.api.openMain('guide', x.id) }, h('span', { className: 'hf l un' + (x.id ? '' : ' q') }, x.id ? h('i', { '--p': wide(x.id) }) : null, h('span', {}, x.me ? 'Toi' : '', h('strong', {}, x.id ? nameOf(x.id) : '?'))), h('b', { className: 'aw' }, arWin(x.id, S) ? pct(arWin(x.id, S)) : ''))), t ? h('div', { className: 'vst sm' }, dmgBar(t)) : null),
+    h('main', {}, tip ? h('p', { className: 'alert' }, tip) : null, miss.map(([, x]) => h('p', { className: 'tip' }, x)), head('Champions disponibles', L.length > 1 ? '' : 'Aucun pour l’instant'),
+      L.map((x, i) => h('button', { className: 'pk' + (i < 3 ? ' top' : ''), onclick: () => window.api.openMain('guide', x.id) }, small(x.id), h('div', {}, h('strong', {}, nameOf(x.id)), h('small', {}, x.fill ? 'Comble ce qui vous manque' : x.me ? 'Ton champion' : '')), x.w ? h('b', { className: x.w >= 50 ? 'up' : 'down' }, pct(x.w)) : null))),
+    h('footer', {}, src ? `Victoires en ${arName(S)}, ${src.source}, patch ${src.patch}` : 'Chargement des chiffres ARAM…'));
 }
 const WHO = { T: 'tops', J: 'junglers', M: 'mids', A: 'ADC', S: 'supports' }, wide = id => `url(${splashUrl(id)})`;
 function face2face(lane) { // une ligne par poste : ton équipe à gauche, les ennemis à droite. Un clic choisit le poste
@@ -41,4 +50,4 @@ function equipes({ id, foes, mates }) {
 }
 function load(d) { if (!d?.champs) return; D = { ...d, live: true }; champs = d.champs.map(c => ({ ...c, lanes: known.get(c.id) || [...new Set((c.tags || []).map(t => byClass[t]).filter(Boolean))] })); duelMemo.clear(); draw(); }
 onInfo = draw; window.api.onCs(s => { if (!s) { S = null; laneSet = ''; seen = ''; return; } S = s; draw(); });
-(async () => { load(await window.api.cached()); S = await window.api.csGet(); if (!champs[0].key) load(await window.api.latest()); draw(); loadInfo(); loadCt().then(draw); window.api.meta().then(m => { cleanMeta(m); draw(); }); })();
+(async () => { load(await window.api.cached()); S = await window.api.csGet(); if (!champs[0].key) load(await window.api.latest()); draw(); loadInfo(); loadCt().then(draw); loadAr().then(draw); window.api.meta().then(m => { cleanMeta(m); draw(); }); })();

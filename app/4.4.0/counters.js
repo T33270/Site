@@ -18,6 +18,21 @@ const sure = ([w, g]) => (w * g + 50 * 150) / (g + 150); // peu de parties : on 
 function matchups(id, lane) { const k = id + lane; if (!duelMemo.has(k)) duelMemo.set(k, champs.filter(c => c.id !== id).map(c => ({ id: c.id, d: duel(id, c.id, lane) })).filter(x => x.d).map(x => ({ ...x, s: sure(x.d) })).sort((a, b) => a.s - b.s)); return duelMemo.get(k); }
 const byPct = (l, down) => l.slice().sort((a, b) => down ? b.d[0] - a.d[0] : a.d[0] - b.d[0]); // affichage dans l'ordre des pourcentages
 const lanesOf = id => { const m = CT.list[id]?.lane, l = find(id)?.lanes || []; return [...new Set([...(m ? [m] : []), ...l])]; };
+// ---- ARAM : force de chaque champion dans ce mode, et choix sur le banc ----
+let AR = {}; const isAram = s => !!s?.aram;
+function cleanAr(d) { try { const out = {}; for (const k of ['aram', 'kiwi']) { const m = d.modes[k], list = {}; if (!m) continue; for (const [id, w] of Object.entries(m.list)) if (okId(id) && w > 30 && w < 70) list[id] = +w; if (Object.keys(list).length > 100) out[k] = { patch: String(m.patch).slice(0, 8), source: String(m.source).slice(0, 30), list }; } if (Object.keys(out).length) { AR = out; return true; } } catch {} }
+async function loadAr() {
+  try { cleanAr(JSON.parse(localStorage.getItem('pentapick-aram'))); } catch {}
+  try { const r = await fetch('https://t33270.github.io/Site/aram.json?t=' + Date.now()); if (!r.ok) return; const d = await r.json(); if (cleanAr(d)) try { localStorage.setItem('pentapick-aram', JSON.stringify(d)); } catch {} } catch {}
+}
+const arName = s => s?.aram === 'kiwi' ? 'ARAM du chaos' : 'ARAM', arWin = (id, s) => id && AR[s.aram]?.list[id] || null;
+function benchOf(s) { // champions du banc et le tien, du meilleur au moins bon : force du mode, puis ce qui manque à l'équipe
+  const k = n => byKey(n)?.id, me = k(s.mine.find(p => p.me)?.champ), mates = s.mine.filter(p => !p.me).map(p => k(p.champ)).filter(Boolean), need = lacks(mates);
+  return [...new Set([me, ...(s.bench || []).map(k)])].filter(Boolean).map(id => { const w = arWin(id, s), fill = need.length > 0 && fills(find(id), need); return { id, w, fill, me: id === me, s: (w ?? 49) + (fill ? 1.5 : 0) }; }).sort((a, b) => b.s - a.s);
+}
+function benchTip(l) { // un conseil seulement si l'écart est net
+  const me = l.find(x => x.me), top = l[0]; if (!top || !top.w) return ''; if (!me) return `Le plus fort du lot : ${nameOf(top.id)}.`; if (top === me || top.s - me.s < 1.5) return l.length > 1 ? `Garde ${nameOf(me.id)} : rien de nettement mieux.` : ''; return top.w > (me.w || 0) + .5 ? `Prends ${nameOf(top.id)} : ${pct(top.w)} de victoires${me.w ? `, contre ${pct(me.w)} pour ${nameOf(me.id)}` : ''}.` : `Prends ${nameOf(top.id)} : il comble ce qui vous manque.`;
+}
 const tierOf = (id, lane) => { const r = META.ranks.find(r => r.k === state.rank) || META.ranks[0]; return (r?.tiers[lane] || META.ranks.find(x => x.tiers[lane])?.tiers[lane] || []).find(x => x[0] === id) || null; };
 function bestPicks(lane, foes, taken = [], need = []) { // méta du poste, corrigée par les ennemis déjà visibles
   const out = []; for (const c of champs) { if (taken.includes(c.id)) continue; const t = tierOf(c.id, lane); if (!t && !(c.lanes.includes(lane) || CT.list[c.id]?.lane === lane)) continue; const ds = foes.map(f => ({ id: f, d: duel(c.id, f, lane) })).filter(x => x.d); if (!t && !ds.length) continue;
