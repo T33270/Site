@@ -213,3 +213,5 @@ footer{height:84px;background:#0b0d0f;border-top:1px solid #ffffff1a;padding:0 3
 /* sélection ARAM : le banc */
 .banc{flex-wrap:nowrap;gap:28px;padding-block:14px}.btip{flex:0 1 430px}.vfoot .btip strong{display:block;font-size:25px;line-height:1.1}.btip small{display:block;margin-top:6px;font:500 15px/1.35 Figtree,sans-serif;color:#c3cbf0}.bl{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:6px}.bl .pk{text-align:left;font-size:19px!important;line-height:1.05;min-width:0}.bl .pk span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl .pk b{display:block;font-weight:600;font-size:17px}.bl .top{background:#fff!important;color:#0a1030}.bl .moi{background:#1554ff!important}
 .vs.ar{top:30px;font-size:29px;padding:7px 16px}
+/* emblème */
+.brand .logo{width:40px;height:37px}.hub .logo{width:88%}.emb{position:absolute;z-index:2;left:var(--c);top:43%;width:clamp(130px,12vw,230px);translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 6px 22px #000a);transition:left .45s cubic-bezier(.2,.8,.2,1)}

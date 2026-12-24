@@ -18,6 +18,7 @@ RENDER.start = () => {
   put('start', h('div', { className: 'worlds' },
     half('l', 'pk-lol', '#0b2f8f', 'Yasuo', 'League of Legends', `Patch ${META.patch}${j ? `, ${nameOf(j[0])} en tête de la jungle` : ''}`, go('lol', 'hub'), ['Champions', go('lol', 'meta')], ['Mes parties', go('lol', 'carnet')], ['Overlays', go('lol', 'overlays')]),
     half('r', 'pk-tft', '#056a5f', 'Vex', 'Teamfight Tactics', `Les compos fortes du set ${TFT.set}`, go('tft', 'tft', () => { compOpen = null; RENDER.tft(); }), ['Compos', go('tft', 'tft', () => { compOpen = null; RENDER.tft(); })], ['Tire-moi une compo', go('tft', 'tft', () => { compOpen = pick(TFT.comps).name; jingle(); confetti(); RENDER.tft(); })]),
+    h('img', { className: 'emb', src: 'icon.png', alt: '' }),
     h('label', { className: 'check askme' }, h('input', { type: 'checkbox', checked: !state.ask, onchange: e => { state.ask = !e.target.checked; save(); } }), 'La prochaine fois, ouvrir directement mon dernier choix')));
 };
 

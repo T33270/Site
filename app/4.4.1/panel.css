@@ -30,3 +30,4 @@ em{background:#3a4890;color:#fff;border-radius:3px}em.sp{background:#fff;color:#
 .vst{padding:7px 12px 8px;background:#05081a;border-bottom:3px solid #0a1030}.vst .odds{gap:3px 8px;font:600 14px/1.1 Saira}.vst .odds b{font-size:23px}.vst .odds i{height:6px}.vst .dms{gap:16px}.vst .dmg{margin-top:6px;gap:3px}.vst .dbar{height:5px}.vst .dleg{font:600 13px/1 Saira}
 
 .hd.un{grid-template-columns:1fr}.hf.un i{width:75%}.aw{position:absolute;z-index:2;right:10px;top:50%;translate:0 -50%;font:800 21px/1 Saira;color:#0a1030}
+header i{width:28px;height:26px}
