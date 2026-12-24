@@ -1,5 +1,5 @@
 // Mascotte et logo originaux de Pentapick, dessinés en SVG
-const INK = '#24143f';
+const INK = '#101214';
 const pt = (r, i, cy = 0) => { const a = (i * 72 - 90) * Math.PI / 180; return [(r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)]; };
 const penta = r => 'M' + [0, 1, 2, 3, 4].map(i => pt(r, i).join(' ')).join('L') + 'Z';
 function face(o = {}) {
@@ -13,7 +13,7 @@ const at = (x, y, s, g, r = 0) => `<g transform="translate(${x} ${y}) scale(${s}
 const slices = (r, n = 5) => Array.from({ length: n }, (_, i) => { const [a, b] = pt(r, i), [c, d] = pt(r, (i + 1) % 5); return `<path d="M0 0L${a} ${b}L${c} ${d}Z" fill="${COLORS[i]}" stroke="${COLORS[i]}" stroke-width="1"/>`; }).join('');
 const logoArt = (rim = INK) => `<path d="${penta(74)}" fill="${rim}" stroke="${rim}" stroke-width="42" stroke-linejoin="round"/><path d="${penta(74)}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>${slices(80)}<circle r="37" fill="#fff"/><g transform="scale(.8) translate(0 -3)">${face({ wink: 1 })}</g>`;
 const svg = (vb, g, cls = '') => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${g}</svg>`;
-const logo = rim => svg('-102 -102 204 204', logoArt(rim), 'logo');
+const logo = (c = '#fff', d = '#101214') => svg('0 0 24 24', `<path d="M12 1.5L22.5 9.2L18.5 21.5H5.5L1.5 9.2Z" fill="${c}"/><path d="M8.5 17V7.5H13a3 3 0 0 1 0 6H8.5" fill="none" stroke="${d}" stroke-width="2.4"/>`, 'logo');
 function miniWheel(r) {
   let s = `<circle r="${r + 9}" fill="${INK}"/>`;
   for (let i = 0; i < 10; i++) { const h = Math.PI / 10, x = r * Math.sin(h), y = -r * Math.cos(h); s += `<path transform="rotate(${i * 36})" d="M0 0L${-x} ${y}A${r} ${r} 0 0 1 ${x} ${y}Z" fill="${COLORS[i % 5]}"/>`; }

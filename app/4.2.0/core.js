@@ -68,12 +68,12 @@ const count = k => { state.n[k]++; trophies(); };
 function addLog(id) { state.log.push({ id, t: Date.now(), r: 0 }); state.log = state.log.slice(-200); save(); }
 
 // ---- Navigation ----
-const TITLES = { hub: '', roulette: 'Roulette des champions', imp: 'Imposteur', build: 'Build du chaos', meta: 'La méta', theme: 'Équipe à thème', guide: 'Guides', quiz: 'Salle de quiz', stuff: 'Runes et objets', counters: 'Counters', start: '', tft: 'Teamfight Tactics', overlays: 'Overlays', carnet: 'Historique', bilan: 'Bilan', partie: 'Partie en cours', trophees: 'Trophées' };
-let mode = 'hub'; const RENDER = {};
+const TITLES = { hub: '', roulette: 'Roulette des champions', imp: 'Imposteur', build: 'Build du chaos', meta: 'La méta', theme: 'Équipe à thème', guide: 'Guides', quiz: 'Salle de quiz', stuff: 'Runes et objets', counters: 'Counters', select: 'Sélection', start: '', tft: 'Teamfight Tactics', overlays: 'Overlays', carnet: 'Historique', bilan: 'Bilan', partie: 'Partie en cours', trophees: 'Trophées' };
+let mode = 'hub', onShow = null; const RENDER = {};
 function show(m, ev) {
   if (mode === 'quiz' && m !== 'quiz' && !R.online) quizStop();
   if (RENDER[m]) RENDER[m]();
   if (m === mode) return;
-  $('s-' + mode).hidden = true; $('s-' + m).hidden = false; mode = m; document.body.dataset.mode = m; $('title').textContent = TITLES[m];
-  if (ev?.clientX && !calm()) $('screen').animate([{ clipPath: `circle(0 at ${ev.clientX}px ${ev.clientY - 64}px)` }, { clipPath: `circle(150% at ${ev.clientX}px ${ev.clientY - 64}px)` }], { duration: 420, easing: 'cubic-bezier(.3,0,.2,1)' });
+  $('s-' + mode).hidden = true; $('s-' + m).hidden = false; mode = m; document.body.dataset.mode = m; $('title').textContent = TITLES[m]; onShow?.(m);
+  if (ev?.clientX && !calm()) $('screen').animate([{ clipPath: `circle(0 at ${ev.clientX}px ${ev.clientY}px)` }, { clipPath: `circle(150% at ${ev.clientX}px ${ev.clientY}px)` }], { duration: 420, easing: 'cubic-bezier(.3,0,.2,1)' });
 }

@@ -2,15 +2,12 @@ const V = {}; let imp = { phase: 'off' }, impTimer = null, qz = null, streak = 0
 const tag = id => { const p = who(id); return h('span', { className: 'tag', '--c': COLORS[seat(id)] }, p ? p.name : ''); };
 const btn = (label, fn, cls = 'big') => h('button', { className: cls, onclick: fn }, label);
 const play = (m, o) => request({ t: 'play', mode: m, o });
-const intro = (art, text, ...b) => h('div', { className: 'intro' }, h('div', { className: 'art', html: ART[art]() }), h('p', {}, text), ...b);
+const intro = (art, text, ...b) => h('div', { className: 'intro' }, h('h2', {}, TITLES[art]), h('p', {}, text), h('div', { className: 'go' }, ...b));
 const put = (m, ...k) => $('s-' + m).replaceChildren(...k.flat().filter(x => x != null && x !== false && x !== ''));
 function clearViews() { for (const k in V) delete V[k]; imp = { phase: 'off' }; qz = null; streak = 0; clearInterval(impTimer); }
 
 const GAMES = [['roulette', 'Roulette', 'Un champion au hasard, pour toi ou pour toute l’équipe'], ['imp', 'Imposteur', 'L’un de vous sabote la partie, trouvez qui'], ['quiz', 'Salle de quiz', 'Neuf quiz chronométrés. Plus tu réponds vite, plus tu marques.'], ['build', 'Build du chaos', 'Objets, sorts et rune au hasard'], ['theme', 'Équipe à thème', 'Que des yordles, zéro mana…']];
-const SERIOUS = [['meta', 'Méta', 'Les S-tier selon ton rang'], ['counters', 'Counters', 'Qui bat qui, et comment jouer contre'], ['stuff', 'Runes et objets', 'Le build de ton champion'], ['guide', 'Guides', 'Combos et sorts à monter'], ['carnet', 'Historique', 'Tes parties et tes progrès']];
-const tile = ([m, t, d]) => h('button', { className: 'tile t-' + m, onclick: e => { pop(); show(m, e); } }, h('div', { className: 'art', html: ART[m]() }), h('div', {}, h('strong', {}, t), h('span', {}, d)));
-function hub() { $('tiles').replaceChildren(h('div', { className: 'zone' }, h('h2', {}, 'Mini-jeux'), h('div', { className: 'games' }, GAMES.map(tile))), h('div', { className: 'zone' }, h('h2', {}, 'Sérieux'), h('div', { className: 'serious' }, SERIOUS.map(tile)))); }
-
+const SERIOUS = [['meta', 'Champions', 'La méta selon ton rang'], ['counters', 'Counters', 'Qui bat qui, et comment jouer contre'], ['stuff', 'Runes et objets', 'Le build de ton champion'], ['guide', 'Guides', 'Combos et sorts à monter'], ['select', 'Sélection', 'Ton équipe face à la leur'], ['overlays', 'Overlays', 'Ce qui s’affiche en jeu'], ['carnet', 'Mes parties', 'Ton historique et tes progrès']];
 function onPlay(m) {
   V[m.mode] = m.data; pop();
   if (m.mode === 'build') count('build');
@@ -36,29 +33,20 @@ RENDER.theme = () => {
 let metaLane = 'T', guideId = null; const kits = {};
 const rankNow = () => META.ranks.find(r => r.k === state.rank) || META.ranks.find(r => r.k === 'emerald') || META.ranks[0];
 function laneMeta(l) { const r = rankNow(); if (r.tiers[l]) return [r.tiers[l], r]; const e = META.ranks.find(x => x.tiers[l]); return [e?.tiers[l] || [], e, true]; }
-RENDER.meta = () => {
-  const [rows, from, other] = laneMeta(metaLane);
-  put('meta', h('div', { className: 'ranks', role: 'group', 'aria-label': 'Rang' }, META.ranks.map(r => h('button', { className: 'r-' + r.k, 'aria-pressed': r === rankNow(), onclick: () => { state.rank = r.k; save(); pop(); RENDER.meta(); } }, h('i'), r.label))),
-    h('div', { className: 'tabs' }, ['T', 'J', 'M', 'A', 'S'].map(l => h('button', { 'aria-pressed': l === metaLane, onclick: () => { metaLane = l; pop(); RENDER.meta(); } }, LANES[l]))),
-    other && h('p', { className: 'warn' }, `Pas encore de chiffres ${LANES[metaLane]} pour ce rang : voici ceux de « ${from?.label} ».`),
-    h('div', { className: 'metas' }, ['S+', 'S'].map(t => { const l = rows.filter(r => r[1] === t); return l.length && h('div', { className: 'tier' + (t === 'S' ? ' s' : '') }, h('strong', { className: 'badge' }, t),
-      h('div', { className: 'mgrid' }, l.map(([id, , w]) => h('button', { className: 'card mc', title: `Voir le guide de ${nameOf(id)}`, onclick: e => openGuide(id, e) }, h('div', { className: 'portrait' }, face2(id)), h('div', {}, h('strong', {}, nameOf(id)), h('span', {}, `${w.toFixed(1).replace('.', ',')} % de victoires`)))))); }).filter(Boolean)),
-    h('p', { className: 'note' }, `Patch ${META.patch}, ${from?.label}. Source : ${from?.source}, relevé le ${new Date(META.date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}. Clique sur un champion pour son guide.`));
-};
 function openGuide(id, ev) { guideId = id; count('guide'); show('guide', ev); if (mode === 'guide') RENDER.guide(); }
 const keys = s => h('div', { className: 'combo' }, s.split(' ').map(t => h('span', {}, t.split('+').flatMap((k, i) => [i ? h('em', {}, '+') : null, k === '.' ? h('kbd', { className: 'aa' }, 'Auto') : h('kbd', { className: 'k' + k[0] }, k[0], k[1] ? h('sub', {}, k[1]) : null)]))));
 RENDER.guide = () => {
   const old = $('gsearch'), q = plain(old?.value || ''), focus = document.activeElement === old, top = $('s-guide').querySelector('.glist')?.scrollTop || 0;
   const input = h('input', { type: 'search', id: 'gsearch', placeholder: 'Chercher un champion', 'aria-label': 'Chercher un champion', value: old?.value || '', oninput: () => RENDER.guide() });
   const list = h('div', { className: 'glist' }, champs.filter(c => plain(c.name).includes(q)).map(c => h('button', { className: 'champ' + (c.id === guideId ? ' cur' : ''), title: c.name, onclick: () => openGuide(c.id) }, face2(c.id))));
-  put('guide', h('div', { className: 'gside' }, input, list), guideId ? guideCard(guideId) : h('div', { className: 'intro' }, h('div', { className: 'art', html: ART.guide() }), h('p', {}, 'Choisis un champion : ordre des sorts, enchaînements et conseil pour bien débuter.'), mine()?.champ && btn(`Guide de ${nameOf(mine().champ)}`, () => openGuide(mine().champ))));
+  put('guide', h('div', { className: 'gside' }, input, list), guideId ? guideCard(guideId) : h('div', { className: 'intro' }, h('h2', {}, 'Guides'), h('p', {}, 'Choisis un champion : ordre des sorts, enchaînements et conseil pour bien débuter.'), mine()?.champ && btn(`Guide de ${nameOf(mine().champ)}`, () => openGuide(mine().champ))));
   list.scrollTop = top; if (focus) { input.focus(); input.setSelectionRange(99, 99); }
 };
 function guideCard(id) {
   const g = GUIDES[id], c = find(id), kit = kits[id], txt = s => new DOMParser().parseFromString(String(s || ''), 'text/html').body.textContent;
   if (kit === undefined) { kits[id] = null; window.api.kit(id).then(k => { kits[id] = k || undefined; if (k && mode === 'guide' && guideId === id) RENDER.guide(); }); }
   const lanes = ['T', 'J', 'M', 'A', 'S'].flatMap(l => { const r = laneMeta(l)[0].find(x => x[0] === id); return r ? [`${r[1]} ${LANES[l]}`] : []; });
-  return h('div', { className: 'guide' }, h('div', { className: 'ghead' }, h('div', { className: 'portrait' }, face2(id)), h('div', {}, h('h2', {}, nameOf(id)), h('span', {}, c?.lanes.map(l => LANES[l]).join(', ') || ''), lanes.map(l => h('span', { className: 'tag', '--c': '#ffc938' }, l))), h('span', { className: 'gbtns' }, btn('Ses counters', e => openCounters(id, e), 'mid'), btn('Runes et objets', e => openStuff(id, e), 'mid'), btn('Voir sur u.gg', () => window.api.ugg(id), 'mid'))),
+  return h('div', { className: 'guide' }, h('div', { className: 'ghead', '--art': `url(${splashUrl(id)})` }, h('div', { className: 'portrait' }, face2(id)), h('div', {}, h('h2', {}, nameOf(id)), h('span', {}, c?.lanes.map(l => LANES[l]).join(', ') || ''), lanes.map(l => h('span', { className: 'tag', '--c': '#ffc938' }, l))), h('span', { className: 'gbtns' }, btn('Ses counters', e => openCounters(id, e), 'mid'), btn('Runes et objets', e => openStuff(id, e), 'mid'), btn('Voir sur u.gg', () => window.api.ugg(id), 'mid'))),
     g ? [h('div', { className: 'gtop' }, h('div', { className: 'card' }, h('h3', {}, `Monte ton ${g[0][0]} en premier`), h('div', { className: 'combo max' }, [...g[0]].map((k, i) => h('span', {}, i ? h('em', {}, 'puis') : null, h('kbd', { className: 'k' + k }, k)))), h('p', {}, 'Et un point dans R aux niveaux 6, 11 et 16.')), h('div', { className: 'card' }, h('h3', {}, 'À retenir'), h('p', {}, g[3]))),
       h('div', { className: 'card' }, h('h3', {}, 'Échange rapide'), keys(g[1])), h('div', { className: 'card' }, h('h3', {}, 'Combat complet'), keys(g[2]), h('p', { className: 'legend' }, '« Auto » : attaque de base. Un petit 2 ou 3 : relance du même sort.'))] : h('div', { className: 'card' }, h('p', {}, 'Ce champion est trop récent : sa fiche arrive dans une prochaine version. Regarde son build sur u.gg en attendant.')),
     kit && h('div', { className: 'card kit' }, h('h3', {}, 'Ses sorts'), [['P', kit.passive, 'passive'], ...kit.spells.map((s, i) => ['AZER'[i], s, 'spell'])].map(([k, s, d]) => h('div', { className: 'sp' }, img(`${DD}/${D.version}/img/${d}/${s.img}`, s.name), h('kbd', { className: 'k' + k }, k), h('p', {}, h('strong', {}, s.name), ' ', txt(s.desc))))));
@@ -81,7 +69,7 @@ function answer(i) { if (!qz?.q || qz.mine != null || qz.end || !qz.q.opts[i]) r
 addEventListener('keydown', e => { if (mode === 'quiz' && /^[1-4]$/.test(e.key) && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) answer(+e.key - 1); });
 RENDER.quiz = () => {
   clearInterval(qTick);
-  if (!qz) return put('quiz', h('p', { className: 'lead' }, `10 questions, 15 secondes chacune. Réponds vite : de 1 000 points au départ à 300 à la fin.`),
+  if (!qz) return put('quiz', h('h2', { className: 'shout' }, 'Salle de quiz'), h('p', { className: 'lead' }, `10 questions, 15 secondes chacune. Réponds vite : de 1 000 points au départ à 300 à la fin.`),
     h('div', { className: 'qmenu' }, Object.entries(QUIZZES).map(([k, [t, d]], i) => h('button', { className: 'qtile' + (k === 'mix' ? ' wide' : ''), '--c': ['#ffc938', '#ff6b5e', '#5cbcff', '#3fd6a6', '#b99bff', '#ff9fc4', '#ff8a6b', '#8f9dff', '#ffe08a'][i], onclick: () => startQuiz(k) }, h('strong', {}, t), h('span', {}, d), h('em', {}, state.records[k] ? `Record : ${fmt(state.records[k])}` : 'Pas encore joué')))),
     R.online ? h('p', { className: 'note' }, 'Le quiz se lance pour tout le salon.') : '');
   const board = () => h('div', { className: 'scores' }, [...R.players].sort((a, b) => (qz.score[b.id] || 0) - (qz.score[a.id] || 0)).map(p => h('div', {}, R.online ? tag(p.id) : h('span', {}, 'Score'), h('strong', {}, fmt(qz.score[p.id])), qz.end?.got[p.id] ? h('b', {}, `+${fmt(qz.end.got[p.id])}`) : null)));
@@ -118,7 +106,7 @@ RENDER.imp = () => {
   clearInterval(impTimer);
   if (imp.phase === 'off') {
     const n = R.online ? R.players.length : 1, ok = n >= 3;
-    return put('imp', h('div', { className: 'split' }, h('div', { className: 'art', html: ART.imp() }), h('div', {}, h('ol', { className: 'rules' }, ['Chacun reçoit un rôle secret. Un seul joueur est l’imposteur.', 'L’imposteur a 3 sabotages à placer. Les autres ont une consigne bizarre, pour brouiller les pistes.', 'Après la partie de LoL, tout le monde vote et les rôles sont révélés.'].map(t => h('li', {}, t))),
+    return put('imp', h('div', { className: 'split' }, h('div', { className: 'art', html: ART.imp() }), h('div', {}, h('h2', { className: 'shout' }, 'Imposteur'), h('ol', { className: 'rules' }, ['Chacun reçoit un rôle secret. Un seul joueur est l’imposteur.', 'L’imposteur a 3 sabotages à placer. Les autres ont une consigne bizarre, pour brouiller les pistes.', 'Après la partie de LoL, tout le monde vote et les rôles sont révélés.'].map(t => h('li', {}, t))),
       ok ? btn(`Distribuer les rôles (${n} joueurs)`, () => request({ t: 'imp-start' })) : h('p', { className: 'need' }, R.online ? `Encore ${3 - n} joueur${3 - n > 1 ? 's' : ''} à attendre dans le salon.` : 'Crée un salon en bas de l’écran et invite au moins 2 amis.'),
       h('p', { className: 'note' }, 'À jouer entre vous, en partie personnalisée ou en normale à 5. Pas en classée, ni avec des inconnus dans l’équipe.'))));
   }
@@ -152,4 +140,4 @@ RENDER.carnet = () => {
     h('div', { className: 'rows log' }, L.slice(-40).reverse().map(l => h('div', { className: 'card entry' }, h('div', { className: 'portrait' }, face2(l.id)), h('div', { className: 'who' }, h('strong', {}, nameOf(l.id)), h('span', {}, new Date(l.t).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }))),
       h('button', { className: 'mid win', 'aria-pressed': l.r === 1, onclick: () => mark(l, 1) }, 'Gagné'), h('button', { className: 'mid lose', 'aria-pressed': l.r === 2, onclick: () => mark(l, 2) }, 'Perdu')))));
 };
-RENDER.trophees = () => put('trophees', h('p', { className: 'lead' }, `${state.tro.length} sur ${TROPHIES.length}`), h('div', { className: 'cups' }, TROPHIES.map(([id, n, d]) => { const on = state.tro.includes(id); return h('div', { className: 'cup' + (on ? ' on' : '') }, h('div', { className: 'art', html: ART.cup(on) }), h('div', {}, h('strong', {}, n), h('span', {}, d))); })));
+RENDER.trophees = () => put('trophees', h('h2', { className: 'shout' }, 'Trophées'), h('p', { className: 'lead' }, `${state.tro.length} sur ${TROPHIES.length}`), h('div', { className: 'cups' }, TROPHIES.map(([id, n, d]) => { const on = state.tro.includes(id); return h('div', { className: 'cup' + (on ? ' on' : '') }, h('div', { className: 'art', html: ART.cup(on) }), h('div', {}, h('strong', {}, n), h('span', {}, d))); })));

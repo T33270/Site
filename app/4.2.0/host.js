@@ -91,7 +91,7 @@ async function makeQ(r) {
   if (kind === 'titre') return right.title ? champQ({ text: right.title }) : null;
   if (kind === 'intrus') {
     const sure = champs.filter(c => c.range && !MIXED_RANGE.includes(c.id)), far = sure.filter(c => c.range >= 450), near = sure.filter(c => c.range <= 250), odd = rand(2); if (far.length < 3 || near.length < 3) return null;
-    const one = pick(odd ? far : near), o = shuffle([one, ...shuffle(odd ? near : far).slice(0, 3)]); return { kind, text: odd ? 'Un seul attaque à distance. Lequel ?' : 'Un seul attaque au corps à corps. Lequel ?', opts: o.map(c => ({ c: c.id })), right: o.indexOf(one) };
+    const one = pick(odd ? far : near), o = shuffle([one, ...shuffle(odd ? near : far).slice(0, 3)]); return { kind, text: odd ? 'Un seul attaque à distance. Lequel ?' : 'Un seul attaque au corps à corps. Lequel ?', opts: o.map(c => ({ c: c.id })), right: o.indexOf(one) };
   }
   if (kind === 'objet') { if (D.items.length < 4) return null; const o = shuffle(D.items).slice(0, 4), k = rand(4); return { kind, item: o[k].id, opts: o.map(i => ({ l: i.name })), right: k }; }
   const kit = await window.api.kit(right.id); if (!kit) return null;

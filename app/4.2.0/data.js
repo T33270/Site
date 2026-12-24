@@ -1,6 +1,6 @@
 const LANES = { '*': 'Tous', T: 'Top', J: 'Jungle', M: 'Mid', A: 'ADC', S: 'Support' };
 const COLORS = ['#ff6b5e', '#ffc938', '#3fd6a6', '#5cbcff', '#b99bff'];
-const REACTS = ['GG', 'MDR', 'Aïe', 'Louche !', 'On y va'];
+const REACTS = ['GG', 'MDR', 'Aïe', 'Louche !', 'On y va'];
 
 // Missions secrètes de l'imposteur : gênantes, jamais insultantes, jamais AFK
 const SABOTAGE = ['Rate volontairement ton ultime dans deux combats.', 'Achète un objet absurde pour ton champion et garde-le.', 'Vole un camp à ton jungler.',
@@ -32,9 +32,9 @@ const THEMES = [
   { name: 'Ionia', set: ids('Yasuo Yone Ahri Akali Shen Zed Kennen Irelia Karma LeeSin MasterYi Syndra Xayah Rakan Varus Jhin Lillia Sett Ivern MonkeyKing') },
   { name: 'Shurima', set: ids('Azir Nasus Renekton Xerath Sivir Taliyah Amumu Rammus Akshan KSante') },
   { name: 'La même initiale', letter: true }];
-const QUIZZES = { mix: ['Le grand mélange', 'Tous les quiz à la suite'], zoom: ['Zoom', 'Reconnais le champion sur un détail'], sort: ['À qui est ce sort ?', 'Une icône, quatre champions'],
-  touche: ['Quelle touche ?', 'A, Z, E ou R'], desc: ['Sort mystère', 'Devine d’après la description'], titre: ['Les surnoms', 'Qui se cache derrière ce titre ?'],
-  objet: ['Le bon objet', 'Retrouve son nom'], intrus: ['L’intrus', 'Un des quatre n’a rien à faire là'], lettres: ['Lettres mélangées', 'Remets le nom dans l’ordre'] };
+const QUIZZES = { mix: ['Le grand mélange', 'Tous les quiz à la suite'], zoom: ['Zoom', 'Reconnais le champion sur un détail'], sort: ['À qui est ce sort ?', 'Une icône, quatre champions'],
+  touche: ['Quelle touche ?', 'A, Z, E ou R'], desc: ['Sort mystère', 'Devine d’après la description'], titre: ['Les surnoms', 'Qui se cache derrière ce titre ?'],
+  objet: ['Le bon objet', 'Retrouve son nom'], intrus: ['L’intrus', 'Un des quatre n’a rien à faire là'], lettres: ['Lettres mélangées', 'Remets le nom dans l’ordre'] };
 const TROPHIES = [['first', 'Premier tour', 'Lancer la roulette une fois', s => s.n.spin >= 1], ['ten', 'Habitué', 'Lancer la roulette 10 fois', s => s.n.spin >= 10],
   ['fifty', 'La roue m’appartient', 'Lancer la roulette 50 fois', s => s.n.spin >= 50], ['full', 'Équipe au complet', 'Être 5 dans un salon', s => s.n.full >= 1],
   ['win', 'Ça paye', 'Noter une victoire', s => s.log.some(l => l.r === 1)], ['win3', 'Intouchable', 'Noter 3 victoires de suite', s => { const r = s.log.filter(l => l.r).slice(-3); return r.length === 3 && r.every(l => l.r === 1); }],

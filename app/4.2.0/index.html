@@ -6,16 +6,19 @@
 <header>
   <button class="brand" id="home" aria-label="Pentapick, retour au hub"></button>
   <h1 id="title"></h1>
-  <nav><button id="live" hidden>Partie en cours</button><button id="game" hidden>Changer de jeu</button><button data-go="overlays">Overlays</button><button data-go="trophees">Trophées</button><i></i>
-    <button id="sound" aria-pressed="true">Son</button><button id="pin" aria-pressed="false" title="Garde Pentapick au-dessus des autres fenêtres">Premier plan</button><button id="full">Plein écran</button></nav>
+  <nav class="links"><button data-go="meta">Champions</button><button data-go="select">Sélection</button><button data-go="overlays">Overlays</button><button data-go="carnet">Mes parties</button><button data-go="tft">TFT</button></nav>
+  <div class="tools"><button id="live" hidden>Partie en cours</button><button class="mid" id="game" hidden>LoL ou TFT</button>
+    <details class="more" id="more"><summary>Réglages</summary><div><button data-go="trophees">Trophées</button><button id="sound" aria-pressed="true">Son</button><button id="pin" aria-pressed="false" title="Garde Pentapick au-dessus des autres fenêtres">Premier plan</button><button id="full">Plein écran</button></div></details></div>
 </header>
 <div id="screen">
-  <section id="s-hub"><div class="tiles" id="tiles"></div></section>
+  <div id="bgart" aria-hidden="true"><i></i></div>
+  <section id="s-hub"></section>
+  <section id="s-select" hidden></section>
   <section id="s-roulette" hidden>
     <div class="stage">
       <div class="wheel-box"><svg id="wheel" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
         <div class="hub" id="hub"></div>
-        <svg class="pointer" id="pointer" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 80L8 24A24 22 0 1 1 52 24Z" fill="#fff" stroke="#24143f" stroke-width="8" stroke-linejoin="round"/><circle cx="30" cy="27" r="8" fill="#24143f"/></svg></div>
+        <svg class="pointer" id="pointer" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 80L8 24A24 22 0 1 1 52 24Z" fill="#fff" stroke="#101214" stroke-width="8" stroke-linejoin="round"/><circle cx="30" cy="27" r="8" fill="#101214"/></svg></div>
       <div class="result" aria-live="polite"><h2 id="name">Qui vas-tu jouer ?</h2><p id="sub">Choisis un poste, puis lance la roulette.</p></div>
       <div class="go"><button class="big" id="spin">Lancer la roulette</button><button class="mid" id="toguide" hidden>Son guide</button><button class="mid" id="solo">Relancer pour moi</button></div>
     </div>
@@ -55,5 +58,5 @@
 </footer>
 <div id="toasts" role="status"></div>
 <script src="champions.js"></script><script src="data.js"></script><script src="guides.js"></script><script src="tftdata.js"></script><script src="art.js"></script><script src="peerjs.min.js"></script>
-<script src="core.js"></script><script src="shared.js"></script><script src="host.js"></script><script src="net.js"></script><script src="roulette.js"></script><script src="modes.js"></script><script src="stuff.js"></script><script src="counters.js"></script><script src="parties.js"></script><script src="widgets.js"></script><script src="ovtab.js"></script><script src="bilan.js"></script><script src="tft.js"></script><script src="boot.js"></script>
+<script src="core.js"></script><script src="shared.js"></script><script src="host.js"></script><script src="net.js"></script><script src="roulette.js"></script><script src="modes.js"></script><script src="stuff.js"></script><script src="counters.js"></script><script src="parties.js"></script><script src="widgets.js"></script><script src="ovtab.js"></script><script src="bilan.js"></script><script src="tft.js"></script><script src="cine.js"></script><script src="boot.js"></script>
 </body></html>

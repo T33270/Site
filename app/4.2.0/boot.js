@@ -1,7 +1,7 @@
-$('home').innerHTML = logo('#fff') + '<b>Pentapick</b>'; hubLogo(); hub(); drawLists();
+$('home').innerHTML = logo() + '<b>Pentapick</b>'; hubLogo(); hub(); drawLists();
 for (const k in LANES) $('lanes').append(h('label', {}, h('input', { type: 'radio', name: 'lane', value: k, checked: k === state.lane, onchange: () => setLane(k) }), h('span', {}, LANES[k])));
-const goHome = e => show(state.game === 'tft' ? 'tft' : 'hub', e); $('home').onclick = goHome; $('game').onclick = e => show('start', e);
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = e => show(b.dataset.go, e));
+const goHome = e => show(state.game === 'tft' ? 'tft' : 'hub', e); onShow(mode); $('home').onclick = goHome; $('game').onclick = e => show('start', e);
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { if (b.dataset.go === 'tft') state.game = 'tft'; else if (state.game === 'tft') state.game = 'lol'; $('game').hidden = false; show(b.dataset.go, e); });
 const press = (id, v) => $(id).setAttribute('aria-pressed', v);
 press('sound', state.sound); $('sound').onclick = () => { state.sound = !state.sound; press('sound', state.sound); save(); pop(); };
 press('pin', state.pin); window.api.pin(state.pin); $('pin').onclick = () => { state.pin = !state.pin; press('pin', state.pin); window.api.pin(state.pin); save(); };
@@ -18,10 +18,10 @@ REACTS.forEach((r, k) => $('reacts').append(h('button', { onclick: () => request
 function load(d) {
   if (!d?.champs) return; D = { ...d, live: true };
   champs = d.champs.map(c => ({ ...c, lanes: known.get(c.id) || [...new Set((c.tags || []).map(t => byClass[t]).filter(Boolean))] })).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-  drawGrid(); refresh(); resetWheel(); seats(); if (['meta', 'guide', 'stuff'].includes(mode)) RENDER[mode]();
+  drawGrid(); refresh(); resetWheel(); seats(); if (['hub', 'meta', 'guide', 'stuff', 'select', 'start', 'tft'].includes(mode)) RENDER[mode]();
 }
 drawGrid(); refresh(); resetWheel();
-const loadMeta = m => { if (cleanMeta(m) && ['meta', 'stuff'].includes(mode)) RENDER[mode](); };
+const loadMeta = m => { if (cleanMeta(m) && ['hub', 'meta', 'stuff', 'select', 'start'].includes(mode)) RENDER[mode](); };
 window.api.meta().then(loadMeta);
 (async () => { load(await window.api.cached()); const d = await window.api.latest(); (function wait() { spinning ? setTimeout(wait, 500) : load(d); })(); })();
 

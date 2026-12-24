@@ -2,123 +2,47 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Installer Pentapick</title>
 <link rel="icon" href="icon.png">
-<meta name="claude:search" content="Page d'installation de Pentapick, une appli Windows de fan pour les soirées League of Legends à 5 : roulette de champions, mode imposteur, builds au hasard et quiz. On y télécharge l'appli, on suit les étapes d'installation et on apprend à rejoindre un salon. Style jeu vidéo très coloré avec des mascottes pentagones et une roue à faire tourner.">
+<meta name="description" content="Pentapick, l’appli Windows gratuite pour LoL et TFT : méta, sélection en direct, overlays, runes en un clic et mini-jeux à 5.">
 <style>
-@font-face{font-family:"Bagel Fat One";src:url(bagel.woff2)}@font-face{font-family:Gabarito;src:url(gabarito.woff2);font-weight:400 900}
-html{overflow-x:clip}
-:root{color-scheme:light;--ink:#24143f;--sun:#ffc938}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.5 Gabarito,"Trebuchet MS",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Bagel Fat One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,46px)}h3{font-size:23px}p{margin:0}
-.in{max-width:1180px;margin:auto;padding:0 20px}section{padding:64px 0}
-:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font:400 23px "Bagel Fat One","Arial Black",sans-serif;background:var(--ink);color:#fff;border-radius:20px;padding:15px 30px;box-shadow:0 6px 0 #0f0620}
-.btn:active{translate:0 5px;box-shadow:0 1px 0 #0f0620}.btn[aria-disabled=true]{opacity:.55;cursor:default}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:Figtree;src:url(figtree.woff2);font-weight:300 900}
+*{box-sizing:border-box;margin:0}html{color-scheme:dark}body{background:#101214;color:#fff;font:500 18px/1.5 Figtree,"Segoe UI",sans-serif;overflow-x:hidden}img{display:block}a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #000}
+h1,h2,h3{line-height:1.05;letter-spacing:-.03em;font-weight:800;text-wrap:balance}h2{font-size:clamp(34px,4.6vw,60px)}h3{font-size:20px;letter-spacing:-.01em}
+.in{max-width:1320px;margin:auto;padding:0 clamp(18px,3.4vw,44px)}section{padding:clamp(56px,8vw,104px) 0}
+.btn{display:inline-block;background:#fff;color:#101214;border-radius:99px;padding:16px 30px;font-weight:700;font-size:19px;text-decoration:none}.btn:hover{background:#d9dde1}
+.hero{position:relative;min-height:min(100vh,900px);padding:0;overflow:hidden;background:#fff}.half{position:absolute;inset:0;background:#20262c}.half::before{content:"";position:absolute;inset:0;background:var(--p) 50% 20%/cover}.half::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,#0000 26%,#0000 36%,var(--k) 88%)}
+.l{--k:#0b2f8f;clip-path:polygon(0 0,57% 0,43% 100%,0 100%)}.l::before{right:36%}.r{--k:#056a5f;clip-path:polygon(57.4% 0,100% 0,100% 100%,43.4% 100%)}.r::before{left:36%}
+.top{position:absolute;z-index:2;left:0;right:0;top:0;padding-top:24px;display:flex;align-items:center;gap:11px;font-weight:800;font-size:23px}.top svg{width:32px}
+.hin{position:absolute;z-index:2;left:0;right:0;bottom:clamp(34px,6vh,64px)}.hin h1{font-size:clamp(52px,8.4vw,138px);line-height:.9;letter-spacing:-.05em;max-width:8em}.hin p{font-size:clamp(18px,1.5vw,22px);margin:18px 0 24px;max-width:32em}.hin small{display:block;margin-top:14px;font-size:15px}
+.ps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px 0 0}.ps.five{grid-template-columns:repeat(5,minmax(0,1fr))}.po{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:16/11;background:#20262c;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}.po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:scale .3s}.po:hover img{scale:1.05}.po::before{content:"";position:absolute;z-index:1;inset:25% 0 0;background:linear-gradient(#0000,#000e)}.po h3,.po p{position:relative;z-index:2}.po p{font-size:15px;line-height:1.3;margin-top:4px;color:#e4e7ea}
+.vs{padding:0;background:#0a1030}.vsin{position:relative;height:clamp(300px,44vw,600px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}.sd{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;transform:skewX(-7deg)}.sd.b{background:#1554ff;margin-left:-60px;padding-right:5px}.sd.d{background:#f0243a;margin-right:-60px;padding-left:5px}.sd i{position:relative;overflow:hidden}.sd i::before{content:"";position:absolute;inset:0 -50px;transform:skewX(7deg);background:var(--p) 50% 22%/cover}.sd i::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(#0000,var(--k) 88%)}.vtx{position:absolute;left:0;right:0;bottom:clamp(20px,3vw,44px);z-index:2;text-align:center}.vtx p{max-width:36em;margin:10px auto 0;padding:0 18px}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;counter-reset:n}.steps li{counter-increment:n;border-top:4px solid #fff;padding-top:16px}.steps li::before{content:counter(n);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.04em}.steps h3{font-size:25px;margin:8px 0 7px}.steps p,.win p{color:#ccd2d8}
+.win{margin:44px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:34px}.win h3{margin-bottom:8px}.win p+p{margin-top:10px}code{font-size:14px;overflow-wrap:anywhere;color:#fff}
+.faq{background:#1b1f23}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 52px;margin:34px 0 0}dt{font-weight:700;font-size:21px;line-height:1.2}dd{margin:7px 0 0;color:#ccd2d8}footer{padding:28px 0;font-size:15px;color:#b9c0c7}
+@media(max-width:900px){.ps,.ps.five{grid-template-columns:1fr 1fr}.steps,.win,dl{grid-template-columns:minmax(0,1fr)}.sd{grid-template-columns:repeat(3,1fr)}.sd i:nth-child(n+4){display:none}.hero{min-height:640px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<style>
-.top{display:flex;align-items:center;gap:10px;padding-block:16px;font:400 28px "Bagel Fat One","Arial Black",sans-serif}.top svg{width:52px;height:52px}
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-block:8px 64px}
-.hero h1{font-size:clamp(38px,5.4vw,52px)}.hero .txt{display:flex;flex-direction:column;gap:20px;align-items:flex-start}.hero p{font-size:19px;max-width:30em}
-.wheel{filter:drop-shadow(0 10px 0 #c8901a);position:relative;max-width:500px;width:100%;margin:auto}.wheel svg{display:block;width:100%;overflow:visible}#w{transition:transform 4s cubic-bezier(.12,.75,.15,1)}
-.wheel .pin{position:absolute;left:46%;top:-4%;width:8%}.wheel button{position:absolute;inset:33%;border-radius:50%;border:8px solid #fff;outline:7px solid var(--ink);background:var(--ink);color:#fff;font:400 clamp(17px,2.2vw,24px)/1.05 "Bagel Fat One","Arial Black",sans-serif;cursor:pointer;padding:4px}
-#res{text-align:center;font-size:20px;font-weight:700;min-height:60px;margin-top:20px}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:32px}}
-</style>
-<div class="in">
-  <div class="top"><span id="logo"></span>Pentapick</div>
-  <div class="hero">
-    <div class="txt"><h1>La roulette LoL de vos soirées à 5</h1>
-      <p>Tirez vos champions ensemble, démasquez l’imposteur et suivez la méta du moment. Un code de salon, et c’est parti.</p>
-      <a class="btn dl" href="Pentapick.exe" download>Télécharger pour Windows</a>
-      <p class="info" style="font-size:16px">Gratuit, sans compte. Windows 10 ou 11 en 64 bits, environ 100 Mo.</p></div>
-    <div><div class="wheel"><svg id="w" viewBox="-250 -250 500 500" aria-hidden="true"></svg><svg class="pin" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 80L8 24A24 22 0 1 1 52 24Z" fill="#fff" stroke="#24143f" stroke-width="8" stroke-linejoin="round"/></svg><button id="go">Tourne la roue</button></div>
-      <p id="res" aria-live="polite">On joue à quoi ce soir ?</p></div>
-  </div>
-</div>
-<style>
-.inst{background:var(--ink);color:#fff}.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.steps li{border-radius:26px;padding:24px;color:var(--ink);background:var(--c);display:flex;flex-direction:column;gap:10px}.steps b.n{font:400 54px/1 "Bagel Fat One","Arial Black",sans-serif}
-.win{margin-top:20px;background:#3a2760;border-radius:26px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px}.win p+p{margin-top:10px}.win code{overflow-wrap:anywhere;font-size:14px;color:#ffe08a}
-.inst .btn{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #b07f10;margin-top:28px}.inst :focus-visible{outline-color:#fff}
-@media(max-width:820px){.steps,.win{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="inst" id="installer"><div class="in"><h2>L’installer</h2>
-  <ol class="steps">
-    <li style="--c:#ff6b5e"><b class="n">1</b><h3>Télécharge</h3><p>Clique sur le bouton. Si le navigateur affiche un avertissement, choisis « Conserver » : l’appli est encore peu connue.</p></li>
-    <li style="--c:#ffc938"><b class="n">2</b><h3>Ouvre Pentapick.exe</h3><p>Il est dans ton dossier Téléchargements. Rien d’autre à installer : l’appli se lance directement.</p></li>
-    <li style="--c:#3fd6a6"><b class="n">3</b><h3>Rejoins le salon</h3><p>En bas de l’appli, écris ton pseudo et le code donné par ton ami, puis clique sur Rejoindre.</p></li>
-  </ol>
-  <div class="win"><div><h3>Windows affiche un avertissement ?</h3><p>L’appli n’a pas de signature payante, donc Windows ne connaît pas son auteur. Clique sur « Informations complémentaires », puis « Exécuter quand même ».</p><p>Ne le fais que si ce lien vient bien d’un ami. Garde ton antivirus activé.</p></div>
-    <div><h3>Vérifier le fichier</h3><p>Pour les curieux, voici son empreinte SHA-256 :</p><p><code>3d5015c64acd1393382c797ec92d2ada5d638ec2e87af02a3bbf63b09b75089b</code></p></div></div>
-  <a class="btn dl" href="Pentapick.exe" download>Télécharger pour Windows</a>
-</div></section>
-<style>
-.modes{background:#8f9dff}.modes img{display:block;width:100%;height:auto;border-radius:22px;margin-top:32px;box-shadow:0 10px 0 #5f6cc9}
-.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px;margin-top:36px}.list div>svg{height:112px;width:100%;display:block;margin-bottom:10px}.list>div{text-align:center}
-@media(max-width:820px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="modes"><div class="in"><h2>Huit modes dans un seul hub</h2><img src="hub.png" width="1264" height="882" alt="Le hub de Pentapick avec ses huit tuiles colorées : Roulette, Imposteur, Build du chaos, Méta, Équipe à thème, Postes, Guides et Qui est-ce ?"><div class="list" id="list"></div></div></section>
-<style>.faq{background:#ff9fc4}.faq dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;margin:32px 0 0}.faq dt{font:400 22px/1.15 "Bagel Fat One","Arial Black",sans-serif}.faq dd{margin:6px 0 0}@media(max-width:820px){.faq dl{grid-template-columns:minmax(0,1fr)}}footer{background:var(--ink);color:#fff;padding:28px 0;font-size:15px}</style>
+<section class="hero"><div class="half l" style="--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Yasuo_0.jpg)"></div><div class="half r" style="--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Vex_0.jpg)"></div>
+<div class="top in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L22.5 9.2L18.5 21.5H5.5L1.5 9.2Z" fill="#fff"/><path d="M8.5 17V7.5H13a3 3 0 0 1 0 6H8.5" fill="none" stroke="#101214" stroke-width="2.4"/></svg>Pentapick</div>
+<div class="hin"><div class="in"><h1>LoL et TFT, à fond</h1><p>La méta, ta sélection en direct, tes overlays et des mini-jeux pour vos soirées à 5, dans une seule appli.</p><a class="btn" href="Pentapick.exe" download>Télécharger pour Windows</a><small>Gratuit, sans compte. Windows 10 ou 11 en 64 bits, environ 100 Mo.</small></div></div></section>
+<section><div class="in"><h2>Pour mieux jouer</h2><ul class="ps"><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Yasuo_0.jpg" alt="" loading="lazy"><h3>Champions</h3><p>La méta selon ton rang, en rangées par poste</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Zed_0.jpg" alt="" loading="lazy"><h3>Sélection</h3><p>Ton équipe face à la leur, en direct</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Katarina_0.jpg" alt="" loading="lazy"><h3>Counters</h3><p>Qui bat qui, et comment jouer contre</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Ornn_0.jpg" alt="" loading="lazy"><h3>Runes et objets</h3><p>Importés dans LoL en un clic</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Ryze_0.jpg" alt="" loading="lazy"><h3>Guides</h3><p>Combos et sorts à monter</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Jinx_0.jpg" alt="" loading="lazy"><h3>Overlays</h3><p>Camps, objectifs et CS pendant la partie</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Draven_0.jpg" alt="" loading="lazy"><h3>Mes parties</h3><p>Ton historique et un bilan après chaque partie</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Vex_0.jpg" alt="" loading="lazy"><h3>TFT</h3><p>Les compos fortes, étape par étape</p></li></ul></div></section>
+<section class="vs"><div class="vsin"><div class="sd b"><i style="--k:#0c3bc4;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Malphite_0.jpg)"></i><i style="--k:#0c3bc4;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Lillia_0.jpg)"></i><i style="--k:#0c3bc4;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Katarina_0.jpg)"></i><i style="--k:#0c3bc4;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Draven_0.jpg)"></i><i style="--k:#0c3bc4;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Blitzcrank_0.jpg)"></i></div><div class="sd d"><i style="--k:#b81227;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Gangplank_0.jpg)"></i><i style="--k:#b81227;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Sion_0.jpg)"></i><i style="--k:#b81227;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Ahri_0.jpg)"></i><i style="--k:#b81227;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Jinx_0.jpg)"></i><i style="--k:#b81227;--p:url(https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Thresh_0.jpg)"></i></div><div class="vtx"><h2>Ton équipe contre la leur</h2><p>Pendant la sélection, un panneau se colle au client LoL : meilleurs picks, bans, counters et import en un clic.</p></div></div></section>
+<section><div class="in"><h2>Entre potes</h2><ul class="ps five"><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/TwistedFate_0.jpg" alt="" loading="lazy"><h3>Roulette</h3><p>Un champion au hasard pour chacun</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Shaco_0.jpg" alt="" loading="lazy"><h3>Imposteur</h3><p>Qui sabote la partie ?</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Zoe_0.jpg" alt="" loading="lazy"><h3>Salle de quiz</h3><p>Neuf quiz contre la montre</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Ziggs_0.jpg" alt="" loading="lazy"><h3>Build du chaos</h3><p>Objets et sorts au hasard</p></li><li class="po"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/centered/Lulu_0.jpg" alt="" loading="lazy"><h3>Équipe à thème</h3><p>Que des yordles, zéro mana</p></li></ul></div></section>
+<section id="installer" style="padding-top:0"><div class="in"><h2>L’installer</h2><ol class="steps">
+<li><h3>Télécharge</h3><p>Clique sur le bouton. Si le navigateur affiche un avertissement, choisis « Conserver » : l’appli est encore peu connue.</p></li>
+<li><h3>Ouvre Pentapick.exe</h3><p>Il est dans ton dossier Téléchargements. Rien d’autre à installer : l’appli se lance directement.</p></li>
+<li><h3>Rejoins le salon</h3><p>En bas de l’appli, écris ton pseudo et le code donné par ton ami, puis clique sur Rejoindre.</p></li></ol>
+<div class="win"><div><h3>Windows affiche un avertissement ?</h3><p>L’appli n’a pas de signature payante, donc Windows ne connaît pas son auteur. Clique sur « Informations complémentaires », puis « Exécuter quand même ».</p><p>Ne le fais que si ce lien vient bien d’un ami. Garde ton antivirus activé.</p></div>
+<div><h3>Vérifier le fichier</h3><p>Pour les curieux, voici son empreinte SHA-256 :</p><p><code>cb215ec7fcc5ca6c27087103fae7ca0eec01038e340d8bcff0d1b67e06a6db9c</code></p></div></div><a class="btn" href="Pentapick.exe" download>Télécharger pour Windows</a></div></section>
 <section class="faq"><div class="in"><h2>Bon à savoir</h2><dl>
   <div><dt>On est obligés d’être 5 ?</dt><dd>Non. La roulette marche seul ou à plusieurs. Le mode Imposteur demande au moins 3 joueurs.</dd></div>
   <div><dt>Ça marche sur Mac ou téléphone ?</dt><dd>Non, seulement sur un PC Windows 64 bits.</dd></div>
-  <div><dt>Faut-il réinstaller à chaque nouveauté ?</dt><dd>Non. Pentapick vérifie les mises à jour au lancement et te propose de les appliquer en un clic. Seules les versions 3.1 et plus anciennes sont à retélécharger une dernière fois.</dd></div>
+  <div><dt>Faut-il réinstaller à chaque nouveauté ?</dt><dd>Non. Pentapick vérifie les mises à jour au lancement et te propose de les appliquer en un clic. Seule exception : pour le panneau de sélection et le bilan de fin de partie, il faut retélécharger une fois si ta version est plus ancienne que la 4.1.3.</dd></div>
+  <div><dt>Les overlays sont-ils autorisés ?</dt><dd>Ils lisent seulement les données que LoL met à disposition des applis. Ils ne touchent pas au jeu et ne suivent jamais les sorts ennemis. Pentapick n’est pas approuvé par Riot Games.</dd></div>
+  <div><dt>Pentapick se lance-t-il tout seul ?</dt><dd>Oui, en petit près de l’horloge au démarrage de Windows, pour ouvrir son panneau quand tu choisis ton champion. Ça se décoche dans l’onglet Overlays. Il n’écrit dans LoL que si tu cliques sur « Tout importer dans LoL » : sa propre page de runes, sa propre page d’objets et tes sorts d’invocateur.</dd></div>
+  <div><dt>Que voit-on sur les adversaires ?</dt><dd>À l’écran de chargement : leur rang et leurs parties récentes, tels que LoL les donne. Rien n’est enregistré, leurs pseudos ne sont pas affichés et un profil privé reste masqué. Ton propre historique reste sur ton PC.</dd></div>
   <div><dt>Le salon reste ouvert combien de temps ?</dt><dd>Tant que la personne qui l’a créé garde l’appli ouverte.</dd></div>
   <div><dt>Mes amis voient quoi de moi ?</dt><dd>Ton pseudo et tes tirages. Vos PC peuvent se connecter directement, donc vos adresses IP sont visibles entre vous. Ne joue qu’avec des gens que tu connais.</dd></div>
 </dl></div></section>
-<footer><div class="in">Pentapick est un projet de fan, non affilié à Riot Games. League of Legends est une marque de Riot Games.</div></footer>
-<script>
-/* Fichier à télécharger, dans ce même dossier */
-const DOWNLOAD_URL = 'Pentapick.exe';
-</script>
-<script>
-const COLORS=['#ff6b5e','#ffc938','#3fd6a6','#5cbcff','#b99bff'];
-// Mascotte et logo originaux de Pentapick, dessinés en SVG
-const INK = '#24143f';
-const pt = (r, i, cy = 0) => { const a = (i * 72 - 90) * Math.PI / 180; return [(r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)]; };
-const penta = r => 'M' + [0, 1, 2, 3, 4].map(i => pt(r, i).join(' ')).join('L') + 'Z';
-function face(o = {}) {
-  const eye = x => `<ellipse cx="${x}" cy="0" rx="7" ry="10" fill="${INK}"/><circle cx="${x + 2.5}" cy="-4" r="3" fill="#fff"/>`;
-  return (o.wink ? eye(-17) + `<path d="M9 1q8 -9 16 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` : eye(-17) + eye(17)) +
-    `<ellipse cx="-29" cy="14" rx="6" ry="4" fill="#fff" opacity=".45"/><ellipse cx="29" cy="14" rx="6" ry="4" fill="#fff" opacity=".45"/>` +
-    (o.smirk ? `<path d="M-8 18q10 6 18 -5" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>` : `<path d="M-9 13q9 14 18 0z" fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`);
-}
-const body = (color, f = face()) => `<g><path d="M-17 48v12M17 48v12" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="${penta(46)}" fill="${color}" stroke="${color}" stroke-width="26" stroke-linejoin="round"/>${f}</g>`;
-const at = (x, y, s, g, r = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})">${g}</g>`;
-const slices = (r, n = 5) => Array.from({ length: n }, (_, i) => { const [a, b] = pt(r, i), [c, d] = pt(r, (i + 1) % 5); return `<path d="M0 0L${a} ${b}L${c} ${d}Z" fill="${COLORS[i]}" stroke="${COLORS[i]}" stroke-width="1"/>`; }).join('');
-const logoArt = (rim = INK) => `<path d="${penta(74)}" fill="${rim}" stroke="${rim}" stroke-width="42" stroke-linejoin="round"/><path d="${penta(74)}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>${slices(80)}<circle r="37" fill="#fff"/><g transform="scale(.8) translate(0 -3)">${face({ wink: 1 })}</g>`;
-const svg = (vb, g, cls = '') => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${g}</svg>`;
-const logo = rim => svg('-102 -102 204 204', logoArt(rim), 'logo');
-function miniWheel(r) {
-  let s = `<circle r="${r + 9}" fill="${INK}"/>`;
-  for (let i = 0; i < 10; i++) { const h = Math.PI / 10, x = r * Math.sin(h), y = -r * Math.cos(h); s += `<path transform="rotate(${i * 36})" d="M0 0L${-x} ${y}A${r} ${r} 0 0 1 ${x} ${y}Z" fill="${COLORS[i % 5]}"/>`; }
-  for (let i = 0; i < 10; i++) s += `<circle transform="rotate(${i * 36 + 18})" cy="${-r - 1}" r="4.5" fill="#fff"/>`;
-  return s;
-}
-const ART = {
-  roulette: () => svg('-150 -150 300 300', at(0, -8, 1, miniWheel(122)) + at(0, 40, 1.25, body('#fff')) + `<path d="M0 -112l-15 -34h30z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`),
-  imp: () => svg('-150 -90 300 180', at(-92, 18, .85, body('#5cbcff')) + at(92, 18, .85, body('#3fd6a6')) + at(0, 2, 1.12, body('#ff6b5e', face({ smirk: 1 }) +
-    `<g fill="none" stroke="${INK}" stroke-width="6"><circle cx="-17" cy="0" r="15" fill="#fff" fill-opacity=".5"/><circle cx="17" cy="0" r="15" fill="#fff" fill-opacity=".5"/></g><path d="M-32 -20l22 6M32 -20l-22 6" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M0 6q9 3 6 11h-12q-3 -8 6 -11z" fill="#ffb7a8"/><path d="M0 19c10 -8 24 -2 27 8c-10 -3 -18 4 -27 -2c-9 6 -17 -1 -27 2c3 -10 17 -16 27 -8z" fill="${INK}"/>`))),
-  build: () => svg('-110 -100 220 200', at(0, 18, 1.05, body('#ffe08a')) + `<g transform="rotate(-9 0 -34)"><path d="M-46 -30a46 40 0 0 1 92 0z" fill="#7b8794"/><rect x="-56" y="-36" width="112" height="13" rx="6" fill="#55606c"/><rect x="50" y="-36" width="48" height="11" rx="5" fill="${INK}"/></g><g transform="translate(70 40) rotate(28)"><rect x="-6" y="-62" width="12" height="66" rx="6" fill="#c98a4b"/><rect x="-18" y="-2" width="36" height="10" rx="5" fill="#8a5a2b"/><rect x="-5" y="6" width="10" height="20" rx="5" fill="#8a5a2b"/></g>`),
-  meta: () => svg('-110 -100 220 200', `<rect x="-84" y="34" width="52" height="46" rx="8" fill="#b99bff"/><rect x="-28" y="4" width="56" height="76" rx="8" fill="#ffc938"/><rect x="32" y="46" width="52" height="34" rx="8" fill="#ff6b5e"/>` + at(0, -42, .72, body('#fff')) + `<path d="M-20 -88l5 -15l9 8l6 -12l6 12l9 -8l5 15z" fill="#ffc938" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`),
-  theme: () => svg('-130 -80 260 160', at(-76, 20, .72, body('#ff6b5e')) + at(76, 20, .72, body('#3fd6a6')) + at(0, 8, .98, body('#ffc938')) + `<path d="M-30 -50l7 -23l14 13l9 -19l9 19l14 -13l7 23z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`),
-  postes: () => svg('-110 -100 220 200', `<rect x="34" y="-84" width="11" height="164" rx="5" fill="#8a5a2b"/><path d="M8 -80h70l18 14l-18 14h-70z" fill="#ff6b5e"/><path d="M82 -44h-64l-18 14l18 14h64z" fill="#ffc938"/>` + at(-28, 22, 1, body('#fff'))),
-  guide: () => svg('-110 -100 220 200', at(0, -14, 1.05, body('#fff')) + `<path d="M0 30c-22 -14 -52 -14 -74 -6v50c22 -8 52 -8 74 6c22 -14 52 -14 74 -6v-50c-22 -8 -52 -8 -74 6z" fill="#5cbcff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M0 30v50" stroke="${INK}" stroke-width="6"/><path d="M-58 40q22 -5 42 3M-58 55q22 -5 42 3M58 40q-22 -5 -42 3M58 55q-22 -5 -42 3" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`),
-  quiz: () => svg('-110 -100 220 200', at(-8, 10, 1.1, body('#fff')) + `<path d="M34 34l34 40" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><circle cx="13" cy="8" r="29" fill="#d9f1ff" stroke="${INK}" stroke-width="8"/><ellipse cx="13" cy="8" rx="11" ry="16" fill="${INK}"/><circle cx="18" cy="1" r="5" fill="#fff"/>`),
-  happy: c => svg('-70 -68 140 140', body(c || '#ffc938')),
-  cup: on => svg('-60 -60 120 120', on ? `<path d="M-40 -34q-14 34 22 36M40 -34q14 34 -22 36" fill="none" stroke="#e39a12" stroke-width="9"/><path d="M-32 -44h64q2 58 -32 58t-32 -58z" fill="#ffc938"/><path d="M-8 12h16v20h-16z" fill="#e39a12"/><rect x="-25" y="30" width="50" height="15" rx="6" fill="${INK}"/><g transform="translate(0 -20) scale(.62)">${face()}</g>` : `<path d="M-32 -44h64q2 58 -32 58t-32 -58z" fill="#d8b98a"/><path d="M-8 12h16v20h-16z" fill="#c9a873"/><rect x="-25" y="30" width="50" height="15" rx="6" fill="#c9a873"/>`)
-};
-{
-const $=i=>document.getElementById(i);
-$('logo').innerHTML=svg('-102 -102 204 204',logoArt('#fff'));
-const M=[['roulette','Roulette','Un champion au hasard pour chacun'],['imp','Imposteur','Qui sabote la partie ?'],['build','Build du chaos','Objets et sorts au hasard'],['meta','Méta','Les S-tier du patch par poste'],['theme','Équipe à thème','Que des yordles, zéro mana'],['postes','Postes','Qui va où ?'],['guide','Guides','Combos et sorts à monter'],['quiz','Qui est-ce ?','Le quiz des champions']];
-$('list').innerHTML=M.map(([k,t,d])=>`<div>${ART[k]()}<h3>${t}</h3><p>${d}</p></div>`).join('');
-const n=M.length,s=360/n,r=205,h=s/2*Math.PI/180,x=r*Math.sin(h),y=-r*Math.cos(h),C=['#ff6b5e','#ffc938','#3fd6a6','#5cbcff','#b99bff','#ff8a6b','#bfe04a','#ff9fc4'];
-$('w').innerHTML=`<circle r="246" fill="${INK}"/><circle r="234" fill="#fff"/><circle r="215" fill="${INK}"/>`+M.map(([k],i)=>`<g transform="rotate(${i*s})"><path d="M0 0L${-x} ${y}A${r} ${r} 0 0 1 ${x} ${y}Z" fill="${C[i]}"/><circle cy="-148" r="45" fill="#fff" opacity=".45"/>${ART[k]().replace('<svg ','<svg x="-42" y="-186" width="84" height="76" ')}</g><circle transform="rotate(${(i+.5)*s})" cy="-225" r="7" fill="${C[(i+3)%8]}" stroke="${INK}" stroke-width="3"/>`).join('');
-let a=0,busy=0;
-$('go').onclick=()=>{if(busy)return;busy=1;const i=Math.floor(Math.random()*n);a+=1440+(((-i*s-a)%360)+360)%360+(Math.random()-.5)*s*.6;$('w').style.transform=`rotate(${a}deg)`;$('res').textContent='Ça tourne !';setTimeout(()=>{busy=0;$('res').textContent=`Ce soir : ${M[i][1]} !`},matchMedia('(prefers-reduced-motion:reduce)').matches?50:4050)};
-document.querySelectorAll('.dl').forEach(b=>{if(DOWNLOAD_URL){b.href=DOWNLOAD_URL;b.setAttribute('download','')}else{b.removeAttribute('href');b.setAttribute('aria-disabled','true');b.textContent='Téléchargement bientôt disponible'}});
-}
-</script></body></html>
+<footer><div class="in">Pentapick est un projet de fan. Il n’est ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, Teamfight Tactics et les illustrations sont la propriété de Riot Games.</div></footer>
+</body></html>

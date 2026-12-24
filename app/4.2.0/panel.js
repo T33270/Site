@@ -9,13 +9,18 @@ function draw() {
   const now = `${id || ''}|${S?.step}`; if (now !== seen) { seen = now; tab = S?.step === 'ban' ? 'bans' : id ? 'fiche' : 'picks'; msg = ''; }
   const tabs = [['picks', 'Picks'], ['bans', 'Bans'], ['fiche', id ? nameOf(id) : 'Ma fiche'], ['equipes', 'Équipes']];
   $('p').replaceChildren(h('header', {}, h('i', { html: logo('#fff') }), h('strong', {}, 'Pentapick'), h('button', { title: 'Réduire', 'aria-label': 'Réduire', onclick: () => { thin = true; window.api.panel('thin'); draw(); } }, '–'), h('button', { title: 'Fermer', 'aria-label': 'Fermer', onclick: () => window.api.panel('close') }, '×')),
-    h('nav', { className: 'lanes' }, ['T', 'J', 'M', 'A', 'S'].map(l => h('button', { 'aria-pressed': l === lane, onclick: () => { laneSet = l; draw(); } }, LETTER(l)))),
+    face2face(lane),
     h('nav', { className: 'tabs' }, tabs.map(([k, t]) => h('button', { 'aria-pressed': k === tab, disabled: k === 'fiche' && !id, onclick: () => { tab = k; draw(); } }, t))),
     h('main', {}, ({ picks, bans, fiche, equipes })[tab === 'fiche' && !id ? 'picks' : tab]({ id, lane, foes, taken, mates }).flat().filter(Boolean)), h('footer', {}, CT.patch ? `Duels ${CT.source}, patch ${CT.patch}, Émeraude et plus` : 'Chargement des duels…'));
 }
+const WHO = { T: 'tops', J: 'junglers', M: 'mids', A: 'ADC', S: 'supports' }, wide = id => `url(${splashUrl(id)})`;
+function face2face(lane) { // une ligne par poste : ton équipe à gauche, les ennemis à droite. Un clic choisit le poste
+  const v = versus(S), cell = (x, l, side) => h('span', { className: 'hf ' + side + (x.id ? '' : ' q') }, x.id ? h('i', { '--p': wide(x.id) }) : null, h('span', {}, LETTER(l), h('strong', {}, x.id ? nameOf(x.id) : '?')));
+  return h('section', { className: 'duels' }, h('div', { className: 'hd' }, h('b', {}, 'Ton équipe'), h('b', {}, 'En face')), ['T', 'J', 'M', 'A', 'S'].map((l, i) => h('button', { className: 'rw', 'aria-pressed': l === lane, title: `Voir les conseils ${LETTER(l)}`, onclick: () => { laneSet = l; draw(); } }, cell(v.us[i], l, 'l'), cell(v.them[i], l, 'r'), v.us[i].me ? h('em', { className: 'moi' }, 'Toi') : null)));
+}
 const alerts = l => l.map(([, t]) => h('p', { className: 'alert' }, t));
 function picks({ lane, foes, taken, mates }) {
-  const need = lacks(mates), l = bestPicks(lane, foes, taken, need).slice(0, 9); return [...alerts(need), foes.length ? h('div', { className: 'foes' }, h('span', {}, 'En face'), foes.map(f => small(f, 'sm'))) : null, head('Meilleurs picks', foes.length ? 'Méta et ennemis visibles' : 'Selon la méta'),
+  const need = lacks(mates), l = bestPicks(lane, foes, taken, need).slice(0, 9); return [...alerts(need), head(`Meilleurs ${WHO[lane]}`, foes.length ? 'Méta et ennemis visibles' : 'Selon la méta'),
     l.map((x, i) => h('button', { className: 'pk' + (i < 3 ? ' top' : ''), onclick: () => window.api.openMain('counters', x.id) }, small(x.id), h('div', {}, h('strong', {}, nameOf(x.id)), h('small', {}, x.fill ? 'Comble ce qui vous manque' : x.ds.length ? x.ds.slice(0, 2).map(d => `${nameOf(d.id)} ${pct(d.d[0])}`).join(', ') : x.t ? `${pct(x.t[2])} de victoires` : '')), x.t ? h('em', { className: x.t[1] === 'S+' ? 'sp' : '' }, x.t[1]) : null)), l.length ? null : h('p', {}, 'Pas encore de chiffres pour ce poste.')];
 }
 function bans({ id, lane, taken }) {
