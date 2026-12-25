@@ -76,7 +76,7 @@ RENDER.select = () => {
         myLane ? [h('strong', {}, 'Bons choix pour toi'), ...bestPicks(myLane, foes, [...us, ...them].map(x => x.id).filter(Boolean)).slice(0, 5).map(x => h('button', { className: 'pk', onclick: e => openCounters(x.id, e) }, img(icon(x.id), ''), nameOf(x.id)))] : h('p', {}, 'Les champions s’affichent au fur et à mesure.')));
 };
 const csNow = s => { // la page s'ouvre seule quand une sélection démarre, et le bouton rouge n'existe que pendant ce temps
-  const was = CS && !CS.demo; CS = s; const on = s && !s.demo; $('livecs').hidden = !on; if (on && !was) { state.game = 'lol'; $('game').hidden = false; show('select'); } if (mode === 'select') RENDER.select();
+  const was = CS && !CS.demo; CS = s; const on = s && !s.demo; $('livecs').hidden = !on; if (on && !was) { state.game = 'lol'; $('game').hidden = false; show('select'); } if (mode === 'select') RENDER.select(); autoImport(on ? s : null, true, t => toast(t));
   if (on && !was && isAram(s) && !AR[s.aram]) loadAr().then(() => { if (mode === 'select') RENDER.select(); }); // réseau absent au lancement
 };
 window.api.onCs?.(csNow); window.api.csGet?.().then(csNow); window.api.onPartie?.(() => { if (mode === 'select') setTimeout(RENDER.select); }); loadCt().then(() => { if (mode === 'select') RENDER.select(); }); loadAr().then(() => { if (mode === 'select') RENDER.select(); }); $('livecs').onclick = e => show('select', e);

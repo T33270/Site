@@ -54,5 +54,5 @@ function equipes({ id, foes, mates }) {
   return [...side('Ton équipe', us), ...(miss.length ? alerts(miss) : us.length >= 3 ? [h('p', { className: 'tip' }, 'Votre équipe est équilibrée.')] : []), ...side('En face', foes), them ? h('p', { className: 'tip' }, armor(them.magic)) : h('p', { className: 'tip' }, 'Les ennemis s’affichent dès que LoL les montre.')];
 }
 function load(d) { if (!d?.champs) return; D = { ...d, live: true }; champs = d.champs.map(c => ({ ...c, lanes: known.get(c.id) || [...new Set((c.tags || []).map(t => byClass[t]).filter(Boolean))] })); duelMemo.clear(); draw(); }
-onInfo = draw; window.api.onCs(s => { if (!s) { S = null; laneSet = ''; seen = ''; return; } S = s; draw(); });
+onInfo = draw; window.api.onCs(s => { autoImport(s, false, t => { const a = S?.mine.find(p => p.me); msg = t; arMsg = [a && key(a.champ), t]; draw(); }); if (!s) { S = null; laneSet = ''; seen = ''; return; } S = s; draw(); });
 (async () => { load(await window.api.cached()); S = await window.api.csGet(); if (!champs[0].key) load(await window.api.latest()); draw(); loadInfo(); loadCt().then(draw); loadAr().then(draw); window.api.meta().then(m => { cleanMeta(m); draw(); }); })();
