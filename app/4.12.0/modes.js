@@ -7,7 +7,7 @@ const put = (m, ...k) => $('s-' + m).replaceChildren(...k.flat().filter(x => x !
 function clearViews() { for (const k in V) delete V[k]; imp = { phase: 'off' }; qz = null; streak = 0; clearInterval(impTimer); }
 
 const GAMES = [['roulette', 'Roulette', 'Un champion au hasard, pour toi ou pour toute l’équipe'], ['imp', 'Imposteur', 'L’un de vous sabote la partie, trouvez qui'], ['quiz', 'Salle de quiz', 'Neuf quiz chronométrés. Plus tu réponds vite, plus tu marques.'], ['build', 'Build du chaos', 'Objets, sorts et rune au hasard'], ['theme', 'Équipe à thème', 'Que des yordles, zéro mana…']];
-const SERIOUS = [['meta', 'Champions', 'Tous les champions, la méta et les meilleurs builds'], ['counters', 'Counters', 'Qui bat qui, et comment jouer contre'], ['stuff', 'Runes et objets', 'Le build de ton champion, importé en un clic'], ['guide', 'Guides', 'Combos et sorts à monter'], ['overlays', 'Overlays', 'Ce qui s’affiche en jeu'], ['carnet', 'Mes parties', 'Ton historique et tes progrès']];
+const SERIOUS = [['meta', 'Champions', 'Tous les champions, la méta et les meilleurs builds'], ['counters', 'Counters', 'Qui bat qui, et comment jouer contre'], ['duos', 'Synergies', 'Les meilleurs duos de bot, et quoi jouer contre ceux d’en face'], ['stuff', 'Runes et objets', 'Le build de ton champion, importé en un clic'], ['guide', 'Guides', 'Combos et sorts à monter'], ['overlays', 'Overlays', 'Ce qui s’affiche en jeu'], ['carnet', 'Mes parties', 'Ton historique et tes progrès']];
 function onPlay(m) {
   V[m.mode] = m.data; pop();
   if (m.mode === 'build') count('build');

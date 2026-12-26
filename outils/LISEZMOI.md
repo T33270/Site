@@ -46,3 +46,10 @@ Une page par champion :
 - ARAM du chaos : `https://playaram.gg/en/tuong/<id en minuscules>` (sorts et bottes les plus joués, premier build complet et ses parties), source `playaram.gg`
 
 `python3 outils/aram_objets.py reste <aram|kiwi>` donne les champions à compléter, puis `python3 outils/aram_objets.py ajoute <aram|kiwi> <source> FICHIER`. Format en tête de l'outil. Prendre les sorts et les bottes les plus joués, pas ceux qui gagnent le plus sur très peu de parties. Ne rien inventer : une case inconnue reste vide.
+
+## Synergies (duos de bot)
+Fichier `synergies.json`, une seule source par ADC :
+- Jinx, Kaisa, Caitlyn, Ezreal, Jhin : `https://lolstats.gg/en/bot-synergy` (Platine et plus, 100 premiers duos), puis `python3 outils/synergies.py ajoute lolstats <patch> FICHIER`
+- Les autres ADC : `https://metabot.gg/en/league/duos` (tous rangs, demander tous les duos d'une dizaine d'ADC à la fois), puis `python3 outils/synergies.py ajoute metabot <patch> FICHIER`
+
+Format en tête de l'outil. Recopier les chiffres tels quels, ne rien deviner.

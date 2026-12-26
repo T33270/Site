@@ -8,11 +8,11 @@ function draw() {
   const me = S?.mine.find(p => p.me), id = me && key(me.champ), lane = laneSet || me?.lane || (id && lanesOf(id)[0]) || 'M', foes = (S?.foes || []).map(p => key(p.champ)).filter(Boolean), taken = [...foes, ...(S?.mine || []).filter(p => !p.me).map(p => key(p.champ)), ...(S?.bans || []).map(key)].filter(Boolean);
   const mates = (S?.mine || []).filter(p => !p.me).map(p => key(p.champ)).filter(Boolean);
   const now = `${id || ''}|${S?.step}`; if (now !== seen) { seen = now; tab = S?.step === 'ban' ? 'bans' : id ? 'fiche' : 'picks'; msg = ''; }
-  const tabs = [['picks', 'Picks'], ['bans', 'Bans'], ['fiche', id ? nameOf(id) : 'Ma fiche'], ['equipes', 'Équipes']];
+  const tabs = [['picks', 'Picks'], ['bans', 'Bans'], ['fiche', id ? nameOf(id) : 'Ma fiche'], ['bot', 'Bot'], ['equipes', 'Équipes']];
   $('p').replaceChildren(h('header', {}, h('i', { html: logo('#fff') }), h('strong', {}, 'Pentapick'), h('button', { title: 'Réduire', 'aria-label': 'Réduire', onclick: () => { thin = true; window.api.panel('thin'); draw(); } }, '–'), h('button', { title: 'Fermer', 'aria-label': 'Fermer', onclick: () => window.api.panel('close') }, '×')),
     face2face(lane),
     h('nav', { className: 'tabs' }, tabs.map(([k, t]) => h('button', { 'aria-pressed': k === tab, disabled: k === 'fiche' && !id, onclick: () => { tab = k; draw(); } }, t))),
-    h('main', {}, ({ picks, bans, fiche, equipes })[tab === 'fiche' && !id ? 'picks' : tab]({ id, lane, foes, taken, mates }).flat().filter(Boolean)), h('footer', {}, CT.patch ? `Duels ${CT.source}, patch ${CT.patch}, Émeraude et plus` : 'Chargement des duels…'));
+    h('main', {}, ({ picks, bans, fiche, bot, equipes })[tab === 'fiche' && !id ? 'picks' : tab]({ id, lane, foes, taken, mates }).flat().filter(Boolean)), h('footer', {}, CT.patch ? `Duels ${CT.source}, patch ${CT.patch}, Émeraude et plus` : 'Chargement des duels…'));
 }
 let arMsg = ['', ''];
 function arPanel() { // objets et sorts de ton champion
@@ -33,8 +33,14 @@ function face2face(lane) { // une ligne par poste : ton équipe à gauche, les e
   return h('section', { className: 'duels' }, h('div', { className: 'hd' }, h('b', {}, 'Ton équipe'), h('b', {}, 'En face')), ['T', 'J', 'M', 'A', 'S'].map((l, i) => h('button', { className: 'rw', 'aria-pressed': l === lane, title: `Voir les conseils ${LETTER(l)}`, onclick: () => { laneSet = l; draw(); } }, cell(v.us[i], l, 'l'), cell(v.them[i], l, 'r'), v.us[i].me ? h('em', { className: 'moi' }, 'Toi') : null)), vsStats(v, true));
 }
 const alerts = l => l.map(([, t]) => h('p', { className: 'alert' }, t));
+const askRows = (a, n) => [head(askTitle(a)), ...a.list.slice(0, n).map((x, i) => h('button', { className: 'pk' + (i < 3 ? ' top' : ''), title: why(x, a.ally, a.foe), onclick: () => window.api.openMain('counters', x.id) }, small(x.id), h('div', {}, h('strong', {}, nameOf(x.id)), h('small', {}, x.p && x.d ? `${pct(x.d[0])} contre ${nameOf(a.foe)}` : x.p ? `${fmt(x.p.g)} parties` : 'En duel')), h('b', { className: (x.p ? x.p.w : x.d[0]) >= 50 ? 'up' : 'down' }, pct(x.p ? x.p.w : x.d[0]))))];
+function bot() { // les deux postes de la bot, quel que soit le tien
+  if (!S) return [h('p', {}, 'Les conseils arrivent dès qu’un champion de la bot est choisi.')]; const b = botState(S), vs = l => b.them[l] ? answers(b.them[l], l).filter(x => !b.taken.includes(x.id)).sort((x, y) => y.n - x.n).slice(0, 4) : [], sum = [b.ours && ['Vous', b.us.A.id, b.us.S.id, b.ours], b.theirs && ['En face', b.them.A, b.them.S, b.theirs]].filter(Boolean);
+  const out = [...sum.map(([t, x, y, p]) => h('p', { className: 'tip' }, `${t} : ${duoLine(x, y, p)}.`)), ...b.asks.flatMap(a => askRows(a, 5)), ...['A', 'S'].flatMap(l => { const r = vs(l); return r.length ? [head(`${l === 'A' ? 'ADC' : 'Supports'} forts contre ${nameOf(b.them[l])}`), ...r.map(x => vsRow(x, true))] : []; })];
+  return out.length ? [...out, h('p', { className: 'src' }, `Le grand pourcentage est celui du duo ensemble, ou du duel s’il n’y a pas de partenaire. ${syNote()}`)] : [h('p', {}, 'Les conseils arrivent dès qu’un champion de la bot est choisi.')];
+}
 function picks({ lane, foes, taken, mates }) {
-  const need = lacks(mates), l = bestPicks(lane, foes, taken, need).slice(0, 9); return [...alerts(need), head(`Meilleurs ${WHO[lane]}`, foes.length ? 'Méta et ennemis visibles' : 'Selon la méta'),
+  const need = lacks(mates), ba = 'AS'.includes(lane) && S ? botState(S).asks.find(a => a.lane === lane) : null, l = bestPicks(lane, foes, taken, need).slice(0, 9); return [...alerts(need), ...(ba ? askRows(ba, 5) : []), head(`Meilleurs ${WHO[lane]}`, foes.length ? 'Méta et ennemis visibles' : 'Selon la méta'),
     l.map((x, i) => h('button', { className: 'pk' + (i < 3 ? ' top' : ''), onclick: () => window.api.openMain('counters', x.id) }, small(x.id), h('div', {}, h('strong', {}, nameOf(x.id)), h('small', {}, x.fill ? 'Comble ce qui vous manque' : x.ds.length ? x.ds.slice(0, 2).map(d => `${nameOf(d.id)} ${pct(d.d[0])}`).join(', ') : x.t ? `${pct(x.t[2])} de victoires` : '')), x.t ? h('em', { className: x.t[1] === 'S+' ? 'sp' : '' }, x.t[1]) : null)), l.length ? null : h('p', {}, 'Pas encore de chiffres pour ce poste.')];
 }
 function bans({ id, lane, taken }) {
@@ -56,4 +62,4 @@ function equipes({ id, foes, mates }) {
 }
 function load(d) { if (!d?.champs) return; D = { ...d, live: true }; champs = d.champs.map(c => ({ ...c, lanes: known.get(c.id) || [...new Set((c.tags || []).map(t => byClass[t]).filter(Boolean))] })); duelMemo.clear(); draw(); }
 onInfo = draw; window.api.onCs(s => { autoImport(s, false, t => { const a = S?.mine.find(p => p.me); msg = t; arMsg = [a && key(a.champ), t]; draw(); }); if (!s) { S = null; laneSet = ''; seen = ''; return; } S = s; draw(); });
-(async () => { load(await window.api.cached()); S = await window.api.csGet(); if (!champs[0].key) load(await window.api.latest()); draw(); loadInfo(); loadCt().then(draw); loadAr().then(draw); window.api.meta().then(m => { cleanMeta(m); draw(); }); })();
+(async () => { load(await window.api.cached()); S = await window.api.csGet(); if (!champs[0].key) load(await window.api.latest()); draw(); loadInfo(); loadCt().then(draw); loadSy().then(draw); loadAr().then(draw); window.api.meta().then(m => { cleanMeta(m); draw(); }); })();
