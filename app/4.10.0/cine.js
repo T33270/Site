@@ -55,7 +55,7 @@ function band(l, x, k, me, sub) { const i = x && h('i', { '--p': urlOf(x) }); re
 let arMsg = ['', ''];
 function arRow(s) { // ton champion : objets dans l'ordre, bottes, sorts, et l'import
   const id = byKey(s.mine.find(p => p.me)?.champ)?.id, b = arBuild(id, s.aram, s.reco); if (!b) return null; const pic = i => img(`${DD}/${D.version}/img/item/${i}.png`, itemName(i) || '?'), sel = !!s.bench, out = h('small', {}, arMsg[0] === id ? arMsg[1] : b.note);
-  return h('div', { className: 'vfoot arb' }, h('div', { className: 'arn' }, h('strong', {}, nameOf(id)), out), h('div', { className: 'its' }, b.core.map(pic), b.boots ? [h('u'), pic(b.boots)] : null), b.spells ? h('div', { className: 'its sp' }, b.spells.map(x => img(`${DD}/${D.version}/img/spell/Summoner${x}.png`, spellName(x)))) : null,
+  return h('div', { className: 'vfoot arb' }, h('div', { className: 'arn' }, h('strong', {}, nameOf(id)), out), h('div', { className: 'its' }, orderOf(id, b, true).map(pic)), b.spells ? h('div', { className: 'its sp' }, b.spells.map(x => img(`${DD}/${D.version}/img/spell/Summoner${x}.png`, spellName(x)))) : null,
     btn('Voir la fiche', e => { stuffAr = s.aram; openStuff(id, e, s.aram); }), canAram() ? btn(sel ? 'Importer dans LoL' : 'Importer les objets', async e => { const t = e.currentTarget; t.disabled = true; out.textContent = 'Un instant…'; arMsg = [id, await sendAram(id, b, sel)]; out.textContent = arMsg[1]; t.disabled = false; }) : null);
 }
 function selAram(s) { // ARAM : ton équipe, le banc classé, puis les ennemis dès que LoL les montre
@@ -72,7 +72,7 @@ RENDER.select = () => {
   put('select', h('div', { className: 'vtitle' }, h('div', {}, live ? 'Ton équipe' : 'Les numéros 1'), h('div', {}, live ? 'En face' : 'Les numéros 2')),
     h('div', { className: 'arena' }, h('div', { className: 'sd b' }, roles.map((l, i) => band(l, us[i]?.id, '#0c3bc4', us[i]?.me, duo(i)[0]))), h('div', { className: 'sd r' }, roles.map((l, i) => band(l, them[i]?.id, '#b81227', false, duo(i)[1]))), h('div', { className: 'vs' }, 'VS')), live ? vsStats(v) : null,
     h('div', { className: 'vfoot' }, !live ? h('p', {}, 'En attente d’une sélection. Dès que tu choisis ton champion dans LoL, les deux équipes s’affichent ici et dans le panneau à côté du client.') :
-      b ? [img(icon(myId), nameOf(myId)), h('strong', {}, `${nameOf(myId)}, ${LANES[myLane]}`), h('div', { className: 'its' }, [...b.core, b.boots].map(i => img(`${DD}/${D.version}/img/item/${i}.png`, itemName(i) || '?'))), msg, btn('Tout importer dans LoL', async e => { const t = e.currentTarget; t.disabled = true; msg.textContent = 'Un instant…'; msg.textContent = await sendAll(myId, b); t.disabled = false; })] :
+      b ? [img(icon(myId), nameOf(myId)), h('strong', {}, `${nameOf(myId)}, ${LANES[myLane]}`), h('div', { className: 'its' }, orderOf(myId, b).map(i => img(`${DD}/${D.version}/img/item/${i}.png`, itemName(i) || '?'))), msg, btn('Tout importer dans LoL', async e => { const t = e.currentTarget; t.disabled = true; msg.textContent = 'Un instant…'; msg.textContent = await sendAll(myId, b); t.disabled = false; })] :
         myLane ? [h('strong', {}, 'Bons choix pour toi'), ...bestPicks(myLane, foes, [...us, ...them].map(x => x.id).filter(Boolean)).slice(0, 5).map(x => h('button', { className: 'pk', onclick: e => openCounters(x.id, e) }, img(icon(x.id), ''), nameOf(x.id)))] : h('p', {}, 'Les champions s’affichent au fur et à mesure.')));
 };
 const csNow = s => { // la page s'ouvre seule quand une sélection démarre, et le bouton rouge n'existe que pendant ce temps

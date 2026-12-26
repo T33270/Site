@@ -226,3 +226,5 @@ footer{height:84px;background:#0b0d0f;border-top:1px solid #ffffff1a;padding:0 3
 @media(max-width:1560px){.online .music{width:auto}.online .mt{display:none}}
 .seat .song{display:flex;align-items:center;gap:5px;font-size:13px;color:#7fe0a6}.song i{flex:none;display:grid}.song svg{width:12px}.mk.sh.no{opacity:.4}.mk.sh.no svg{clip-path:polygon(0 0,86% 0,0 86%,14% 100%,100% 14%,100% 100%,0 100%)}
 .seat .song{display:block}.song i{display:inline-block;margin-right:5px;vertical-align:-1px}
+.sit{width:88px;text-align:center}.sit small{display:block;margin-top:2px;font:600 13px/1.2 Figtree,sans-serif;color:#ffc938}
+.core+.note{margin-top:8px}

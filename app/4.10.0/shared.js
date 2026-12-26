@@ -42,7 +42,7 @@ async function loadInfo() { // noms français et icônes, chez Riot
   const get = f => fetch(`${DD}/${D.version}/data/fr_FR/${f}.json`).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null), [ru, it] = await Promise.all([get('runesReforged'), get('item')]);
   if (!ru || !it) { const keep = riotInfo; setTimeout(() => { if (riotInfo === keep) riotInfo = null; }, 20000); }
   for (const t of ru || []) t.slots.forEach((s, slot) => { for (const r of s.runes) riotInfo.runes[r.id] = { treeId: t.id, slot, name: r.name, icon: r.icon, tree: t.name, tip: strip(r.shortDesc) }; });
-  for (const [id, i] of Object.entries(it?.data || {})) riotInfo.items[id] = { name: i.name, gold: i.gold?.total, gone: i.gold?.purchasable === false && !(i.from || []).length && !i.specialRecipe };
+  for (const [id, i] of Object.entries(it?.data || {})) riotInfo.items[id] = { name: i.name, gold: i.gold?.total, from: (i.from || []).map(Number), tags: i.tags || [], rift: !!i.maps && !i.maps[12], gone: i.gold?.purchasable === false && !(i.from || []).length && !i.specialRecipe };
   onInfo?.();
 }
 const spellName = s => ({ Snowball: 'Marque', Mana: 'Clarté' })[s] || D.spells.find(x => x.id === 'Summoner' + s)?.name || s;

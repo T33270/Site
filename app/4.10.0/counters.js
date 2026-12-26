@@ -32,11 +32,13 @@ function arBuild(id, md, reco) { // ce mode d'abord, puis le client LoL, puis l'
   const lol = reco && byKey(reco.champ)?.id === id && reco.spells.map(s => BYSPELL[s]), rift = buildOf(id), un = md2 === 'kiwi' ? 'l’ARAM du chaos' : 'l’ARAM normal', notes = [`Objets : ${c === x ? `chiffres de ${un}, ` : ''}${fmt(c.games)} parties, patch ${c.patch}, ${c.source}.`];
   const boots = o.boots || x.boots || rift?.boots || null; if (!o.boots && !x.boots && boots) notes.push('Bottes : celles de la Faille.');
   let spells = o.spells || (lol && lol.length === 2 && lol.every(Boolean) ? lol : null); if (o.spells) notes.push(`Sorts : ${o.sp}.`); else if (spells) notes.push('Sorts conseillés par LoL.'); else if (x.spells) { spells = x.spells; notes.push(`Sorts : chiffres de ${un}, ${x.sp}.`); } else notes.push('Sorts : pas encore de chiffres pour ce champion.');
-  return { core: c.core, start: o.start || x.start || [], next: o.next || x.next || [], boots, spells, note: notes.join(' ') };
+  let next = o.next || x.next || [], start = o.start || x.start || []; if (c.core.length + next.length < 5 && rift) { next = [...new Set([...next, ...rift.next, ...rift.core])].filter(i => !c.core.includes(i)); notes.push('Derniers objets : les plus joués sur la Faille.'); }
+  if (!start.length && typeof styleOf !== 'undefined') { start = [{ ap: 3112, ench: 3112, tank: 2051, brawl: 3184 }[styleOf(id, { core: c.core, next })] || 3177]; notes.push('Départ : conseillé pour son type.'); }
+  return { core: c.core, start, next, boots, spells, note: notes.join(' ') };
 }
 const canAram = () => !!window.api.itemsSet && window.api.shell >= 11;
 async function sendAram(id, b, inSelect) { // objets et sorts dans LoL, sur clic seulement
-  const r = await window.api.itemsSet({ aram: true, champ: find(id)?.key, name: nameOf(id), blocks: [['Au départ', b.start], ['Objets, dans l’ordre', b.core], ['Bottes', b.boots ? [b.boots] : []], ['Ensuite, au choix', b.next]].filter(x => x[1].length).map(([name, items]) => ({ name, items })) }); if (r === 'ferme') return 'Le client LoL n’est pas ouvert.';
+  const { r } = await sendItems(id, b, inSelect, true); if (r === 'ferme') return 'Le client LoL n’est pas ouvert.';
   const sp = !inSelect || !b.spells ? '' : await window.api.spellsSet(b.spells.map(s => SPELL[s])); return [r === 'ok' ? `C’est dans LoL : objets${sp === 'ok' ? ' et sorts' : ''}. En jeu, la page de la boutique s’appelle « Pentapick ARAM ${nameOf(id)} ».` : 'LoL a refusé la page d’objets.', inSelect && sp !== 'ok' ? 'Choisis tes sorts toi-même.' : ''].filter(Boolean).join(' ');
 }
 async function loadAr() {
@@ -69,7 +71,7 @@ async function sendRunes(id, b) { // envoie la page dans le client, sur clic seu
 const SPELL = { Flash: 4, Dot: 14, Teleport: 12, Heal: 7, Barrier: 21, Smite: 11, Exhaust: 3, Haste: 6, Ghost: 6, Boost: 1, Cleanse: 1, Ignite: 14, Snowball: 32, Mana: 13 };
 async function sendAll(id, b, inSelect = true) { // runes, objets et sorts, sur clic seulement
   const runes = await sendRunes(id, b); if (!window.api.itemsSet) return runes; if (/pas ouvert/.test(runes)) return runes;
-  const items = await window.api.itemsSet({ champ: find(id)?.key, name: nameOf(id), blocks: [['Au départ', b.start], ['Bottes', [b.boots]], ['Objets, dans l’ordre', b.core], ['Ensuite, au choix', b.next]].filter(x => x[1].length).map(([name, items]) => ({ name, items })) }), sp = b.spells.map(s => SPELL[s]), spells = !inSelect ? 'ok' : sp.length === 2 && sp.every(Boolean) ? await window.api.spellsSet(sp) : 'erreur';
+  const items = (await sendItems(id, b, inSelect)).r, sp = b.spells.map(s => SPELL[s]), spells = !inSelect ? 'ok' : sp.length === 2 && sp.every(Boolean) ? await window.api.spellsSet(sp) : 'erreur';
   const ok = [/prête/.test(runes) && 'runes', items === 'ok' && 'objets', inSelect && spells === 'ok' && 'sorts'].filter(Boolean), no = [!/prête/.test(runes) && runes, items !== 'ok' && 'LoL a refusé la page d’objets.', spells !== 'ok' && 'Choisis tes sorts d’invocateur toi-même.'].filter(Boolean);
   const list = ok.length > 1 ? ok.slice(0, -1).join(', ') + ' et ' + ok.at(-1) : ok[0]; return [list ? `C’est dans LoL : ${list}.${items === 'ok' ? ` En jeu, ouvre la boutique : la page s’appelle « Pentapick ${nameOf(id)} ».` : ''}` : '', ...no].filter(Boolean).join(' ');
 }
@@ -96,15 +98,25 @@ if (typeof RENDER !== 'undefined' && document.getElementById('s-counters')) {
 }
 
 // ---- Import tout seul : dès que tu choisis un champion, puis à chaque changement. Le panneau et la page peuvent être ouverts ensemble : un seul envoie ----
-let autoKey = '', autoTimer = null, autoOut = null; const IMP = 'pentapick-import', readLs = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
+let autoKey = '', autoTimer = null, autoOut = null, foeSig = '', foeTimer = null; const IMP = 'pentapick-import', readLs = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
 function autoImport(s, late, out, n = 0) {
-  autoOut = out; if (!s) { autoKey = ''; clearTimeout(autoTimer); return; } if (s.demo || !window.api.itemsSet || readLs('pentapick').noAuto) return;
+  autoOut = out; shopS = s; if (!s) { autoKey = foeSig = ''; clearTimeout(autoTimer); clearTimeout(foeTimer); return; } if (s.demo || !window.api.itemsSet || readLs('pentapick').noAuto) return;
   const me = s.mine?.find(p => p.me), id = byKey(me?.champ)?.id, ar = isAram(s); if (!id || ar && !canAram()) return;
-  const lane = me.lane || lanesOf(id)[0] || 'M', k = `${id}|${ar ? s.aram : lane}`; if (k === autoKey && !n) return; autoKey = k; clearTimeout(autoTimer);
+  const lane = me.lane || lanesOf(id)[0] || 'M', k = `${id}|${ar ? s.aram : lane}`; if (k === autoKey && !n) return foesMoved(k, id, lane, ar, late, out); autoKey = k; foeSig = foesNow().sort().join(); clearTimeout(autoTimer);
   autoTimer = setTimeout(async () => {
     if (autoKey !== k) return; const c = readLs(IMP); if (c.k === k && Date.now() - c.t < 9000) { if (c.text) out(c.text); return; } const b = ar ? arBuild(id, s.aram, s.reco) : buildOf(id, lane), again = () => { if (n < 6 && autoKey === k) autoImport(s, late, out, n + 1); };
     if (!b) return again(); const put = o => { try { localStorage.setItem(IMP, JSON.stringify({ k, t: Date.now(), ...o })); } catch {} }; put({}); const text = ar ? await sendAram(id, b, true) : await sendAll(id, b); if (/Réessaie|Un instant/.test(text)) { put({ k: '' }); return again(); }
     put({ text }); if (autoKey === k) out(text);
   }, (ar ? 2000 : me.lock ? 400 : 1300) + (late ? 1200 : 0) + n * 1500);
+}
+// Un ennemi vient d'apparaître : on refait seulement la page d'objets. Les runes et les sorts que tu as pu changer ne bougent plus.
+function foesMoved(k, id, lane, ar, late, out, n = 0) {
+  const f = foesNow().sort().join(); if (f === foeSig && !n) return; foeSig = f; clearTimeout(foeTimer);
+  foeTimer = setTimeout(async () => {
+    const c = readLs(IMP); if (autoKey !== k || !shopS) return; if (c.k !== k || !c.text) { if (n < 6) foesMoved(k, id, lane, ar, late, out, n + 1); return; } if (c.f === f) return;
+    const b = ar ? arBuild(id, shopS.aram, shopS.reco) : buildOf(id, lane); if (!b) return; try { localStorage.setItem(IMP, JSON.stringify({ ...c, f })); } catch {}
+    const { r, p } = await sendItems(id, b, true, ar), hot = p.filter(x => x.k === 'hot').map(x => x.name).join('. '); if (r !== 'ok') return; const text = `Page d’objets mise à jour${hot ? `. ${hot}` : ' avec les ennemis visibles'}.`;
+    try { localStorage.setItem(IMP, JSON.stringify({ ...readLs(IMP), f, text })); } catch {} if (autoKey === k) out(text);
+  }, 1200 + (late ? 1000 : 0));
 }
 addEventListener('storage', e => { if (e.key !== IMP) return; const c = readLs(IMP); if (c.text && c.k === autoKey) autoOut?.(c.text); }); // l'autre fenêtre l'a fait : même message ici
