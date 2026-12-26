@@ -38,6 +38,6 @@ if (newGames) {
   const take = v => { PA = v || PA; $('live').hidden = !PA.partie || PA.partie.none; if (['carnet', 'bilan', 'partie'].includes(mode)) RENDER[mode](); };
   window.api.partiesGet().then(take); window.api.onParties(take); window.api.onPartie(p => take({ ...PA, partie: p })); $('live').onclick = e => show('partie', e);
 }
-if (window.api.ovGet && !(window.api.shell >= 14)) { // l'interface se met à jour seule, pas le lanceur
-  const box = h('div', { className: 'oldapp', role: 'status' }, h('p', {}, h('strong', {}, 'Un nouveau Pentapick.exe est sorti.'), ' Il met tes objets en premier dans la boutique. Télécharge-le, quitte celui-ci (clic droit sur son icône près de l’horloge), puis ouvre le nouveau.'), btn('Télécharger', () => window.api.site(), 'mid'), h('button', { className: 'link', onclick: () => box.remove() }, 'Plus tard')); document.body.append(box);
+if (window.api.ovGet && !(window.api.shell >= 15)) { // l'interface se met à jour seule, pas le lanceur
+  const box = h('div', { className: 'oldapp', role: 'status' }, h('p', {}, h('strong', {}, 'Un nouveau Pentapick.exe est sorti.'), ' Il garde sa place pour tes runes dans LoL. Télécharge-le, quitte celui-ci (clic droit sur son icône près de l’horloge), puis ouvre le nouveau.'), btn('Télécharger', () => window.api.site(), 'mid'), h('button', { className: 'link', onclick: () => box.remove() }, 'Plus tard')); document.body.append(box);
 }

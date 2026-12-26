@@ -32,3 +32,5 @@ em{background:#3a4890;color:#fff;border-radius:3px}em.sp{background:#fff;color:#
 .hd.un{grid-template-columns:1fr}.hf.un i{width:75%}.aw{position:absolute;z-index:2;right:10px;top:50%;translate:0 -50%;font:800 21px/1 Saira;color:#0a1030}
 header i{width:28px;height:26px}
 .src{color:#98a3d6;font-size:12.5px;line-height:1.3;margin:6px 0 4px}.items{flex-wrap:nowrap}
+
+.full{display:grid;gap:7px;background:#fff;color:#0a1030;border-radius:4px;padding:11px 12px;margin:8px 0 2px}.full strong{font:800 20px/1.1 Saira}.full p{margin:0;color:#2b3357}.full button{background:#0c3bc4;color:#fff;border-radius:3px;padding:9px;font:700 14px/1.2 Figtree;text-align:center;overflow-wrap:anywhere}.full button:hover:enabled{background:#0a2f9c}.full button:disabled{opacity:.5}

@@ -63,9 +63,16 @@ const TIPS = { adc: 'Il est fragile : engage-le quand il s’avance pour un sbir
 const tipVs = id => { const c = find(id); return c ? TIPS[kindOf(c)] : ''; };
 const LETTER = l => ({ T: 'Top', J: 'Jungle', M: 'Mid', A: 'ADC', S: 'Support' })[l];
 const bar = w => h('i', { className: 'wrb', '--w': `${Math.max(4, Math.min(100, (w - 35) / 30 * 100))}%` });
-async function sendRunes(id, b) { // envoie la page dans le client, sur clic seulement
+// Plus de place dans LoL : le joueur choisit lui-même la page à remplacer. Ensuite Pentapick garde cette place.
+const FULL = /pages de runes sont prises/; let fullPages = [];
+function fullBox(id, b, done) {
+  const box = h('div', { className: 'full' }), fill = () => box.replaceChildren(h('strong', {}, 'Plus de place pour tes runes'), h('p', {}, 'Choisis la page à remplacer. Elle sera effacée de LoL. À faire une seule fois : Pentapick garde ensuite sa place.'), ...fullPages.map(p => h('button', { onclick: async () => { box.querySelectorAll('button').forEach(x => x.disabled = true); const t = await sendRunes(id, b, p.id); try { const c = readLs(IMP); if (c.k) localStorage.setItem(IMP, JSON.stringify({ ...c, text: t })); } catch {} done(t); } }, `Remplacer « ${p.name} »`)));
+  if (fullPages.length) fill(); window.api.runesList?.().then(l => { l.sort((x, y) => /^(blitz|dpm)/i.test(y.name) - /^(blitz|dpm)/i.test(x.name)); if (JSON.stringify(l) !== JSON.stringify(fullPages) || !box.childNodes.length) { fullPages = l; if (l.length) fill(); } }); return box;
+}
+async function sendRunes(id, b, replace) { // envoie la page dans le client
   await loadInfo(); const R = riotInfo?.runes || {}, main = b.runes.slice(0, 4), sub = b.runes.slice(4), by = l => l.slice().sort((x, y) => R[x].slot - R[y].slot); if (![...main, ...sub].every(x => R[x]?.treeId)) return 'Les runes ne sont pas encore chargées. Réessaie dans un instant.';
-  const kind = kindOf(find(id) || { id, lanes: [b.lane], tags: [] }), sh = [kind === 'adc' ? 5005 : 5008, ['tank', 'engage'].includes(kind) ? 5001 : 5008, 5001], r = await window.api.runesSet({ name: nameOf(id), main: R[main[0]].treeId, sub: R[sub[0]].treeId, ids: [...by(main), ...by(sub), ...sh] });
+  const kind = kindOf(find(id) || { id, lanes: [b.lane], tags: [] }), sh = [kind === 'adc' ? 5005 : 5008, ['tank', 'engage'].includes(kind) ? 5001 : 5008, 5001], r = await window.api.runesSet({ name: nameOf(id), main: R[main[0]].treeId, sub: R[sub[0]].treeId, ids: [...by(main), ...by(sub), ...sh], ...(replace ? { replace } : {}) });
+  if (r?.startsWith('ok:')) return `Page de runes prête dans LoL, à la place de « ${r.slice(3)} ».`;
   return { ok: 'Page de runes prête dans LoL.', plein: 'Toutes tes pages de runes sont prises. Supprimes-en une dans LoL, puis réessaie.', ferme: 'Le client LoL n’est pas ouvert.', attente: 'Un instant…' }[r] || 'LoL a refusé cette page de runes.';
 }
 const SPELL = { Flash: 4, Dot: 14, Teleport: 12, Heal: 7, Barrier: 21, Smite: 11, Exhaust: 3, Haste: 6, Ghost: 6, Boost: 1, Cleanse: 1, Ignite: 14, Snowball: 32, Mana: 13 };
@@ -73,7 +80,7 @@ async function sendAll(id, b, inSelect = true) { // runes, objets et sorts, sur 
   const runes = await sendRunes(id, b); if (!window.api.itemsSet) return runes; if (/pas ouvert/.test(runes)) return runes;
   const items = (await sendItems(id, b, inSelect)).r, sp = b.spells.map(s => SPELL[s]), spells = !inSelect ? 'ok' : sp.length === 2 && sp.every(Boolean) ? await window.api.spellsSet(sp) : 'erreur';
   const ok = [/prête/.test(runes) && 'runes', items === 'ok' && 'objets', inSelect && spells === 'ok' && 'sorts'].filter(Boolean), no = [!/prête/.test(runes) && runes, items !== 'ok' && 'LoL a refusé la page d’objets.', spells !== 'ok' && 'Choisis tes sorts d’invocateur toi-même.'].filter(Boolean);
-  const list = ok.length > 1 ? ok.slice(0, -1).join(', ') + ' et ' + ok.at(-1) : ok[0]; return [list ? `C’est dans LoL : ${list}.${items === 'ok' ? ` En jeu, ouvre la boutique : la page s’appelle « Pentapick ${nameOf(id)} ».` : ''}` : '', ...no].filter(Boolean).join(' ');
+  const list = ok.length > 1 ? ok.slice(0, -1).join(', ') + ' et ' + ok.at(-1) : ok[0]; return [list ? `C’est dans LoL : ${list}.${items === 'ok' ? ` En jeu, ouvre la boutique : la page s’appelle « Pentapick ${nameOf(id)} ».` : ''}` : '', runes.match(/à la place de (« .* »)/) ? `Runes mises à la place de ${runes.match(/à la place de (« .* »)/)[1]}.` : '', ...no].filter(Boolean).join(' ');
 }
 const buildOf = (id, lane) => { const l = META.builds?.list[id]; return l ? l.find(b => b.lane === lane) || l[0] : null; };
 // ---- Page Counters ----
@@ -115,7 +122,7 @@ function foesMoved(k, id, lane, ar, late, out, n = 0) {
   foeTimer = setTimeout(async () => {
     const c = readLs(IMP); if (autoKey !== k || !shopS) return; if (c.k !== k || !c.text) { if (n < 6) foesMoved(k, id, lane, ar, late, out, n + 1); return; } if (c.f === f) return;
     const b = ar ? arBuild(id, shopS.aram, shopS.reco) : buildOf(id, lane); if (!b) return; try { localStorage.setItem(IMP, JSON.stringify({ ...c, f })); } catch {}
-    const { r, p } = await sendItems(id, b, true, ar), hot = p.filter(x => x.k === 'hot').map(x => x.name).join('. '); if (r !== 'ok') return; const text = `Page d’objets mise à jour${hot ? `. ${hot}` : ' avec les ennemis visibles'}.`;
+    const { r, p } = await sendItems(id, b, true, ar), hot = p.filter(x => x.k === 'hot').map(x => x.name).join('. '); if (r !== 'ok') return; const text = FULL.test(c.text) ? c.text : `Page d’objets mise à jour${hot ? `. ${hot}` : ' avec les ennemis visibles'}.`;
     try { localStorage.setItem(IMP, JSON.stringify({ ...readLs(IMP), f, text })); } catch {} if (autoKey === k) out(text);
   }, 1200 + (late ? 1000 : 0));
 }
