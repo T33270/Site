@@ -95,16 +95,16 @@ if (typeof RENDER !== 'undefined' && document.getElementById('s-counters')) {
   window.api.onOpen?.(({ m, id }) => ({ stuff: openStuff, guide: openGuide, counters: open, bilan: openBilan })[m]?.(id));
 }
 
-// ---- Import tout seul : dès que ton champion est verrouillé (en ARAM, dès que tu en as un). Le panneau et la page peuvent être ouverts ensemble : un seul envoie ----
+// ---- Import tout seul : dès que tu choisis un champion, puis à chaque changement. Le panneau et la page peuvent être ouverts ensemble : un seul envoie ----
 let autoKey = '', autoTimer = null, autoOut = null; const IMP = 'pentapick-import', readLs = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
 function autoImport(s, late, out, n = 0) {
   autoOut = out; if (!s) { autoKey = ''; clearTimeout(autoTimer); return; } if (s.demo || !window.api.itemsSet || readLs('pentapick').noAuto) return;
-  const me = s.mine?.find(p => p.me), id = byKey(me?.champ)?.id, ar = isAram(s); if (!id || !ar && !me.lock || ar && !canAram()) return;
+  const me = s.mine?.find(p => p.me), id = byKey(me?.champ)?.id, ar = isAram(s); if (!id || ar && !canAram()) return;
   const lane = me.lane || lanesOf(id)[0] || 'M', k = `${id}|${ar ? s.aram : lane}`; if (k === autoKey && !n) return; autoKey = k; clearTimeout(autoTimer);
   autoTimer = setTimeout(async () => {
     if (autoKey !== k) return; const c = readLs(IMP); if (c.k === k && Date.now() - c.t < 9000) { if (c.text) out(c.text); return; } const b = ar ? arBuild(id, s.aram, s.reco) : buildOf(id, lane), again = () => { if (n < 6 && autoKey === k) autoImport(s, late, out, n + 1); };
     if (!b) return again(); const put = o => { try { localStorage.setItem(IMP, JSON.stringify({ k, t: Date.now(), ...o })); } catch {} }; put({}); const text = ar ? await sendAram(id, b, true) : await sendAll(id, b); if (/Réessaie|Un instant/.test(text)) { put({ k: '' }); return again(); }
     put({ text }); if (autoKey === k) out(text);
-  }, (ar ? 2000 : 500) + (late ? 1200 : 0) + n * 1500);
+  }, (ar ? 2000 : me.lock ? 400 : 1300) + (late ? 1200 : 0) + n * 1500);
 }
 addEventListener('storage', e => { if (e.key !== IMP) return; const c = readLs(IMP); if (c.text && c.k === autoKey) autoOut?.(c.text); }); // l'autre fenêtre l'a fait : même message ici
