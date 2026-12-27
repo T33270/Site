@@ -32,6 +32,6 @@ function stuffCard(id) {
     stuffAr ? aramCard(id) : [b ? null : h('p', { className: 'warn' }, `Pas encore de statistiques pour ${c.name}. Voici une base qui convient à la plupart ${who.replace(/^les /, 'des ')}. Pour son build exact, regarde u.gg.`),
     h('div', { className: 'gtop even' }, h('div', { className: 'card' }, h('h3', {}, 'Runes'), h('div', { className: 'runepage' }, h('div', {}, runes.slice(0, 4).map((r, i) => runePic(r, !i))), h('div', {}, h('small', {}, 'Arbre secondaire'), runes.slice(4).map(r => runePic(r))))),
       h('div', { className: 'card' }, h('h3', {}, 'Sorts d’invocateur'), h('div', { className: 'figs' }, (b || !jg ? spells : ['Flash', 'Smite']).map(spellPic)), GUIDES[id] ? [h('h3', {}, 'Sorts à monter'), h('div', { className: 'combo' }, [...GUIDES[id][0]].map((k, i) => h('span', {}, i ? h('em', {}, 'puis') : null, h('kbd', { className: 'k' + k }, k))))] : null)),
-    ...planCards(id, plan),
+    ...planCards(id, plan), (b?.lane || c.lanes[0]) === 'J' ? trajCard(id) : null,
     b ? h('p', { className: 'note' }, `Patch ${b.patch}, sur ${fmt(b.games)} parties. Source : ${META.builds.source}.`) : null]);
 }

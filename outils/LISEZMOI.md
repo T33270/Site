@@ -53,3 +53,7 @@ Fichier `synergies.json`, une seule source par ADC :
 - Les autres ADC : `https://metabot.gg/en/league/duos` (tous rangs, demander tous les duos d'une dizaine d'ADC à la fois), puis `python3 outils/synergies.py ajoute metabot <patch> FICHIER`
 
 Format en tête de l'outil. Recopier les chiffres tels quels, ne rien deviner.
+
+## Trajets de jungle
+`outils/trajets.txt` : relevés par jungler et par côté, page `https://www.leagueofgraphs.com/champions/jungle-paths/<champion>` (Platine et plus). Garder les trajets complets de 6 camps, sans ceux qui refont un camp ; si un ordre apparaît deux fois, garder le premier.
+`python3 outils/trajets.py SORTIE.js` choisit le meilleur ordre et écrit `trajets.js`, un fichier de l'appli (il part avec une version de l'appli, pas avec la mise à jour des données).
