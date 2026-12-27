@@ -56,3 +56,118 @@ Akali|T|J|Cho'Gath 56.9 +6.7 116,Viego 53.2 +5.4 126,Graves 53.9 +6.9 89,Warwick
 Akali|T|S|Senna 58.0 +9.7 100,Nautilus 48.0 +1.6 152,Karma 35.3 -11.8 85,Seraphine 44.6 -3.6 177
 Akali|T|M|Yasuo 58.2 +9.1 213,Zed 54.4 +8.2 169,Fizz 44.0 -5.1 100
 Akali|T|A|Jhin 48.4 +1.8 248,Jinx 50.7 +2.0 223,Smolder 55.3 +5.8 85,Caitlyn 44.1 -2.5 272,Miss Fortune 46.7 -3.0 214
+@ 2026-12-27
+Rumble|T|J|Graves 52.1 +4.7 1243,Xin Zhao 51.4 +2.9 730,Talon 44.8 -2.8 805,Sion 50.9 -2.3 852,Kindred 45.1 -2.7 536
+Rumble|T|M|Katarina 53.4 +5.3 704,Yone 50.7 +2.0 2439,Akshan 50.2 +2.9 937,Sylas 48.4 +2.0 1024,Twisted Fate 49.9 +1.1 1012,Locke 46.9 +0.5 708,Viktor 44.3 -3.5 994,Ahri 47.6 -1.7 1454,Akali 45.8 -1.3 1088
+Rumble|T|S|Thresh 50.8 +1.9 2035,Lulu 49.1 +1.1 1887,Alistar 51.1 +1.5 1396,Nautilus 48.4 +0.7 2311,Rell 50.9 +1.1 868,Yuumi 46.9 +0.7 971,Lux 44.3 -3.5 1114,Karma 43.5 -3.1 1142,Blitzcrank 46.1 -2.5 1525
+Rumble|T|A|Sivir 52.7 +3.8 776,Kai'Sa 49.0 +2.1 2275,Tristana 50.2 +2.2 886,Corki 49.4 +0.9 1856,Vayne 50.8 +2.5 665,Jhin 48.5 +0.2 3910,Aphelios 44.9 -3.1 986,Draven 43.9 -3.5 627,Ezreal 44.3 -0.7 3210
+Trundle|T|J|Cho'Gath 54.3 +3.4 1105,Lillia 52.1 +0.5 1228,Shyvana 52.0 +0.5 985,Diana 51.8 +2.6 751,Warwick 51.7 +1.0 1111,Talon 51.7 +2.7 702,Qiyana 42.2 -4.2 669,Sylas 46.3 -2.4 1168,Nocturne 47.7 -2.2 1171
+Trundle|T|M|Lissandra 52.9 +3.2 749,Veigar 52.3 +1.7 1263,LeBlanc 51.2 +2.1 822,Zoe 50.9 +2.3 609,Syndra 49.8 +1.1 1205,Vladimir 52.0 +1.7 733,Akshan 43.5 -5.1 616,Xerath 48.5 -2.5 709,Ahri 50.0 -0.7 2575
+Trundle|T|A|Yunara 50.9 +1.4 1848,Varus 51.6 +2.1 965,Sivir 52.5 +2.2 838,Ezreal 46.9 +0.6 2763,Kai'Sa 48.5 +0.2 2767,Smolder 51.9 +0.6 1662,Xayah 48.5 -1.9 1200,Jinx 49.2 -1.1 2162,Lucian 46.9 -1.7 1213
+Trundle|T|S|Lux 50.9 +1.8 2174,Alistar 52.9 +1.8 1048,Nami 51.5 +0.6 2162,Thresh 50.6 +0.3 2219,Blitzcrank 50.5 +0.5 1738,Swain 49.9 +1.4 883,Rakan 45.4 -5.0 685,Karma 44.8 -3.2 1012,Seraphine 48.1 -1.8 1940
+AurelionSol|M|T|Dr. Mundo 55.2 +3.2 891,Zaahen 55.5 +3.2 775,Ambessa 52.5 +3.0 728,Fiora 54.4 +2.2 866,Garen 53.6 +1.1 1887,Irelia 54.2 +2.2 768,Volibear 47.3 -4.2 953,Illaoi 49.3 -3.5 752,Malphite 51.2 -1.5 1321
+AurelionSol|M|J|Sion 58.6 +2.1 1325,Nocturne 54.3 +2.5 1123,Vi 53.0 +1.7 1099,Kayn 52.3 +0.9 1531,Viego 52.2 +1.0 1743,Jarvan IV 52.3 +0.3 1504,Hecarim 47.3 -3.3 840,Cho'Gath 50.9 -1.9 987,Warwick 51.2 -1.4 1034
+AurelionSol|M|A|Ezreal 49.9 +1.7 2760,Xayah 54.5 +2.3 1236,Tristana 53.1 +1.8 1310,Twitch 54.1 +1.4 1128,Miss Fortune 52.6 +0.2 2397,Jinx 52.3 +0.2 2196,Caitlyn 48.8 -1.2 2791,Yunara 50.4 -1.1 1888,Kai'Sa 49.6 -0.6 2697
+AurelionSol|M|S|Leona 55.7 +3.1 1810,Karma 52.6 +2.8 1085,Thresh 54.0 +1.8 2239,Alistar 55.2 +2.3 1257,Rakan 55.2 +2.9 757,Nautilus 51.7 +0.8 2215,Sona 49.5 -3.2 749,Seraphine 50.0 -1.8 1717,Lux 49.5 -1.5 1843
+AurelionSol|A|T|Yone 57.7 +5.5 499,Fiora 59.3 +5.5 349,Yasuo 57.6 +6.1 236,Darius 55.5 +2.9 542,Camille 56.6 +3.0 380,Zaahen 57.4 +3.5 296,Riven 44.8 -7.5 239,Yorick 48.3 -4.6 261,Mordekaiser 50.2 -3.7 313
+AurelionSol|A|J|Kayn 55.2 +2.2 505,Rengar 52.5 +2.6 396,Viego 54.2 +1.4 664,Warwick 57.3 +3.1 295,Graves 53.5 +1.2 664,Bel'Veth 58.2 +3.2 261,Jarvan IV 50.4 -3.2 635,Wukong 51.3 -2.7 380,Ekko 50.2 -3.0 223
+AurelionSol|A|M|Katarina 57.9 +4.8 413,Yone 55.3 +1.6 926,Yasuo 55.0 +1.6 891,Ahri 56.1 +1.9 602,Qiyana 55.5 +4.3 209,Ekko 56.8 +2.3 340,Ezreal 42.7 -4.4 316,Twisted Fate 50.0 -3.7 332,Sylas 48.4 -3.0 308
+AurelionSol|A|S|Senna 57.7 +3.3 875,Blitzcrank 56.9 +3.4 485,Soraka 55.9 +1.9 383,Rell 55.7 +1.0 359,Leona 55.4 +1.2 675,Morgana 55.0 +2.1 436,Bard 47.9 -4.6 390,Sona 50.8 -3.5 374,Thresh 52.1 -1.7 750
+Neeko|S|T|K'Sante 50.1 +3.5 1209,Dr. Mundo 52.4 +1.9 1250,Yone 50.2 +1.1 2503,Aatrox 50.7 +1.4 1645,Renekton 51.3 +1.0 1672,Malphite 52.0 +0.7 2046,Garen 48.9 -2.1 2153,Ornn 48.6 -2.7 884,Darius 48.1 -1.4 2092
+Neeko|S|J|Lee Sin 49.3 +1.1 4278,Viego 51.1 +1.4 2679,Master Yi 51.0 +1.6 1869,Sylas 50.5 +1.4 1983,Ekko 51.6 +1.5 950,Kha'Zix 50.3 +1.2 1188,Kayn 48.1 -1.8 2013,Shaco 46.9 -2.2 1266,Xin Zhao 48.1 -2.2 1053
+Neeko|S|M|Yasuo 51.4 +1.1 3004,LeBlanc 51.4 +1.8 1238,Akali 49.5 +0.7 2501,Viktor 50.5 +0.9 1928,Yone 50.9 +0.4 3144,Diana 52.3 +1.5 1100,Locke 45.2 -2.9 1316,Ahri 49.5 -1.6 3149,Ekko 49.4 -1.9 1266
+Neeko|S|A|Yasuo 53.2 +1.7 883,Xayah 51.9 +1.1 1533,Kai'Sa 51.9 +3.3 5925,Miss Fortune 51.3 +0.4 4863,Jhin 50.6 +0.5 6970,Twitch 51.5 +0.3 1349,Smolder 47.7 -3.9 1703,Sivir 47.9 -2.8 1129,Vayne 47.5 -2.6 1178
+Shaco|J|T|Irelia 52.1 +2.2 1842,Jax 50.4 +1.6 2971,Yone 49.9 +1.4 3388,Yorick 50.6 +1.4 2101,Illaoi 52.3 +1.5 1783,Garen 51.0 +0.6 4250,Malphite 48.6 -2.1 3295,K'Sante 43.2 -2.9 1439,Teemo 48.3 -2.0 2743
+Shaco|J|M|Veigar 52.4 +2.0 2388,Ekko 51.6 +0.8 2523,Vex 51.2 +0.5 1736,Ahri 50.7 +0.2 5482,Yone 50.3 +0.3 4156,Xerath 51.1 +0.1 1563,Lissandra 45.2 -4.4 1674,Akali 46.7 -1.6 3621,Lux 47.9 -2.0 2166
+Shaco|J|S|Senna 52.8 +2.0 2971,Pantheon 49.3 +2.0 1893,Lulu 50.5 +1.3 4084,Nami 51.4 +0.7 4834,Milio 51.6 +1.3 2174,Yuumi 48.5 +1.1 2434,Nautilus 47.6 -1.3 4943,Sona 48.7 -2.0 1662,Blitzcrank 48.8 -1.1 4215
+Shaco|J|A|Aphelios 53.0 +3.6 2198,Zeri 54.0 +3.2 2232,Sivir 52.5 +2.3 2076,Xayah 51.1 +0.8 2888,Smolder 51.7 +0.6 3657,Corki 50.4 +0.7 2933,Ashe 47.6 -1.2 3554,Kai'Sa 47.5 -0.6 6618,Kalista 46.6 -2.0 1460
+Shaco|S|T|Darius 49.9 +2.6 818,Garen 50.9 +2.1 1061,Zaahen 51.8 +3.2 448,Yasuo 49.9 +3.6 351,Gangplank 50.1 +2.5 527,Yorick 49.9 +2.3 473,Teemo 46.2 -2.5 725,Sett 46.5 -2.3 795,Malphite 47.0 -2.1 826
+Shaco|S|J|Master Yi 50.8 +3.6 748,Lillia 53.3 +3.4 657,Briar 52.2 +3.6 536,Warwick 51.0 +2.1 661,Kayn 49.4 +1.6 856,Qiyana 47.1 +2.5 469,Vi 45.1 -2.5 738,Hecarim 43.7 -3.2 504,Lee Sin 44.7 -1.3 1500
+Shaco|S|M|Ezreal 48.7 +6.8 476,Yone 50.6 +2.3 1171,Fizz 53.1 +3.5 576,Ahri 50.1 +1.3 1422,Xerath 52.5 +3.2 440,Malzahar 50.1 +2.2 663,Viktor 42.9 -4.5 807,Galio 44.6 -4.0 644,Sylas 44.2 -1.9 824
+Shaco|S|A|Jinx 52.0 +3.5 887,Ziggs 50.1 +1.9 525,Lucian 42.1 -4.8 535,Yunara 44.0 -3.8 732,Vayne 44.6 -3.4 587
+Riven|T|J|Diana 52.6 +3.6 873,Lillia 52.2 +0.7 1627,Shaco 50.8 +2.2 1175,Jarvan IV 50.7 +0.8 1875,Sylas 50.4 +1.9 1663,Elise 50.5 +0.3 800,Vi 46.1 -3.1 1192,Master Yi 47.1 -1.7 1358,Shyvana 49.4 -1.9 1127
+Riven|T|M|Vladimir 53.5 +3.4 1121,Ezreal 46.7 +3.2 1107,Vex 53.8 +3.1 846,Ahri 51.8 +1.3 3220,Hwei 52.4 +2.5 1035,Sylas 49.3 +1.6 1573,Yone 46.9 -3.1 1858,Akali 46.6 -1.6 1977,Katarina 47.4 -1.9 1490
+Riven|T|A|Corki 53.1 +3.5 1864,Jhin 50.5 +0.9 4691,Samira 51.3 +2.1 987,Yunara 49.8 +0.5 2604,Zeri 51.8 +1.1 1513,Ashe 49.6 +0.8 1732,Twitch 48.4 -2.3 1615,Varus 46.7 -2.6 1213,Caitlyn 46.5 -1.5 3162
+Riven|T|S|Yuumi 49.9 +2.5 1402,Janna 53.3 +2.7 1130,Sona 53.4 +2.8 1078,Bard 50.7 +1.9 1108,Braum 52.5 +1.7 1203,Nami 50.9 +0.3 3257,Lux 46.2 -2.7 2082,Seraphine 48.1 -1.8 2129,Vel'Koz 47.7 -2.4 894
+Riven|M|T|Gragas 55.4 +4.7 278,Akali 54.4 +3.5 331,Sett 56.2 +3.4 315,Kayle 56.0 +3.0 334,Jayce 53.2 +4.0 218,Dr. Mundo 55.1 +2.8 292,Zaahen 43.5 -9.2 230,Jax 46.8 -4.4 438,Teemo 49.2 -3.5 449
+Riven|M|J|Taliyah 59.1 +6.8 308,Hecarim 55.1 +4.2 343,Lillia 55.1 +1.2 659,Evelynn 54.8 +3.5 279,Kayn 54.3 +2.5 407,Shyvana 54.4 +0.7 305,Jarvan IV 47.5 -4.8 469,Sion 52.9 -3.9 446,Vi 47.1 -4.5 274
+Riven|M|A|Smolder 58.4 +5.0 512,Ezreal 50.0 +1.4 1000,Zeri 55.7 +2.5 456,Jinx 53.7 +1.3 616,Varus 54.1 +2.4 351,Twitch 53.8 +0.8 513,Draven 46.0 -5.0 326,Lucian 46.7 -4.1 381,Jhin 50.0 -1.9 1247
+Riven|M|S|Zilean 61.0 +8.1 241,Rakan 57.2 +4.5 313,Blitzcrank 54.6 +2.4 621,Lulu 53.4 +1.8 772,Vel'Koz 55.7 +3.3 325,Nami 53.7 +0.6 976,Braum 48.6 -4.5 325,Milio 48.3 -4.4 319,Pyke 48.0 -2.8 377
+Azir|M|J|Sion 56.6 +3.2 1103,Lillia 50.6 +0.4 885,Kha'Zix 50.2 +3.0 946,Warwick 46.2 -3.0 876,Graves 45.9 -1.6 1386,Lee Sin 45.8 -0.7 2818
+Azir|M|A|Tristana 50.7 +2.5 1194,Kai'Sa 48.0 +1.1 2978,Jhin 48.8 +0.5 4061,Sivir 50.8 +1.7 951,Vayne 49.9 +1.5 1089,Ezreal 45.1 +0.1 3471,Yunara 46.2 -2.0 2045,Smolder 47.6 -2.2 1433,Caitlyn 45.5 -1.2 2751
+Azir|M|S|Braum 53.1 +3.5 1029,Thresh 50.3 +1.3 2439,Lulu 49.3 +1.3 2112,Alistar 51.2 +1.6 1402,Nautilus 48.5 +0.8 2363,Blitzcrank 49.4 +0.7 1862,Lux 46.3 -1.6 1628,Karma 45.0 -1.8 1369,Seraphine 47.4 -1.3 1644
+Azir|M|T|Olaf 52.7 +3.7 759,Sett 51.5 +2.2 1363,Yasuo 49.5 +2.7 693,Darius 48.9 +1.2 1426,Shen 51.7 +2.4 638,Mordekaiser 50.5 +1.5 1031,Zaahen 45.5 -3.6 853,Teemo 45.9 -3.3 969,Jax 45.1 -2.5 1332
+Cassiopeia|M|J|Lillia 53.6 +3.4 578,Wukong 52.8 +3.7 807,Cho'Gath 50.6 +1.2 561,Shyvana 50.2 +0.2 510,Kayn 44.0 -4.1 863,Sion 50.0 -3.2 718,Briar 46.0 -3.0 502
+Cassiopeia|M|S|Yuumi 49.1 +2.9 848,Karma 49.1 +2.5 950,Rakan 51.9 +2.9 645,Thresh 50.1 +1.3 1680,Alistar 51.4 +1.8 1106,Senna 51.3 +1.8 850,Soraka 44.6 -4.5 579,Lux 44.4 -3.3 1137,Pantheon 43.1 -3.0 575
+Cassiopeia|M|T|K'Sante 49.5 +4.6 729,Jax 50.2 +2.6 955,Zaahen 52.0 +3.1 636,Pantheon 51.1 +3.4 509,Renekton 50.3 +1.9 929,Olaf 50.9 +2.0 676,Mordekaiser 44.6 -4.3 691,Yone 46.2 -1.1 1285,Jayce 44.6 -1.0 894
+Cassiopeia|M|A|Zeri 51.9 +2.4 971,Lucian 49.1 +1.8 1060,Ezreal 45.7 +0.7 2576,Twitch 51.7 +2.4 719,Kalista 50.0 +2.7 578,Caitlyn 47.5 +0.8 1764,Miss Fortune 46.0 -3.0 1373,Kai'Sa 45.1 -1.8 2140,Jhin 48.0 -0.3 3068
+KSante|T|J|Viego 45.1 -1.6 3325,Sion 49.6 -2.4 1268
+KSante|T|M|Ryze 49.9 +3.6 1439,Katarina 48.6 +1.7 1978,Lissandra 48.5 +1.4 1667,Akali 46.4 +0.6 3672,Twisted Fate 48.3 +0.8 2715,Locke 46.1 +1.0 2153,Zoe 42.3 -3.7 1340,Lux 43.9 -3.5 1241,Ahri 46.4 -1.7 4586
+KSante|T|A|Jhin 47.4 +0.3 8523,Ezreal 44.2 +0.4 7317,Corki 47.9 +0.7 4159,Tristana 48.2 +1.4 1816,Jinx 48.4 +0.8 3238,Kai'Sa 45.8 +0.2 5945,Miss Fortune 46.0 -1.9 3146,Caitlyn 44.7 -0.8 4635,Yunara 46.3 -0.7 4232
+KSante|T|S|Janna 51.6 +3.5 1289,Leona 49.7 +1.7 3013,Karma 46.9 +1.5 2961,Bard 48.0 +1.6 2359,Braum 50.1 +1.8 1757,Xerath 44.3 -2.0 1321,Lulu 46.1 -0.7 4649,Nautilus 46.2 -0.2 4750
+@ 2026-12-19
+Bard|S|J|Trundle 64.2 +13.8 120,Cho'Gath 54.9 +4.1 630,Hecarim 52.1 +3.3 817,Lee Sin 50.0 +1.6 2726,Master Yi 52.1 +2.9 657,Shyvana 46.4 -5.5 507,Nunu & Willump 44.0 -5.9 382,Jarvan IV 48.3 -1.9 1518
+Bard|S|M|Xerath 55.1 +4.3 575,Viktor 52.1 +2.9 1291,Zed 51.6 +2.5 959,Anivia 53.3 +3.6 383,Lissandra 51.8 +2.1 736,Diana 44.3 -6.1 551,Malzahar 45.0 -4.6 611
+Bard|S|T|Darius 52.7 +3.1 973,Ambessa 50.6 +2.5 864,Ornn 53.7 +3.1 588,Nasus 45.3 -4.3 483,Zed 42.3 -7.8 142
+@ 2026-12-14
+Mel|M|T|Garen 54.3 +5.1 280,Gangplank 54.4 +6.0 149,Yone 51.0 +3.7 239,Dr. Mundo 54.4 +5.8 125,Zaahen 42.6 -7.0 141
+Mel|M|J|Sylas 53.2 +5.4 171,Lee Sin 48.9 +1.5 360,Cho'Gath 53.2 +3.6 171,Viego 49.0 +1.6 294,Talon 40.6 -7.7 133,Nocturne 42.0 -6.0 176
+Mel|M|S|Nami 55.3 +5.7 358,Pyke 52.7 +4.5 205,Alistar 53.9 +3.7 180,Blitzcrank 50.8 +1.8 305,Thresh 50.0 +0.5 386,Nautilus 48.2 +0.5 361,Rakan 42.3 -6.9 142,Lulu 44.4 -4.0 302,Lux 45.4 -2.6 361
+Mel|M|A|Draven 62.9 +14.4 151,Varus 58.5 +10.7 135,Aphelios 56.3 +8.5 174,Ezreal 49.3 +4.0 479,Yasuo 58.1 +7.7 93,Lucian 50.0 +2.5 184,Jinx 43.6 -6.0 351,Jhin 46.7 -2.0 567,Miss Fortune 46.0 -2.7 396
+Mel|A|T|Jax 57.9 +7.7 126,Zaahen 58.5 +7.5 94,Aatrox 55.6 +6.2 124,Gangplank 57.3 +7.5 89,Darius 53.8 +4.0 132,Mordekaiser 35.4 -14.8 99
+Mel|A|J|Hecarim 60.4 +10.7 91,Vi 58.1 +8.7 86,Kha'Zix 55.8 +6.5 104,Graves 52.4 +3.7 170,Sion 47.3 -7.8 91,Lee Sin 44.9 -3.9 227
+Mel|A|M|Ekko 58.6 +7.3 87,Yasuo 52.8 +2.7 282,Ahri 52.8 +2.2 176,Zed 47.3 -2.4 184
+Mel|A|S|Janna 62.1 +11.6 87,Thresh 55.6 +4.7 160,Senna 54.5 +2.9 231,Nami 53.4 +2.4 305,Alistar 41.4 -10.2 128,Seraphine 48.3 -2.3 203
+@ 2026-12-01
+Poppy|T|A|Ezreal 51.9 +3.1 104,Kai'Sa 47.0 -5.4 115,Jhin 49.2 -3.5 120
+Poppy|S|T|Yone 46.6 -5.0 103
+Poppy|S|J|Lee Sin 45.8 -2.9 142,Viego 45.0 -4.3 80
+Poppy|S|M|Ahri 54.4 +1.4 114,Zed 42.2 -8.2 83
+@ 2026-11-28
+Mordekaiser|T|J|Kindred 60.5 +10.7 81,Master Yi 55.7 +5.8 183,Qiyana 52.3 +5.0 132,Wukong 56.1 +3.3 196,Graves 53.6 +3.5 166,Hecarim 39.6 -10.3 101,Jarvan IV 44.2 -7.3 190
+Mordekaiser|T|S|Thresh 56.2 +4.6 290,Leona 57.1 +4.6 233,Nautilus 53.8 +2.9 340,Nami 55.5 +3.2 211,Lulu 53.2 +2.8 235,Rell 41.4 -11.1 87,Vel'Koz 44.9 -6.9 98
+Mordekaiser|T|M|Vex 67.9 +15.5 81,Zed 53.5 +3.5 241,Locke 54.0 +5.1 124,Yone 51.5 +1.1 344,Ekko 56.8 +4.0 139,Akshan 35.8 -14.4 81,Sylas 39.9 -8.7 148,Viktor 43.2 -6.8 132
+Mordekaiser|T|A|Xayah 58.5 +5.6 236,Jhin 52.9 +1.9 505,Tristana 55.4 +3.7 184,Smolder 56.3 +4.7 135,Miss Fortune 54.2 +1.6 334,Twitch 41.0 -9.5 139,Kai'Sa 47.3 -3.4 461,Yunara 45.2 -4.6 250
+@ 2026-11-25
+Katarina|M|T|Olaf 66.0 +14.3 100,Camille 57.7 +5.5 97,Ornn 57.1 +5.9 105,Yone 52.2 +2.0 178,Sett 43.7 -7.5 142,Jax 44.5 -5.9 182
+Katarina|M|J|Shyvana 62.1 +9.1 95,Rengar 59.8 +9.8 82,Warwick 57.5 +5.8 87,Graves 57.0 +6.8 142,Kindred 56.3 +5.8 80,Lee Sin 50.0 +0.6 294,Jarvan IV 44.9 -5.6 198,Ekko 43.2 -8.7 81
+Katarina|M|A|Caitlyn 57.7 +7.5 234,Ashe 55.3 +5.3 179,Yunara 53.1 +3.6 239,Lucian 52.6 +2.5 173,Ezreal 50.7 +3.5 517,Samira 40.0 -10.7 85,Sivir 41.2 -9.3 97,Xayah 46.4 -5.9 196
+Katarina|M|S|Rakan 58.3 +6.5 127,Milio 57.4 +6.3 108,Braum 58.7 +5.5 126,Pyke 54.3 +4.6 162,Rell 57.6 +5.2 118,Swain 39.0 -10.2 82
+@ 2026-11-22
+Yuumi|S|T|Akali 56.3 +10.3 96,Fiora 55.7 +8.4 97,Dr. Mundo 55.2 +6.4 105,Gwen 56.5 +7.1 85,Ornn 38.8 -9.1 103
+Yuumi|S|J|Nocturne 55.6 +10.0 90,Wukong 55.8 +6.0 181,Jayce 51.0 +8.0 102,Kayn 53.3 +4.5 150,Viego 39.5 -7.6 190,Graves 41.3 -6.3 155
+Yuumi|S|M|Galio 57.6 +8.9 151,Twisted Fate 55.5 +6.5 229,Fizz 58.6 +8.6 99,Lissandra 57.8 +7.9 116,Ekko 57.4 +7.6 122,Viktor 53.1 +5.4 211,Ahri 44.7 -5.3 275
+@ 2026-11-19
+Orianna|M|J|Xin Zhao 57.7 +8.4 111,Talon 57.7 +8.4 104,Briar 57.0 +7.0 121,Jarvan IV 53.0 +3.4 302,Lee Sin 48.6 +1.5 321,Cho'Gath 35.2 -15.0 105,Shaco 39.5 -8.2 114
+Orianna|M|S|Blitzcrank 54.5 +4.7 224,Pantheon 54.6 +7.0 108,Braum 55.6 +5.2 142,Thresh 52.4 +2.3 330,Morgana 40.0 -9.1 95,Leona 46.5 -4.8 273,Nautilus 45.3 -2.8 344
+Orianna|M|T|Irelia 61.5 +11.7 109,Gangplank 58.1 +9.6 105,Olaf 56.3 +7.3 112,Darius 53.6 +5.6 151,Zaahen 40.4 -9.6 104,Jayce 39.9 -7.9 143
+Orianna|M|A|Miss Fortune 51.9 +2.6 266,Jhin 49.2 +0.3 490,Lucian 51.4 +3.2 177,Varus 52.3 +6.2 88,Samira 52.4 +4.4 103,Jinx 50.4 +0.6 252,Kai'Sa 45.2 -2.8 544,Ezreal 41.1 -3.4 399
+@ 2026-10-28
+Teemo|T|J|Warwick 63.5 +8.7 126,Briar 61.3 +7.2 106,Kayn 57.8 +4.5 180,Nocturne 40.0 -13.5 85
+Teemo|T|S|Morgana 62.6 +8.1 107,Lux 56.5 +3.9 184,Thresh 56.7 +3.4 164,Lulu 42.4 -8.1 92
+Teemo|T|M|Yone 57.3 +5.5 178,Yasuo 59.3 +4.9 199,Veigar 60.5 +6.3 114,Zed 56.9 +5.0 102,Fizz 58.9 +5.0 95,Sylas 56.1 +5.0 82,Akali 43.4 -8.0 145
+Teemo|T|A|Xayah 64.9 +10.5 111,Caitlyn 55.4 +4.1 289,Kai'Sa 57.9 +4.3 171,Lucian 56.8 +4.9 95,Ashe 54.2 +2.8 144,Miss Fortune 48.1 -7.5 266,Jhin 51.7 -1.4 236
+@ 2026-10-26
+Heimerdinger|T|J|Wukong 59.6 +6.4 109,Lee Sin 50.0 +4.7 134,Cho'Gath 59.8 +5.5 97,Master Yi 54.7 +3.9 128,Shyvana 58.7 +3.8 109,Kayn 49.0 -1.6 196,Warwick 50.4 -2.2 135
+Heimerdinger|T|S|Blitzcrank 55.2 +4.9 105,Pantheon 55.3 +5.9 85,Morgana 55.0 +3.6 111,Pyke 53.3 +3.8 105,Thresh 53.6 +2.2 138,Nautilus 46.8 -2.4 154
+Heimerdinger|T|M|Yasuo 59.3 +8.7 167,Sylas 57.0 +8.9 93,Ahri 57.1 +4.7 98,Malzahar 57.0 +4.9 93,Fizz 43.0 -9.0 93,Veigar 45.9 -6.2 122
+Heimerdinger|T|A|Tristana 57.7 +7.3 175,Miss Fortune 55.7 +4.9 228,Twitch 57.6 +6.4 85,Smolder 57.0 +4.6 93,Ashe 48.9 +0.4 141,Xayah 52.4 +1.0 84,Aphelios 39.0 -11.1 100,Kai'Sa 45.5 -4.0 156,Jhin 48.3 -2.0 238
+@ 2026-10-25
+Brand|S|T|Nasus 58.5 +9.0 135,Sett 53.7 +3.4 283,Illaoi 54.1 +3.8 109,Volibear 42.9 -6.3 198,Renekton 40.0 -8.4 80,Yone 45.4 -4.8 152
+Brand|S|J|Kayn 54.5 +5.0 308,Viego 53.0 +4.3 200,Briar 56.2 +4.4 162,Vi 54.8 +5.9 93,Lee Sin 40.6 -3.8 254,Sejuani 42.7 -8.2 82
+Brand|S|M|Fizz 59.2 +8.2 169,Galio 55.9 +8.4 93,Locke 52.5 +5.5 120,Yasuo 50.2 +0.6 263,LeBlanc 40.4 -8.4 89,Lux 45.0 -6.5 131
+Brand|M|A|Jinx 48.2 -4.4 83,Jhin 48.4 -2.3 95
+@ 2026-10-21
+Talon|J|T|Sett 53.5 +2.8 127,Mordekaiser 52.0 +0.4 125,Malphite 39.4 -12.5 94
+Talon|J|M|Ahri 64.4 +12.4 104,Malzahar 63.8 +12.2 94,Veigar 58.6 +7.0 99,Sylas 41.2 -6.5 102
+Talon|J|A|Lucian 59.3 +11.5 86,Jinx 53.6 +1.9 207,Kai'Sa 43.0 -6.0 186,Miss Fortune 44.7 -5.7 132,Yunara 42.2 -7.1 90
+Talon|J|S|Lux 55.2 +6.2 145,Nautilus 54.1 +5.5 109,Leona 44.3 -7.8 88
+Zed|M|J|Elise 61.8 +9.7 110,Shaco 56.2 +6.2 235,Sylas 52.5 +4.0 339,Lee Sin 48.9 +3.4 354,Fiddlesticks 56.3 +4.9 199,Kayn 53.0 +2.3 430,Viego 44.3 -5.6 280
+Zed|M|S|Vel'Koz 59.0 +9.0 161,Tahm Kench 57.6 +8.6 151,Lulu 56.0 +5.3 250,Nami 55.4 +2.9 316,Senna 54.1 +3.9 185,Lux 50.0 +0.4 540,Blitzcrank 43.9 -6.6 214,Alistar 44.2 -6.4 120
+Zed|M|T|Jax 58.9 +9.2 202,Gragas 59.3 +9.5 81,Gangplank 56.6 +7.0 136,Kennen 56.7 +8.4 97,Cho'Gath 45.7 -8.5 199,Yone 44.3 -7.1 185
+Zed|M|A|Kai'Sa 53.7 +4.0 553,Viktor 60.5 +8.0 124,Caitlyn 53.3 +2.3 702,Smolder 56.2 +3.6 251,Ashe 51.4 +2.7 319,Lucian 50.7 +2.2 223,Vayne 44.6 -5.3 271,Ezreal 41.0 -4.7 290,Tristana 47.2 -3.4 439
+@ 2026-10-17
+Malphite|T|J|Kindred 59.5 +8.9 111,Ekko 59.1 +7.0 110,Cho'Gath 57.8 +4.4 185,Viego 53.7 +3.2 268,Master Yi 55.8 +3.0 274,Sylas 41.5 -8.2 123,Nocturne 43.2 -7.1 125
+Malphite|T|S|Leona 58.6 +5.3 239,Morgana 56.7 +4.6 210,Rakan 59.3 +8.4 81,Thresh 54.6 +2.5 293,Braum 57.4 +5.7 115,Pantheon 55.2 +5.2 125,Lulu 45.9 -5.5 231,Blitzcrank 46.1 -4.9 165
+Malphite|T|M|Xerath 62.8 +10.3 94,Yasuo 56.0 +3.2 475,LeBlanc 56.6 +6.9 106,Qiyana 53.6 +7.4 84,Irelia 55.7 +5.7 88,Yone 49.3 -3.4 272
+Malphite|T|A|Xayah 60.0 +8.4 140,Caitlyn 54.1 +2.6 505,Zeri 58.1 +6.7 93,Draven 56.4 +5.7 110,Lucian 51.5 +3.2 204,Samira 54.0 +4.2 139,Yunara 45.0 -5.7 249,Ezreal 43.5 -3.0 246,Smolder 48.3 -3.5 209
