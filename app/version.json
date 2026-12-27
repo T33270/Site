@@ -1,5 +1,5 @@
 {
- "version": "4.15.0",
+ "version": "4.15.1",
  "shell": 1,
  "files": {
   "art.js": "e35a76515ecc4b78c07e274791b0044718e5c9812c0cdc7ccc57644a1dfe8a10",
@@ -45,6 +45,6 @@
   "tftdata.js": "69c1348be7a10c97648b1ee7d01cbcadd1df7d9ee07f1db10b1a1b4a638d9409",
   "trajets.js": "1b7ba097b1e8b0e664e051b1bb7c629adbcd7799841ce5645e5100c19da3c1cd",
   "widgets.css": "6525317fb9d89464657b599b7a1f799c42856011c42d579f95e76a1f6a955430",
-  "widgets.js": "8b347fa33e74bd1d87a90127392a1713f3eace9330aed85d43a9ed5293937712"
+  "widgets.js": "777358b7dc5b5ed4d747a52f19624a706e506df2a9c76eff076c000d090a97c0"
  }
 }
