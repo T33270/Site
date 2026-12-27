@@ -57,3 +57,7 @@ Format en tête de l'outil. Recopier les chiffres tels quels, ne rien deviner.
 ## Trajets de jungle
 `outils/trajets.txt` : relevés par jungler et par côté, page `https://www.leagueofgraphs.com/champions/jungle-paths/<champion>` (Platine et plus). Garder les trajets complets de 6 camps, sans ceux qui refont un camp ; si un ordre apparaît deux fois, garder le premier.
 `python3 outils/trajets.py SORTIE.js` choisit le meilleur ordre et écrit `trajets.js`, un fichier de l'appli (il part avec une version de l'appli, pas avec la mise à jour des données).
+
+## Synergies d'équipe (equipe.json)
+`python3 outils/equipe.py` refait `equipe.json` depuis `outils/duos/lolstats.txt` (9 pages lolstats.gg/en/duo-synergy : `/`, `/top-jungle`, `/top-middle`, `/top-bottom`, `/top-utility`, `/jungle-bottom`, `/jungle-utility`, `/middle-bottom`, `/middle-utility`) et `outils/duos/metabot.txt` (une fiche par champion, metabot.gg/en/league/champion/<Id>/synergies).
+Format metabot : `Sion|J|M|Zoe 63.4 +8.3 265,...` (champion, son poste, poste de l'allié, puis allié, % ensemble, synergie, parties), après une ligne `@ date de la copie`. Ne garder que les postes réellement joués. Moins de 80 parties : ignoré. ADC avec support : c'est `synergies.json`.
