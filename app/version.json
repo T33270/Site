@@ -1,9 +1,9 @@
 {
- "version": "4.13.2",
+ "version": "4.13.3",
  "shell": 1,
  "files": {
   "art.js": "e35a76515ecc4b78c07e274791b0044718e5c9812c0cdc7ccc57644a1dfe8a10",
-  "bilan.js": "33c6f9ff49f0bb49c631614f0bb38f4d59cc1e49dd71fe4d4b96f120ee180c52",
+  "bilan.js": "412a696b453d2b6bcec3fa871966343a0a71e76cd535d24a443ee4d6f35f9d11",
   "boot.js": "2ef35ade79f25dded33fb0caaf343a1b9f2e1194c4251154bbb04ac3552bb0d5",
   "champions.js": "2a1af02353210149a328d59b499c3932e9c48245e855b9c793b4f7a16d0ba43e",
   "cine.js": "ac47772e19b0882fba3d2ff3f5f62dfa719287013478440b10b9815241329130",
