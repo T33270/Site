@@ -1,15 +1,15 @@
 // Panneau collé au client pendant la sélection des champions
-let S = null, tab = '', laneSet = '', thin = false, msg = '', seen = ''; const key = n => champs.find(c => c.key === n)?.id || null;
+let S = null, tab = '', laneSet = '', msg = '', seen = ''; const key = n => champs.find(c => c.key === n)?.id || null;
 const small = (id, k = '') => h('div', { className: 'pt ' + k }, face2(id)), ico = (src, n, k = '') => img(src, n, k), head = (t, sub) => h('h2', {}, t, sub ? h('small', {}, sub) : null);
 const vsRow = (x, good) => h('button', { className: 'vr', title: `${nameOf(x.id)} : ${fmt(x.d[1])} parties. ${tipVs(x.id)}`, onclick: () => window.api.openMain('counters', x.id) }, small(x.id), h('span', {}, nameOf(x.id)), bar(x.d[0]), h('b', { className: good ? 'up' : 'down' }, pct(x.d[0])));
 function draw() {
-  document.body.classList.toggle('thin', thin); if (thin) return $('p').replaceChildren(h('button', { className: 'openit', title: 'Ouvrir Pentapick', onclick: () => { thin = false; window.api.panel('wide'); draw(); } }, h('i', { html: logo('#fff') }), h('span', {}, 'Pentapick')));
+  const thin = isTab(); document.body.classList.toggle('thin', thin); if (thin) return $('p').replaceChildren(h('button', { className: 'openit', title: 'Ouvrir Pentapick', onclick: () => fold(false) }, h('i', { html: logo('#fff') }), h('span', {}, 'Pentapick')));
   if (isAram(S)) return drawAram();
   const me = S?.mine.find(p => p.me), id = me && key(me.champ), lane = laneSet || me?.lane || (id && lanesOf(id)[0]) || 'M', foes = (S?.foes || []).map(p => key(p.champ)).filter(Boolean), taken = [...foes, ...(S?.mine || []).filter(p => !p.me).map(p => key(p.champ)), ...(S?.bans || []).map(key)].filter(Boolean);
   const mates = (S?.mine || []).filter(p => !p.me).map(p => key(p.champ)).filter(Boolean);
   const now = `${id || ''}|${S?.step}`; if (now !== seen) { seen = now; tab = S?.step === 'ban' ? 'bans' : id ? 'fiche' : 'picks'; msg = ''; }
   const tabs = [['picks', 'Picks'], ['bans', 'Bans'], ['fiche', id ? nameOf(id) : 'Ma fiche'], ['bot', 'Duos'], ['equipes', 'Équipes']];
-  $('p').replaceChildren(h('header', {}, h('i', { html: logo('#fff') }), h('strong', {}, 'Pentapick'), h('button', { title: 'Réduire', 'aria-label': 'Réduire', onclick: () => { thin = true; window.api.panel('thin'); draw(); } }, '–'), h('button', { title: 'Fermer', 'aria-label': 'Fermer', onclick: () => window.api.panel('close') }, '×')),
+  $('p').replaceChildren(h('header', {}, h('i', { html: logo('#fff') }), h('strong', {}, 'Pentapick'), h('button', { title: 'Réduire', 'aria-label': 'Réduire', onclick: () => fold(true) }, '–'), h('button', { title: 'Fermer', 'aria-label': 'Fermer', onclick: () => window.api.panel('close') }, '×')),
     face2face(lane),
     h('nav', { className: 'tabs' }, tabs.map(([k, t]) => h('button', { 'aria-pressed': k === tab, disabled: k === 'fiche' && !id, onclick: () => { tab = k; draw(); } }, t))),
     h('main', {}, ({ picks, bans, fiche, bot, equipes })[tab === 'fiche' && !id ? 'picks' : tab]({ id, lane, foes, taken, mates }).flat().filter(Boolean)), h('footer', {}, CT.patch ? `Duels ${CT.source}, patch ${CT.patch}, Émeraude et plus` : 'Chargement des duels…'));
@@ -21,7 +21,7 @@ function arPanel() { // objets et sorts de ton champion
 }
 function drawAram() { // ARAM : le banc classé et ton équipe, sans postes
   const v = versus(S), L = benchOf(S), tip = benchTip(L), src = AR[S.aram], miss = lacks(v.us.map(x => x.id).filter(Boolean)), t = team(v.us.map(x => x.id).filter(Boolean));
-  $('p').replaceChildren(h('header', {}, h('i', { html: logo('#fff') }), h('strong', {}, 'Pentapick'), h('button', { title: 'Réduire', 'aria-label': 'Réduire', onclick: () => { thin = true; window.api.panel('thin'); draw(); } }, '–'), h('button', { title: 'Fermer', 'aria-label': 'Fermer', onclick: () => window.api.panel('close') }, '×')),
+  $('p').replaceChildren(h('header', {}, h('i', { html: logo('#fff') }), h('strong', {}, 'Pentapick'), h('button', { title: 'Réduire', 'aria-label': 'Réduire', onclick: () => fold(true) }, '–'), h('button', { title: 'Fermer', 'aria-label': 'Fermer', onclick: () => window.api.panel('close') }, '×')),
     h('section', { className: 'duels' }, h('div', { className: 'hd un' }, h('b', {}, arName(S))), v.us.map(x => h('button', { className: 'rw', disabled: !x.id, title: x.id ? `Guide de ${nameOf(x.id)}` : '', onclick: () => window.api.openMain('guide', x.id) }, h('span', { className: 'hf l un' + (x.id ? '' : ' q') }, x.id ? h('i', { '--p': wide(x.id) }) : null, h('span', {}, x.me ? 'Toi' : '', h('strong', {}, x.id ? nameOf(x.id) : '?'))), h('b', { className: 'aw' }, arWin(x.id, S) ? pct(arWin(x.id, S)) : ''))), t ? h('div', { className: 'vst sm' }, dmgBar(t)) : null),
     h('main', {}, tip ? h('p', { className: 'alert' }, tip) : null, arPanel(), miss.map(([, x]) => h('p', { className: 'tip' }, x)), head('Champions disponibles', L.length > 1 ? '' : 'Aucun pour l’instant'),
       L.map((x, i) => h('button', { className: 'pk' + (i < 3 ? ' top' : ''), onclick: () => window.api.openMain('guide', x.id) }, small(x.id), h('div', {}, h('strong', {}, nameOf(x.id)), h('small', {}, x.fill ? 'Comble ce qui vous manque' : x.me ? 'Ton champion' : '')), x.w ? h('b', { className: x.w >= 50 ? 'up' : 'down' }, pct(x.w)) : null))),
