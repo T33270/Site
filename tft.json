@@ -2,16 +2,16 @@
  "v": 1,
  "set": 19,
  "patch": "19.2",
- "date": "2026-12-24",
+ "date": "2026-12-31",
  "rev": 1,
  "source": "tftanalytics.com",
  "comps": [
   {
    "name": "Qiyana True Damage",
    "tier": "S",
-   "avg": 4.22,
-   "top4": 55.9,
-   "win": 13.3,
+   "avg": 4.12,
+   "top4": 57.9,
+   "win": 14.1,
    "style": "Reroll",
    "carry": "Qiyana",
    "diff": "Moyen",
@@ -29,9 +29,9 @@
      "Gragas",
      3,
      [
-      "Gargoyle Stoneplate",
-      "Spirit Visage",
-      "Crownguard"
+      "Evenshroud",
+      "Ionic Spark",
+      "Sunfire Cape"
      ]
     ],
     [
@@ -81,10 +81,80 @@
    "tip": "Ne monte pas de niveau tant que tes porteurs ne sont pas finis : à 2 étoiles, ils ne suffisent pas."
   },
   {
+   "name": "Ashe Plage",
+   "tier": "S",
+   "avg": 4.16,
+   "top4": 58.2,
+   "win": 9.3,
+   "style": "Slow roll",
+   "carry": "Ashe",
+   "diff": "Facile",
+   "units": [
+    [
+     "Ashe",
+     3,
+     [
+      "Last Whisper",
+      "Kraken's Fury",
+      "Infinity Edge"
+     ]
+    ],
+    [
+     "Lulu",
+     3,
+     [
+      "Spear of Shojin",
+      "Blue Buff",
+      "Archangel's Staff"
+     ]
+    ],
+    [
+     "Annie",
+     3,
+     [
+      "Gargoyle Stoneplate",
+      "Gargoyle Stoneplate",
+      "Crownguard"
+     ]
+    ],
+    [
+     "Taric",
+     3,
+     []
+    ],
+    [
+     "Zac",
+     0,
+     []
+    ],
+    [
+     "Syndra",
+     0,
+     []
+    ],
+    [
+     "Ziggs",
+     0,
+     []
+    ],
+    [
+     "Yorick",
+     0,
+     []
+    ]
+   ],
+   "plan": [
+    "Niveau 4 avec Ashe, Lulu, Ziggs et Annie. Annie tient le premier objet défensif.",
+    "Niveau 6 à 3-2, relance au-dessus de 50 or. Taric et Syndra arrivent.",
+    "Reste niveau 6 tant que Ashe, Lulu et Annie ne sont pas à 3 étoiles. Ensuite, Yorick et Zac."
+   ],
+   "tip": "Une des plus simples pour débuter, et souvent dans les 4 premiers."
+  },
+  {
    "name": "Draven Illbeats",
    "tier": "S",
-   "avg": 4.22,
-   "top4": 54.3,
+   "avg": 4.17,
+   "top4": 55.3,
    "win": 16.2,
    "style": "Slow roll",
    "carry": "Draven",
@@ -151,53 +221,59 @@
    "tip": "Garde les BF Glaive pour Draven et les arcs pour Kai'Sa."
   },
   {
-   "name": "Jhin Classique",
+   "name": "Jax Garde du corps",
    "tier": "S",
-   "avg": 4.19,
-   "top4": 55.6,
-   "win": 15.6,
-   "style": "Fast 8",
-   "carry": "Jhin",
-   "diff": "Moyen",
+   "avg": 4.23,
+   "top4": 54.7,
+   "win": 17.6,
+   "style": "Slow roll",
+   "carry": "Jax",
+   "diff": "Facile",
    "units": [
     [
-     "Jhin",
-     2,
+     "Jax",
+     3,
      [
-      "Deathblade",
-      "Infinity Edge",
-      "Last Whisper"
+      "Titan's Resolve",
+      "Bloodthirster",
+      "Spear of Shojin"
      ]
     ],
     [
-     "Thresh",
-     0,
+     "Nasus",
+     3,
      [
-      "Spirit Visage",
       "Crownguard",
-      "Gargoyle Stoneplate"
+      "Warmog's Armor",
+      "Spirit Visage"
      ]
     ],
     [
-     "Vladimir",
-     0,
+     "Seraphine",
+     3,
      [
-      "Blue Buff",
+      "Spear of Shojin",
+      "Void Staff",
       "Morellonomicon"
      ]
     ],
     [
-     "Lucian",
+     "Kennen",
+     3,
+     []
+    ],
+    [
+     "Lillia",
+     3,
+     []
+    ],
+    [
+     "Leona",
      0,
      []
     ],
     [
-     "Nasus",
-     0,
-     []
-    ],
-    [
-     "Galio",
+     "Vi",
      0,
      []
     ],
@@ -205,31 +281,21 @@
      "K'Sante",
      0,
      []
-    ],
-    [
-     "Mel",
-     0,
-     []
-    ],
-    [
-     "Smeech",
-     0,
-     []
     ]
    ],
    "plan": [
-    "Samira garde les objets de Jhin, à côté de Nasus, Qiyana et Jax.",
-    "Niveau 6 avec Illaoi, Draven, Galio et K'Santé, puis 7. Garde au moins 30 or.",
-    "Niveau 8 dès 4-1 et relance jusqu'à Jhin 2 étoiles. Vladimir 2 vient après."
+    "Niveau 4 avec Jax, Séraphine, Kennen et Nasus. Cherche les épées en premier.",
+    "Niveau 6 à 3-2, relance au-dessus de 50 or. Achète Jax en priorité.",
+    "Quand les cinq sont à 3 étoiles, niveau 8 pour Leona et Vi."
    ],
-   "tip": "Place Jhin dans un coin au fond et Thresh devant."
+   "tip": "Le meilleur taux de première place de la liste."
   },
   {
    "name": "Kayle Pentakill",
    "tier": "S",
-   "avg": 4.23,
-   "top4": 56.4,
-   "win": 9.8,
+   "avg": 4.27,
+   "top4": 55.6,
+   "win": 9.2,
    "style": "Fast 8",
    "carry": "Kayle",
    "diff": "Moyen",
@@ -303,151 +369,11 @@
    "tip": "Si deux joueurs font Kayle, reste niveau 8 et achète au fil des tours."
   },
   {
-   "name": "Jax Garde du corps",
-   "tier": "S",
-   "avg": 4.28,
-   "top4": 53.7,
-   "win": 17.3,
-   "style": "Slow roll",
-   "carry": "Jax",
-   "diff": "Facile",
-   "units": [
-    [
-     "Jax",
-     3,
-     [
-      "Titan's Resolve",
-      "Bloodthirster",
-      "Spear of Shojin"
-     ]
-    ],
-    [
-     "Nasus",
-     3,
-     [
-      "Crownguard",
-      "Warmog's Armor",
-      "Spirit Visage"
-     ]
-    ],
-    [
-     "Seraphine",
-     3,
-     [
-      "Spear of Shojin",
-      "Void Staff",
-      "Morellonomicon"
-     ]
-    ],
-    [
-     "Kennen",
-     3,
-     []
-    ],
-    [
-     "Lillia",
-     3,
-     []
-    ],
-    [
-     "Leona",
-     0,
-     []
-    ],
-    [
-     "Vi",
-     0,
-     []
-    ],
-    [
-     "K'Sante",
-     0,
-     []
-    ]
-   ],
-   "plan": [
-    "Niveau 4 avec Jax, Séraphine, Kennen et Nasus. Cherche les épées en premier.",
-    "Niveau 6 à 3-2, relance au-dessus de 50 or. Achète Jax en priorité.",
-    "Quand les cinq sont à 3 étoiles, niveau 8 pour Leona et Vi."
-   ],
-   "tip": "Le meilleur taux de première place de la liste."
-  },
-  {
-   "name": "Ashe Plage",
-   "tier": "A",
-   "avg": 4.17,
-   "top4": 58.1,
-   "win": 9.1,
-   "style": "Slow roll",
-   "carry": "Ashe",
-   "diff": "Facile",
-   "units": [
-    [
-     "Ashe",
-     3,
-     [
-      "Last Whisper",
-      "Kraken's Fury",
-      "Infinity Edge"
-     ]
-    ],
-    [
-     "Lulu",
-     3,
-     [
-      "Spear of Shojin",
-      "Blue Buff",
-      "Archangel's Staff"
-     ]
-    ],
-    [
-     "Annie",
-     3,
-     [
-      "Gargoyle Stoneplate",
-      "Gargoyle Stoneplate",
-      "Crownguard"
-     ]
-    ],
-    [
-     "Taric",
-     3,
-     []
-    ],
-    [
-     "Zac",
-     0,
-     []
-    ],
-    [
-     "Syndra",
-     0,
-     []
-    ],
-    [
-     "Ziggs",
-     0,
-     []
-    ],
-    [
-     "Yorick",
-     0,
-     []
-    ]
-   ],
-   "plan": [
-    "Niveau 4 avec Ashe, Lulu, Ziggs et Annie. Annie tient le premier objet défensif.",
-    "Niveau 6 à 3-2, relance au-dessus de 50 or. Taric et Syndra arrivent.",
-    "Reste niveau 6 tant que Ashe, Lulu et Annie ne sont pas à 3 étoiles. Ensuite, Yorick et Zac."
-   ],
-   "tip": "Une des plus simples pour débuter, et souvent dans les 4 premiers."
-  },
-  {
    "name": "Mordekaiser Fast 9",
    "tier": "A",
-   "avg": 4.23,
-   "top4": 54.4,
-   "win": 14.7,
+   "avg": 4.19,
+   "top4": 55.2,
+   "win": 14.8,
    "style": "Fast 9",
    "carry": "Mordekaiser",
    "diff": "Moyen",
@@ -522,11 +448,155 @@
    "tip": "La deuxième étoile de Mordekaiser compte plus que ses objets."
   },
   {
+   "name": "Jhin Classique",
+   "tier": "A",
+   "avg": 4.24,
+   "top4": 54.4,
+   "win": 15.0,
+   "style": "Fast 8",
+   "carry": "Jhin",
+   "diff": "Moyen",
+   "units": [
+    [
+     "Jhin",
+     2,
+     [
+      "Deathblade",
+      "Infinity Edge",
+      "Last Whisper"
+     ]
+    ],
+    [
+     "Thresh",
+     0,
+     [
+      "Spirit Visage",
+      "Crownguard",
+      "Gargoyle Stoneplate"
+     ]
+    ],
+    [
+     "Vladimir",
+     2,
+     [
+      "Blue Buff",
+      "Morellonomicon",
+      "Void Staff"
+     ]
+    ],
+    [
+     "Lucian",
+     0,
+     []
+    ],
+    [
+     "Nasus",
+     0,
+     []
+    ],
+    [
+     "Galio",
+     0,
+     []
+    ],
+    [
+     "K'Sante",
+     0,
+     []
+    ],
+    [
+     "Mel",
+     0,
+     []
+    ],
+    [
+     "Smeech",
+     0,
+     []
+    ]
+   ],
+   "plan": [
+    "Samira garde les objets de Jhin, à côté de Nasus, Qiyana et Jax.",
+    "Niveau 6 avec Illaoi, Draven, Galio et K'Santé, puis 7. Garde au moins 30 or.",
+    "Niveau 8 dès 4-1 et relance jusqu'à Jhin 2 étoiles. Vladimir 2 vient après."
+   ],
+   "tip": "Place Jhin dans un coin au fond et Thresh devant."
+  },
+  {
+   "name": "Malzahar Prodige",
+   "tier": "A",
+   "avg": 4.24,
+   "top4": 54.6,
+   "win": 13.6,
+   "style": "Reroll",
+   "carry": "Malzahar",
+   "diff": "Moyen",
+   "units": [
+    [
+     "Malzahar",
+     3,
+     [
+      "Rabadon's Deathcap",
+      "Jeweled Gauntlet",
+      "Striker's Flail"
+     ]
+    ],
+    [
+     "Amumu",
+     3,
+     [
+      "Gargoyle Stoneplate",
+      "Spirit Visage",
+      "Warmog's Armor"
+     ]
+    ],
+    [
+     "Braum",
+     3,
+     []
+    ],
+    [
+     "Alune",
+     0,
+     [
+      "Morellonomicon",
+      "Blue Buff"
+     ]
+    ],
+    [
+     "Ekko",
+     2,
+     []
+    ],
+    [
+     "Dr. Mundo",
+     2,
+     []
+    ],
+    [
+     "Neeko",
+     0,
+     []
+    ],
+    [
+     "Lux",
+     0,
+     []
+    ]
+   ],
+   "plan": [
+    "Malzahar, Neeko, Olaf et Gragas pour commencer. Gragas garde l'Armure de Warmog pour Amumu.",
+    "Niveau 6 avec Amumu, Braum, Ekko et Lux, puis 7 à 3-5. Relance en gardant 30 or.",
+    "Malzahar encore à 2 étoiles à 4-2 ? Reste niveau 7 et relance. Ensuite, niveau 8 pour Alune et Dr. Mundo."
+   ],
+   "tip": "Tout repose sur Malzahar : 3 étoiles et ses trois objets d'abord."
+  },
+  {
    "name": "Jinx Jazz",
    "tier": "A",
-   "avg": 4.29,
-   "top4": 54.4,
-   "win": 11.0,
+   "avg": 4.32,
+   "top4": 54.0,
+   "win": 10.5,
    "style": "Fast 8",
    "carry": "Jinx",
    "diff": "Moyen",
@@ -594,18 +664,96 @@
     ]
    ],
    "plan": [
-    "Pose vite Guinsoo et Dernier souffle sur ton tireur du moment : ils iront sur Jinx.",
+    "Yunara garde les objets de Jinx (Guinsoo et Dernier souffle), avec Elise, Sett et Annie.",
     "Niveau 6 avec Galio, Briar et Lux. Garde 50 or si tu tiens le coup.",
     "Niveau 8 à 4-1 pour Jinx et Yuumi 2 étoiles. Sans Jinx à 30 or, arrête de relancer."
    ],
    "tip": "Shyvana et Braum protègent, Jinx tire du fond."
   },
   {
+   "name": "Graves Plage",
+   "tier": "A",
+   "avg": 4.33,
+   "top4": 53.8,
+   "win": 11.4,
+   "style": "Fast 8",
+   "carry": "Graves",
+   "diff": "Moyen",
+   "units": [
+    [
+     "Graves",
+     2,
+     [
+      "Edge of Night",
+      "Hand of Justice",
+      "Last Whisper"
+     ]
+    ],
+    [
+     "Taliyah",
+     0,
+     [
+      "Spear of Shojin",
+      "Rabadon's Deathcap",
+      "Jeweled Gauntlet"
+     ]
+    ],
+    [
+     "Yuumi",
+     0,
+     [
+      "Morellonomicon",
+      "Void Staff"
+     ]
+    ],
+    [
+     "Zac",
+     0,
+     [
+      "Warmog's Armor",
+      "Spirit Visage",
+      "Gargoyle Stoneplate"
+     ]
+    ],
+    [
+     "Illaoi",
+     0,
+     []
+    ],
+    [
+     "Pyke",
+     0,
+     []
+    ],
+    [
+     "Renekton",
+     0,
+     []
+    ],
+    [
+     "Syndra",
+     0,
+     []
+    ],
+    [
+     "Taric",
+     0,
+     []
+    ]
+   ],
+   "plan": [
+    "Taric, Annie et Renekton devant, Zoe derrière avec les objets de magie.",
+    "Niveau 6 avec Syndra, qui reprend les objets de Zoe, et Ashe. Niveau 7 à 3-5 en gardant 30 or.",
+    "Niveau 8 à 4-1 : cherche Zac, Graves et Yuumi. Taliyah et Pyke arrivent au niveau 9."
+   ],
+   "tip": "Graves 2 étoiles sans objet vaut mieux que Graves 1 étoile bien équipé."
+  },
+  {
    "name": "Vayne Mastodonte",
    "tier": "A",
-   "avg": 4.3,
-   "top4": 54.8,
-   "win": 11.7,
+   "avg": 4.39,
+   "top4": 53.8,
+   "win": 9.8,
    "style": "Fast 8",
    "carry": "Vayne",
    "diff": "Moyen",
@@ -620,39 +768,44 @@
      ]
     ],
     [
-     "Yorick",
+     "Graves",
      0,
      [
-      "Protector's Vow",
-      "Gargoyle Stoneplate",
-      "Crownguard"
+      "Sterak's Gage",
+      "Hand of Justice",
+      "Edge of Night"
      ]
     ],
     [
-     "Draven",
+     "Twisted Fate",
      0,
      [
-      "Infinity Edge",
-      "Blue Buff"
+      "Hextech Gunblade",
+      "Guinsoo's Rageblade",
+      "Void Staff"
      ]
-    ],
-    [
-     "Gnar",
-     0,
-     []
-    ],
-    [
-     "Olaf",
-     0,
-     []
-    ],
-    [
-     "Braum",
-     0,
-     []
     ],
     [
      "Zac",
+     0,
+     [
+      "Warmog's Armor",
+      "Protector's Vow",
+      "Gargoyle Stoneplate"
+     ]
+    ],
+    [
+     "Olaf",
+     2,
+     []
+    ],
+    [
+     "Taric",
+     2,
+     []
+    ],
+    [
+     "Gnar",
      0,
      []
     ],
@@ -662,165 +815,17 @@
      []
     ],
     [
-     "Twisted Fate",
+     "Yorick",
      0,
      []
     ]
    ],
    "plan": [
-    "Olaf et Taric devant, Gnar et Karthus derrière. Gnar porte les premiers objets de Vayne.",
-    "Niveau 6 avec Draven et Braum. Lame d'infini sur Draven, et économise jusqu'à 50 or.",
-    "Niveau 8 à 4-1 et relance pour Vayne 2 étoiles : donne-lui les objets de Gnar. Pyke et Twisted Fate au niveau 9."
+    "Olaf et Taric à 2 étoiles devant, Gnar et Karthus derrière. Gnar porte la lame de Guinsoo en attendant Vayne.",
+    "Joue ton équipe la plus forte pour garder ta série de victoires. Zac prend les objets défensifs, niveau 7 à 3-5.",
+    "Niveau 8 à 4-1 et relance pour Vayne 2 étoiles et Graves. Pyke et Twisted Fate viennent ensuite."
    ],
-   "tip": "Vayne 1 étoile ne suffit pas, même avec trois objets : cherche la deuxième."
-  },
-  {
-   "name": "Ahri Jazz",
-   "tier": "A",
-   "avg": 4.34,
-   "top4": 52.5,
-   "win": 15.3,
-   "style": "Fast 8",
-   "carry": "Ahri",
-   "diff": "Facile",
-   "units": [
-    [
-     "Ahri",
-     2,
-     [
-      "Jeweled Gauntlet",
-      "Rabadon's Deathcap",
-      "Spear of Shojin"
-     ]
-    ],
-    [
-     "Leona",
-     0,
-     [
-      "Warmog's Armor",
-      "Steadfast Heart",
-      "Gargoyle Stoneplate"
-     ]
-    ],
-    [
-     "Yuumi",
-     0,
-     [
-      "Blue Buff",
-      "Morellonomicon",
-      "Void Staff"
-     ]
-    ],
-    [
-     "Smeech",
-     0,
-     [
-      "Sterak's Gage",
-      "Titan's Resolve",
-      "Bloodthirster"
-     ]
-    ],
-    [
-     "Garen",
-     0,
-     []
-    ],
-    [
-     "Galio",
-     0,
-     []
-    ],
-    [
-     "Illaoi",
-     0,
-     []
-    ],
-    [
-     "Lucian",
-     0,
-     []
-    ],
-    [
-     "K'Sante",
-     0,
-     []
-    ]
-   ],
-   "plan": [
-    "Karthus porte les objets d'Ahri, avec Olaf et Annie devant.",
-    "Niveau 6 avec Illaoi et Galio, qui restent jusqu'à la fin. Protège tes points de vie.",
-    "Niveau 8 à 4-1 et relance pour Ahri 2 étoiles."
-   ],
-   "tip": "Avec Ahri 1 étoile, l'équipe est fragile : trouve la deuxième vite."
-  },
-  {
-   "name": "Malzahar Prodige",
-   "tier": "A",
-   "avg": 4.35,
-   "top4": 52.6,
-   "win": 12.9,
-   "style": "Reroll",
-   "carry": "Malzahar",
-   "diff": "Moyen",
-   "units": [
-    [
-     "Malzahar",
-     3,
-     [
-      "Rabadon's Deathcap",
-      "Jeweled Gauntlet",
-      "Striker's Flail"
-     ]
-    ],
-    [
-     "Amumu",
-     3,
-     [
-      "Gargoyle Stoneplate",
-      "Spirit Visage",
-      "Warmog's Armor"
-     ]
-    ],
-    [
-     "Braum",
-     3,
-     []
-    ],
-    [
-     "Alune",
-     0,
-     [
-      "Morellonomicon",
-      "Blue Buff"
-     ]
-    ],
-    [
-     "Ekko",
-     2,
-     []
-    ],
-    [
-     "Dr. Mundo",
-     2,
-     []
-    ],
-    [
-     "Neeko",
-     0,
-     []
-    ],
-    [
-     "Lux",
-     0,
-     []
-    ]
-   ],
-   "plan": [
-    "Malzahar, Neeko, Kennen et Lillia pour commencer. Lillia garde les objets défensifs d'Amumu.",
-    "Niveau 6 avec Amumu, Braum, Ekko et Lux, puis 7 à 3-5. Relance en gardant 30 or.",
-    "Malzahar encore à 2 étoiles à 4-2 ? Reste niveau 7 et relance. Ensuite, niveau 8 pour Alune et Dr. Mundo."
-   ],
-   "tip": "Tout repose sur Malzahar : 3 étoiles et ses trois objets d'abord."
+   "tip": "Bonne option quand tu trouves tôt des arcs et des gants."
   }
  ]
 }
